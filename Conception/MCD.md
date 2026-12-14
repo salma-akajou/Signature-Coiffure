@@ -1,6 +1,6 @@
 # Modèle Conceptuel de Données (MCD) — Signature Coiffure
 
-Notation Merise. Basé sur le dictionnaire de données et sur le diagramme de classes de référence.
+Notation Merise. Basé sur le dictionnaire de données et sur les besoins décrits dans le README et l'analyse MoSCoW.
 
 ## Entités
 

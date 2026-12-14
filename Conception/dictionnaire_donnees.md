@@ -1,6 +1,6 @@
 # Dictionnaire de données — Signature Coiffure
 
-Ce dictionnaire liste l'ensemble des données manipulées par l'application, à partir du diagramme de classes de référence. Il sert de base au MCD, au MLD et aux scripts SQL.
+Ce dictionnaire liste l'ensemble des données manipulées par l'application, à partir des besoins décrits dans le README et dans l'analyse MoSCoW. Il sert de base au MCD, au MLD et aux scripts SQL.
 
 ## UTILISATEUR
 
@@ -70,7 +70,7 @@ Réservation d'un créneau pour un client, un coiffeur et une prestation.
 
 ## Règles de validation transversales
 
-Ces règles, issues des contraintes d'intégrité du diagramme de classes, ne sont pas toutes exprimables par le seul schéma relationnel ; elles sont appliquées par l'application (contrôleurs / modèles) en complément des contraintes de base de données.
+Ces règles, issues des fonctionnalités et règles de gestion décrites dans le README, ne sont pas toutes exprimables par le seul schéma relationnel ; elles sont appliquées par l'application (contrôleurs / modèles) en complément des contraintes de base de données.
 
 - L'adresse e-mail d'un utilisateur est unique.
 - Seul un utilisateur de rôle CLIENT peut être associé à un rendez-vous en tant que client.
