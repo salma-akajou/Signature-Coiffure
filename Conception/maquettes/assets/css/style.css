@@ -2545,6 +2545,8 @@ html {
   }
 
   .sc-auth-visual > img {
+    align-self: center;
+    width: auto;
     height: auto;
     max-height: 330px;
     aspect-ratio: 4 / 5;
