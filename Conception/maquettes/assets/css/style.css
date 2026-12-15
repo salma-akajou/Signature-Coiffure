@@ -2142,3 +2142,378 @@ html {
     font-size: 13px;
   }
 }
+
+/* ==========================================
+   SIGNATURE COIFFURE — AUTHENTIFICATION
+   ========================================== */
+
+.sc-auth-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      #eee1fa 0%,
+      transparent 48%
+    ),
+    radial-gradient(
+      ellipse at 100% 100%,
+      #fce5f1 0%,
+      transparent 48%
+    ),
+    #fffafc;
+}
+
+.sc-auth-shell {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 22px 30px 30px;
+}
+
+/* Retour */
+
+.sc-auth-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--sc-plum);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sc-auth-back:hover {
+  color: var(--sc-violet);
+}
+
+.sc-auth-back i {
+  font-size: 18px;
+}
+
+/* Logo */
+
+.sc-auth-brand-wrap {
+  margin: 6px 0 27px;
+  text-align: center;
+}
+
+.sc-auth-brand-wrap .sc-brand {
+  text-align: left;
+}
+
+.sc-auth-brand-wrap .sc-brand-text > span {
+  font-size: 32px;
+}
+
+.sc-auth-brand-wrap .sc-brand-text small {
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+/* Carte principale */
+
+.sc-auth-card {
+  display: grid;
+  grid-template-columns: 42% minmax(0, 58%);
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid #ecdfef;
+  border-radius: 22px;
+  background: #fffdfefa;
+  box-shadow: 0 10px 30px rgb(86 46 99 / 8%);
+}
+
+/* Photo et phrase */
+
+.sc-auth-visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 27px;
+  background: linear-gradient(155deg, #eee5f8, #fce8f3);
+}
+
+.sc-auth-visual > img {
+  display: block;
+  width: 100%;
+  height: 310px;
+  border-radius: 180px 180px 0 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+.sc-auth-visual > p {
+  max-width: 310px;
+  margin: 20px auto 0;
+  color: var(--sc-plum);
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.3;
+  text-align: center;
+}
+
+/* Formulaire */
+
+.sc-auth-form-wrap {
+  min-width: 0;
+  padding: 35px 42px;
+}
+
+.sc-auth-heading {
+  margin-bottom: 26px;
+  text-align: center;
+}
+
+.sc-auth-eyebrow {
+  margin: 0 0 12px;
+  color: var(--sc-violet-dark);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+}
+
+.sc-auth-heading h1 {
+  margin: 0 0 13px;
+  color: var(--sc-plum);
+  font-family: "Playfair Display", serif;
+  font-size: 43px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+
+.sc-auth-description {
+  max-width: 400px;
+  margin: 0 auto;
+  color: var(--sc-text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.sc-auth-page .form-label {
+  margin-bottom: 8px;
+  color: var(--sc-plum);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sc-auth-page .form-control {
+  min-height: 45px;
+  padding: 10px 14px;
+  border: 1px solid #d2c1db;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--sc-text);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.sc-auth-page .form-control::placeholder {
+  color: #927f9a;
+  opacity: 1;
+}
+
+.sc-auth-page .form-control:focus {
+  border-color: var(--sc-violet);
+  box-shadow: 0 0 0 3px rgb(134 83 163 / 12%);
+}
+
+/* Mot de passe */
+
+.sc-auth-password {
+  position: relative;
+}
+
+.sc-auth-password .form-control {
+  padding-right: 48px;
+}
+
+.sc-auth-eye {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  display: grid;
+  width: 33px;
+  height: 33px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--sc-violet-dark);
+  font-size: 20px;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.sc-auth-eye:hover {
+  background: var(--sc-lavender);
+}
+
+/* Bouton et inscription */
+
+.sc-auth-submit {
+  width: 100%;
+  min-height: 45px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.sc-auth-switch {
+  margin: 24px 0 0;
+  color: var(--sc-text);
+  font-size: 14px;
+  text-align: center;
+}
+
+.sc-auth-switch a {
+  display: block;
+  width: fit-content;
+  margin: 3px auto 0;
+  color: var(--sc-violet-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.sc-auth-switch a:hover {
+  color: var(--sc-plum);
+}
+
+/* Message de démonstration */
+
+.sc-auth-message {
+  margin: 15px 0 0;
+  padding: 11px 13px;
+  border: 1px solid #e2cce9;
+  border-radius: 8px;
+  background: #f6edf9;
+  color: var(--sc-plum);
+  font-size: 12px;
+}
+
+.sc-auth-page [hidden] {
+  display: none !important;
+}
+
+/* Écrans de faible hauteur */
+
+@media (min-width: 768px) and (max-height: 760px) {
+  .sc-auth-shell {
+    padding-top: 14px;
+    padding-bottom: 20px;
+  }
+
+  .sc-auth-brand-wrap {
+    margin-bottom: 17px;
+  }
+
+  .sc-auth-form-wrap {
+    padding-top: 26px;
+    padding-bottom: 26px;
+  }
+
+  .sc-auth-heading {
+    margin-bottom: 20px;
+  }
+
+  .sc-auth-visual > img {
+    height: 265px;
+  }
+
+  .sc-auth-visual > p {
+    font-size: 23px;
+  }
+}
+
+/* Responsive */
+
+@media (max-width: 991.98px) {
+  .sc-auth-shell {
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+
+  .sc-auth-card {
+    grid-template-columns: 40% minmax(0, 60%);
+  }
+
+  .sc-auth-visual {
+    padding: 20px;
+  }
+
+  .sc-auth-visual > img {
+    height: 300px;
+  }
+
+  .sc-auth-visual > p {
+    font-size: 23px;
+  }
+
+  .sc-auth-form-wrap {
+    padding: 30px;
+  }
+
+  .sc-auth-heading h1 {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .sc-auth-shell {
+    padding: 19px 18px 30px;
+  }
+
+  .sc-auth-brand-wrap {
+    margin: 22px 0 25px;
+  }
+
+  .sc-auth-brand-wrap .sc-brand-text > span {
+    font-size: 25px;
+  }
+
+  .sc-auth-card {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 500px;
+  }
+
+  .sc-auth-visual {
+    display: none;
+  }
+
+  .sc-auth-form-wrap {
+    padding: 32px 28px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .sc-auth-brand-wrap .sc-brand-text > span {
+    font-size: 23px;
+  }
+
+  .sc-auth-brand-wrap .sc-brand-text small {
+    font-size: 7px;
+    letter-spacing: 2px;
+  }
+
+  .sc-auth-form-wrap {
+    padding: 29px 22px;
+  }
+
+  .sc-auth-heading h1 {
+    font-size: 37px;
+  }
+
+  .sc-auth-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.7px;
+  }
+
+  .sc-auth-description {
+    font-size: 13px;
+  }
+}
