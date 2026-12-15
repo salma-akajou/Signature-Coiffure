@@ -464,6 +464,11 @@ html {
   background: #efdef3;
 }
 
+.sc-accueil-page .sc-service-caption {
+  justify-content: center;
+  text-align: center;
+}
+
 /* ==========================================
    À PROPOS
    ========================================== */
