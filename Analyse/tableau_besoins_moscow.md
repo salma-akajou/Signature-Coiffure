@@ -13,7 +13,7 @@ Ce tableau priorise les besoins fonctionnels de Signature Coiffure selon la mét
 |---|---|---|
 | M01 | Création de compte et connexion client | La réservation nécessite un compte ; sans authentification, aucune fonctionnalité métier n'est accessible. |
 | M02 | Connexion de l'administrateur avec rôle dédié | L'espace d'administration doit être protégé et distinct de l'espace client. |
-| M03 | Catalogue des prestations (nom, photo, description, prix, disponibilité) | Cœur de la vitrine : sans prestations visibles, aucune réservation n'est possible. |
+| M03 | Catalogue des prestations (nom, photo, description, prix, catégorie, disponibilité) | Cœur de la vitrine : sans prestations visibles, aucune réservation n'est possible. |
 | M04 | Présentation des coiffeurs et des prestations qu'ils réalisent | Nécessaire pour choisir un coiffeur compatible avec la prestation sélectionnée. |
 | M05 | Réservation d'un rendez-vous (prestation → coiffeur → date → créneau → confirmation) | Fonctionnalité centrale de l'application. |
 | M06 | Vérification complète des disponibilités avant confirmation (prestation, coiffeur, jour d'ouverture, créneau autorisé, créneau non passé) | Garantit des rendez-vous valides et cohérents avec les règles du salon. |
@@ -29,6 +29,7 @@ Ce tableau priorise les besoins fonctionnels de Signature Coiffure selon la mét
 | M16 | Modification du profil client (coordonnées et mot de passe) | Besoin explicite ; garantit des coordonnées à jour. |
 | M17 | Conservation du prix au moment de la réservation | Exigence explicite ; évite qu'un changement de tarif modifie des réservations passées. |
 | M18 | Sécurité de base : requêtes préparées (PDO), hachage des mots de passe, contrôle des rôles, protection CSRF et XSS | Exigences non négociables pour une application manipulant des comptes et des données personnelles. |
+| M19 | Gestion des catégories par l'administrateur (ajout, modification, suppression si non utilisée par une prestation) | Nécessaire pour classer durablement un catalogue varié ; la suppression protégée évite de casser le rattachement des prestations existantes. |
 
 ## Should have
 
@@ -39,6 +40,7 @@ Ce tableau priorise les besoins fonctionnels de Signature Coiffure selon la mét
 | S03 | Récapitulatif de la réservation avant confirmation | Réduit les erreurs de saisie ; peut être simplifié dans une première version. |
 | S04 | Interface responsive (ordinateur, tablette, téléphone) | Important pour l'usage réel, mais le parcours fonctionne d'abord sur ordinateur. |
 | S05 | Page d'accueil complète (présentation, aperçu prestations/équipe, section « À propos », étapes de réservation, horaires) | Valorise la vitrine, mais une version simplifiée de l'accueil n'empêche pas de réserver. |
+| S06 | Filtrage du catalogue des prestations par catégorie | Facilite la navigation dans un catalogue varié ; le catalogue reste consultable et réservable sans ce filtre. |
 
 ## Could have
 

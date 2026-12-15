@@ -7,6 +7,7 @@ Elle permet de découvrir les prestations, de consulter la présentation des coi
 ## Objectifs du projet
 
 - Présenter le salon, ses prestations et son équipe.
+- Classer les prestations par catégorie pour faciliter la consultation et le filtrage du catalogue.
 - Faciliter la réservation de rendez-vous.
 - Afficher les créneaux disponibles pour chaque coiffeur.
 - Éviter les doubles réservations.
@@ -36,7 +37,7 @@ Le visiteur peut :
 
 - Consulter la page d’accueil.
 - Découvrir la présentation du salon.
-- Consulter le catalogue des prestations et leurs tarifs.
+- Consulter le catalogue des prestations et leurs tarifs, et le filtrer par catégorie.
 - Consulter la page de l’équipe.
 - Découvrir les prestations réalisées par chaque coiffeur.
 - Consulter les horaires et les coordonnées du salon.
@@ -64,6 +65,7 @@ L’administrateur peut :
 - Consulter un tableau de bord.
 - Ajouter et modifier les prestations.
 - Rendre une prestation disponible ou indisponible à la réservation.
+- Ajouter, modifier et supprimer les catégories de prestations, une catégorie n'étant supprimable que si elle n'est associée à aucune prestation.
 - Ajouter et modifier les coiffeurs.
 - Associer les prestations réalisées par chaque coiffeur.
 - Rendre un coiffeur disponible ou indisponible pour les nouvelles réservations.
@@ -126,7 +128,12 @@ Chaque prestation comprend :
 - Une photo.
 - Une description.
 - Un prix.
+- Une catégorie.
 - Un bouton permettant de commencer la réservation.
+
+Chaque prestation appartient à une seule catégorie (par exemple Coiffure, Onglerie, Soins, Bien-être ou Maquillage), utilisée pour classer le catalogue. Le client peut filtrer les prestations affichées par catégorie. Ces catégories sont des données gérées par l’administrateur, pas des valeurs fixées dans le code.
+
+L’administrateur gère les catégories indépendamment des prestations : il peut en ajouter, en modifier ou en supprimer. Une catégorie ne peut être supprimée que si elle n’est associée à aucune prestation.
 
 L’administrateur peut rendre une prestation indisponible. Elle n’est alors plus proposée pour les nouvelles réservations.
 
@@ -316,7 +323,7 @@ Le règlement des prestations s’effectue directement au salon.
 | Page | Contenu |
 |---|---|
 | Accueil | Présentation principale, aperçu des prestations et de l’équipe, section À propos, étapes de réservation et informations pratiques |
-| Les prestations | Catalogue complet des prestations disponibles avec photos, descriptions, tarifs et accès à la réservation |
+| Les prestations | Catalogue complet des prestations disponibles, classées par catégorie et filtrables, avec photos, descriptions, tarifs et accès à la réservation |
 | Notre équipe | Présentation des coiffeurs disponibles, prestations réalisées et accès à la réservation |
 | Inscription | Création d’un compte client |
 | Connexion | Authentification des clients et de l’administrateur |
@@ -346,7 +353,9 @@ Les pages du client utilisent la même identité visuelle et la même navigation
 |---|---|
 | Tableau de bord | Indicateurs et prochains rendez-vous |
 | Gestion des prestations | Liste des prestations et gestion de leur disponibilité |
-| Ajouter / modifier une prestation | Nom, description, photo, prix et disponibilité |
+| Ajouter / modifier une prestation | Nom, description, photo, prix, catégorie et disponibilité |
+| Gestion des catégories | Liste des catégories, avec suppression possible uniquement si aucune prestation ne leur est associée |
+| Ajouter / modifier une catégorie | Nom et description |
 | Gestion des coiffeurs | Liste des coiffeurs et disponibilité à la réservation |
 | Ajouter / modifier un coiffeur | Informations du coiffeur, disponibilité et prestations réalisées |
 | Planning des rendez-vous | Liste des rendez-vous avec filtres par date, coiffeur et statut |
@@ -368,6 +377,9 @@ Une seule page de connexion est prévue. Après authentification, le client est 
 - Les heures de début autorisées vont de 10 h à 20 h, par intervalles d’une heure.
 - Chaque rendez-vous occupe un créneau d’une heure.
 - Les prestations proposées doivent pouvoir être réalisées en une heure maximum.
+- Chaque prestation appartient à une seule catégorie ; une catégorie peut regrouper zéro, une ou plusieurs prestations.
+- Le nom d’une catégorie est unique.
+- Une catégorie ne peut être supprimée que si elle n’est associée à aucune prestation.
 - Une réservation concerne un seul client, un seul coiffeur et une seule prestation.
 - Seules les prestations et les coiffeurs disponibles peuvent être sélectionnés.
 - Le coiffeur choisi doit réaliser la prestation sélectionnée.

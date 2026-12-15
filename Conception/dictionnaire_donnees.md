@@ -30,9 +30,19 @@ Fiche d'un coiffeur du salon. Ne dispose pas de compte de connexion.
 | presentation | Texte | — | Obligatoire | Courte présentation affichée sur la page équipe |
 | est_disponible | Booléen | — | Obligatoire, valeur par défaut vraie | Disponibilité du coiffeur pour de nouvelles réservations |
 
+## CATEGORIE
+
+Catégorie permettant de classer les prestations dans le catalogue (par exemple Coiffure, Onglerie, Soins, Bien-être, Maquillage). Ces catégories sont des données modifiables par l'administrateur, pas des valeurs fixées dans le code.
+
+| Champ | Type | Taille / format | Contraintes | Description |
+|---|---|---|---|---|
+| id_categorie | Entier | — | Clé primaire, auto-incrément | Identifiant unique de la catégorie |
+| nom | Chaîne de caractères | 50 | Obligatoire, unique | Nom de la catégorie |
+| description | Texte | — | Facultatif | Description de la catégorie |
+
 ## PRESTATION
 
-Prestation proposée par le salon.
+Prestation proposée par le salon. Appartient à une seule catégorie.
 
 | Champ | Type | Taille / format | Contraintes | Description |
 |---|---|---|---|---|
@@ -42,6 +52,7 @@ Prestation proposée par le salon.
 | photo | Chaîne de caractères | 255 | Obligatoire | Chemin de la photo de la prestation |
 | prix | Décimal | 6,2 | Obligatoire, positif | Tarif actuel de la prestation |
 | est_disponible | Booléen | — | Obligatoire, valeur par défaut vraie | Disponibilité de la prestation pour de nouvelles réservations |
+| id_categorie | Entier | — | Obligatoire, clé étrangère vers CATEGORIE | Catégorie à laquelle appartient la prestation |
 
 ## REALISER (association COIFFEUR ↔ PRESTATION)
 
@@ -87,3 +98,6 @@ Ces règles, issues des fonctionnalités et règles de gestion décrites dans le
 - Un rendez-vous ne peut être marqué TERMINE que par l'administrateur, après la prestation.
 - Les statuts TERMINE et ANNULE sont définitifs : un rendez-vous dans l'un de ces statuts ne peut plus être modifié, et un rendez-vous ANNULE ne peut pas être réactivé.
 - Une prestation ou un coiffeur lié à des rendez-vous existants n'est jamais supprimé ; il est seulement rendu indisponible (`est_disponible = faux`).
+- Le nom d'une catégorie est unique.
+- Chaque prestation appartient à exactement une catégorie.
+- Une catégorie ne peut être supprimée que si elle n'est associée à aucune prestation.

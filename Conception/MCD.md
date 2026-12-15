@@ -28,6 +28,14 @@ Notation Merise. Basé sur le dictionnaire de données et sur les besoins décri
 | presentation | Texte |
 | est_disponible | Booléen |
 
+### CATEGORIE
+
+| Propriété | Type |
+|---|---|
+| id_categorie (identifiant) | Entier |
+| nom | Chaîne de caractères |
+| description | Texte |
+
 ### PRESTATION
 
 | Propriété | Type |
@@ -51,6 +59,15 @@ Notation Merise. Basé sur le dictionnaire de données et sur les besoins décri
 | date_creation | Date et heure |
 
 ## Associations et cardinalités
+
+### CLASSER — entre CATEGORIE et PRESTATION
+
+Une prestation appartient à exactement une catégorie ; une catégorie peut classer plusieurs prestations, ou aucune.
+
+| Entité | Cardinalité | Lecture |
+|---|---|---|
+| CATEGORIE | 0,n | Une catégorie classe de 0 à n prestations |
+| PRESTATION | 1,1 | Une prestation est classée dans exactement 1 catégorie |
 
 ### REALISER — entre COIFFEUR et PRESTATION
 
@@ -100,12 +117,15 @@ erDiagram
     COIFFEUR ||--o{ RENDEZVOUS : "assurer"
     PRESTATION ||--o{ RENDEZVOUS : "concerner"
     COIFFEUR }o--o{ PRESTATION : "realiser"
+    CATEGORIE ||--o{ PRESTATION : "classer"
 ```
 
 ## Contraintes d'intégrité (hors cardinalités)
 
 Ces règles complètent le MCD ; elles sont détaillées dans le [dictionnaire de données](dictionnaire_donnees.md) et seront implémentées au niveau de la base de données et de l'application :
 
+- Unicité du nom dans CATEGORIE.
+- Une CATEGORIE ne peut être supprimée que si aucune PRESTATION ne lui est associée.
 - Unicité de l'e-mail dans UTILISATEUR.
 - Seul un UTILISATEUR de rôle CLIENT peut être lié à un RENDEZVOUS via RESERVER.
 - Le COIFFEUR lié à un RENDEZVOUS doit réaliser la PRESTATION liée à ce même RENDEZVOUS (cohérence entre ASSURER, CONCERNE et REALISER).
