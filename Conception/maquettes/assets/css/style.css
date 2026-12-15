@@ -2517,3 +2517,36 @@ html {
     font-size: 13px;
   }
 }
+
+/* Photo de connexion plus allongée */
+
+.sc-auth-visual {
+  justify-content: flex-start;
+  padding: 25px;
+}
+
+.sc-auth-visual > img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 200px 200px 0 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+.sc-auth-visual > p {
+  margin-top: 20px;
+}
+
+/* Évite une carte trop haute sur les petits écrans */
+@media (min-width: 768px) and (max-height: 760px) {
+  .sc-auth-visual {
+    padding: 20px;
+  }
+
+  .sc-auth-visual > img {
+    height: auto;
+    max-height: 330px;
+    aspect-ratio: 4 / 5;
+  }
+}
