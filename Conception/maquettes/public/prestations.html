@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Nos prestations — Signature Coiffure</title>
+
+  <meta name="description"
+        content="Découvrez les prestations de coiffure, onglerie, soins, bien-être et maquillage de Signature Coiffure.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="sc-site sc-catalog-page">
+
+  <!-- Même navigation que l’accueil -->
+  <header class="sc-header">
+    <nav class="navbar navbar-expand-lg"
+         aria-label="Navigation principale">
+
+      <div class="container sc-container">
+
+        <a href="accueil.html"
+           class="navbar-brand sc-brand"
+           aria-label="Signature Coiffure, accueil">
+
+          <span class="sc-monogram" aria-hidden="true">
+            <span>S</span>
+            <span>C</span>
+          </span>
+
+          <span class="sc-brand-text">
+            <span>Signature Coiffure</span>
+            <small>COIFFURE & BEAUTÉ</small>
+          </span>
+        </a>
+
+        <button class="navbar-toggler sc-navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navigation"
+                aria-controls="navigation"
+                aria-expanded="false"
+                aria-label="Ouvrir le menu">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navigation">
+
+          <ul class="navbar-nav ms-auto sc-nav-links">
+            <li class="nav-item">
+              <a href="accueil.html" class="nav-link">Accueil</a>
+            </li>
+
+            <li class="nav-item">
+              <a href="prestations.html"
+                 class="nav-link active"
+                 aria-current="page">
+                Prestations
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a href="equipe.html" class="nav-link">Notre équipe</a>
+            </li>
+
+            <li class="nav-item">
+              <a href="accueil.html#apropos" class="nav-link">
+                À propos
+              </a>
+            </li>
+          </ul>
+
+          <div class="sc-nav-actions">
+            <a href="connexion.html"
+               class="sc-button sc-button-outline sc-button-small">
+              Connexion
+            </a>
+
+            <a href="../client/reserver.html"
+               class="sc-button sc-button-primary sc-button-small">
+              Réserver
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Présentation -->
+    <section class="sc-catalog-hero"
+             aria-labelledby="titre-catalogue">
+
+      <div class="container sc-container">
+
+        <nav class="sc-catalog-breadcrumb" aria-label="Fil d’Ariane">
+          <ol>
+            <li><a href="accueil.html">Accueil</a></li>
+            <li aria-current="page">Prestations</li>
+          </ol>
+        </nav>
+
+        <div class="sc-catalog-intro">
+          <h1 id="titre-catalogue">
+            À chaque envie, sa touche de beauté.
+          </h1>
+
+          <p>
+            Coiffure, soins et mise en beauté : découvrez nos prestations
+            et choisissez votre prochain moment pour vous.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="container sc-container">
+
+      <!-- Recherche et filtre horizontaux -->
+      <section class="sc-catalog-filters"
+               aria-label="Rechercher une prestation">
+
+        <div class="sc-catalog-search">
+          <label for="recherche" class="visually-hidden">
+            Rechercher une prestation
+          </label>
+
+          <i class="bi bi-search" aria-hidden="true"></i>
+
+          <input
+            type="search"
+            id="recherche"
+            class="form-control"
+            placeholder="Rechercher une prestation…">
+        </div>
+
+        <div class="sc-catalog-category">
+          <label for="categorie">Catégorie</label>
+
+          <select id="categorie" class="form-select">
+            <option value="">Toutes les catégories</option>
+            <option value="coiffure">Coiffure</option>
+            <option value="onglerie">Onglerie</option>
+            <option value="soins">Soins</option>
+            <option value="bien-etre">Bien-être</option>
+            <option value="maquillage">Maquillage</option>
+          </select>
+        </div>
+
+      </section>
+
+      <p class="sc-catalog-slot-note">
+        Un rendez-vous, une prestation, un créneau d’une heure.
+      </p>
+
+      <!-- Catalogue -->
+      <section class="sc-catalog-section"
+               aria-labelledby="titre-prestations">
+
+        <div class="sc-catalog-heading">
+          <h2 id="titre-prestations">Nos prestations</h2>
+
+          <span id="nombre-prestations"
+                class="sc-catalog-count"
+                aria-live="polite">
+            16 prestations
+          </span>
+        </div>
+
+        <div class="sc-catalog-grid">
+
+          <article class="sc-catalog-card" data-categorie="coiffure">
+            <img src="../assets/images/prestation-coupe.png"
+                 alt="Coupe femme et coiffage">
+
+            <div class="sc-catalog-card-content">
+              <h3>Coupe femme & coiffage</h3>
+              <p>
+                Une coupe personnalisée selon vos envies et la nature
+                de vos cheveux. Le coiffage apporte une finition
+                soignée à votre nouvelle coupe.
+              </p>
+
+              <div class="sc-catalog-card-bottom">
+                <span class="sc-catalog-price">30 €</span>
+                <a href="../client/reserver.html?prestation=1"
+                   class="sc-catalog-book"
+                   aria-label="Réserver une coupe femme et coiffage">
+                  Réserver
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="sc-catalog-card" data-categorie="coiffure">
+            <img src="../assets/images/brushing-lisse.png"
+                 alt="Cheveux longs avec un brushing lisse">
+
+            <div class="sc-catalog-card-content">
+              <h3>Brushing lisse</h3>
+              <p>
+                Un séchage travaillé pour des cheveux souples et
+                disciplinés. Une finition lisse qui met en valeur
+                votre coupe.
+              </p>
+
+              <div class="sc-catalog-card-bottom">
+                <span class="sc-catalog-price">30 €</span>
+                <a href="../client/reserver.html?prestation=2"
+                   class="sc-catalog-book"
+                   aria-label="Réserver un brushing lisse">
+                  Réserver
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="sc-catalog-card" data-categorie="coiffure">
+            <img src="../assets/images/brushing-ondule.png"
+                 alt="Cheveux avec un brushing ondulé"
+                 loading="lazy">
+
+            <div class="sc-catalog-card-content">
+              <h3>Brushing ondulé</h3>
+              <p>
+                Des ondulations souples pour apporter du mouvement
+                et du volume. Un coiffage élégant pour le quotidien
+                ou une occasion.
+              </p>
+
+              <div class="sc-catalog-card-bottom">
+                <span class="sc-catalog-price">35 €</span>
+                <a href="../client/reserver.html?prestation=3"
+                   class="sc-catalog-book"
+                   aria-label="Réserver un brushing ondulé">
+                  Réserver
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="sc-catalog-card" data-categorie="coiffure">
+            <img src="../assets/images/chignon-soiree.png"
+                 alt="Chignon de soirée entièrement attaché"
+                 loading="lazy">
+
+            <div class="sc-catalog-card-content">
+              <h3>Chignon de soirée</h3>
+              <p>
+                Cheveux entièrement attachés, avec une forme adaptée
+                à vos envies pour votre soirée.
+              </p>
+
+              <div class="sc-catalog-card-bottom">
+                <span class="sc-catalog-price">45 €</span>
+                <a href="../client/reserver.html?prestation=4"
+                   class="sc-catalog-book"
+                   aria-label="Réserver un chignon de soirée">
+                  Réserver
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="sc-catalog-card" data-categorie="coiffure">
+            <img src="../assets/images/demi-attache-soiree.png"
+                 alt="Coiffure de soirée en demi-attache"
+                 loading="lazy">
+
+            <div class="sc-catalog-card-content">
+              <h3>Demi-attache de soirée</h3>
+              <p>
+                Une partie des cheveux attachée et des longueurs
+                libres, lisses ou ondulées selon votre choix.
+              </p>
+
+              <div class="sc-catalog-card-bottom">
+                <span class="sc-catalog-price">40 €</span>
+                <a href="../client/reserver.html?prestation=5"
+                   class="sc-catalog-book"
+                   aria-label="Réserver une demi-attache de soirée">
+                  Réserver
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="sc-catalog-card" data-categorie="coiffure">
+            <img src="../assets/images/prestation-coloration.png"
+                 alt="Application d’une coloration sur les racines"
+                 loading="lazy">
+
+            <div class="sc-catalog-card-content">
+              <h3>Retouche des racines</h3>
+              <p>
+                Une coloration ciblée pour harmoniser la repousse
+                avec vos longueurs. Le choix de la teinte est
+                défini avec la professionnelle.
+              </p>
+
+              <div class="sc-catalog-card-bottom">
+                <span class="sc-catalog-price">45 €</span>
+                <a href="../client/reserver.html?prestation=6"
+                   class="sc-catalog-book"
+                   aria-label="Réserver une retouche des racines">
+                  Réserver
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="sc-catalog-card" data-categorie="onglerie">
+            <img src="../assets/images/prestation-manucure.png"
+                 alt="Soin des ongles des mains"
+                 loading="lazy">
+
+            <div class="sc-catalog-card-content">
+              <h3>Manucure classique</h3>
+              <p>
+                Mise en forme des ongles et soin des cuticules.
+                Un entretien délicat pour des mains nettes
+                et soignées.
+              </p>
+
+              <div class="sc-catalog-card-bottom">
+                <span class="sc-catalog-price">25 €</span>
+                <a href="../client/reserver.html?prestation=7"
+                   class="sc-catalog-book"
+                   aria-label="Réserver une manucure classique">
+                  Réserver
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="sc-catalog-card" data-categorie="onglerie">
+            <img src="../assets/images/prestation-pedicure.png"
+                 alt="Soin esthétique des pieds"
+                 loading="lazy">
+
+            <div class="sc-catalog-card-content">
+              <h3>Pédicure esthétique</h3>
+              <p>
+                Un soin de beauté des pieds avec entretien des
+                ongles. Une pause agréable pour retrouver
+                des pieds soignés.
+              </p>
+
+              <div class="sc-catalog-card-bottom">
+                <span class="sc-catalog-price">30 €</span>
+                <a href="../client/reserver.html?prestation=8"
+                   class="sc-catalog-book"
+                   aria-label="Réserver une pédicure esthétique">
+                  Réserver
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="sc-catalog-card" data-categorie="onglerie">
+            <img src="../assets/images/prestation-vernis.png"
+                 alt="Application d’un vernis sur les ongles"
+                 loading="lazy">
+
+            <div class="sc-catalog-card-content">
+              <h3>Vernis semi-permanent</h3>
+              <p>
+                Préparation des ongles et application d’une couleur
+                de votre choix. Une finition brillante pour
+                mettre vos mains en valeur.
+              </p>
+
+              <div class="sc-catalog-card-bottom">
+                <span class="sc-catalog-price">30 €</span>
+                <a href="../client/reserver.html?prestation=9"
+                   class="sc-catalog-book"
+                   aria-label="Réserver un vernis semi-permanent">
+                  Réserver
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="sc-catalog-card" data-categorie="soins">
+            <img src="../assets/images/soin-capillaire.png"
+                 alt="Application d’un soin hydratant pour les cheveux"
+                 loading="lazy">
+
+            <div class="sc-catalog-card-content">
+              <h3>Soin capillaire hydratant</h3>
+              <p>
+                Un soin adapté aux cheveux en manque de douceur.
+                Il aide à retrouver des longueurs plus souples
+                et faciles à coiffer.
+              </p>
+
+              <div class="sc-catalog-card-bottom">
+                <span class="sc-catalog-price">35 €</span>
+                <a href="../client/reserver.html?prestation=10"
+                   class="sc-catalog-book"
+                   aria-label="Réserver un soin capillaire hydratant">
+                  Réserver
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="sc-catalog-card" data-categorie="soins">
+            <img src="../assets/images/prestation-hydrafacial.png"
+                 alt="Soin hydrafacial du visage"
+                 loading="lazy">
+
+            <div class="sc-catalog-card-content">
+              <h3>Soin hydrafacial</h3>
+              <p>
+                Un soin du visage nettoyant et hydratant.
+                Une parenthèse pour prendre soin de votre peau
+                et raviver son éclat.
+              </p>
+
+              <div class="sc-catalog-card-bottom">
+                <span class="sc-catalog-price">60 €</span>
+                <a href="../client/reserver.html?prestation=11"
+                   class="sc-catalog-book"
+                   aria-label="Réserver un soin hydrafacial">
+                  Réserver
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="sc-catalog-card" data-categorie="bien-etre">
+            <img src="../assets/images/massage-cabine.png"
+                 alt="Cabine de massage avec serviettes et huiles"
+                 loading="lazy">
+
+            <div class="sc-catalog-card-content">
+              <h3>Massage du dos</h3>
+              <p>
+                Un massage de bien-être ciblé sur le dos et les
+                épaules. Un moment de détente pour relâcher
+                les tensions du quotidien.
+              </p>
+
+              <div class="sc-catalog-card-bottom">
+                <span class="sc-catalog-price">35 €</span>
+                <a href="../client/reserver.html?prestation=12"
+                   class="sc-catalog-book"
+                   aria-label="Réserver un massage du dos">
+                  Réserver
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="sc-catalog-card" data-categorie="maquillage">
+            <img src="../assets/images/maquillage-naturel.png"
+                 alt="Maquillage naturel du visage"
+                 loading="lazy">
+
+            <div class="sc-catalog-card-content">
+              <h3>Maquillage naturel</h3>
+              <p>
+                Un teint frais et un maquillage léger adapté à
+                votre visage. Une mise en beauté discrète
+                qui souligne vos traits.
+              </p>
+
+              <div class="sc-catalog-card-bottom">
+                <span class="sc-catalog-price">30 €</span>
+                <a href="../client/reserver.html?prestation=13"
+                   class="sc-catalog-book"
+                   aria-label="Réserver un maquillage naturel">
+                  Réserver
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="sc-catalog-card" data-categorie="maquillage">
+            <img src="../assets/images/maquillage-soiree.png"
+                 alt="Maquillage de soirée"
+                 loading="lazy">
+
+            <div class="sc-catalog-card-content">
+              <h3>Maquillage de soirée</h3>
+              <p>
+                Un maquillage plus soutenu selon votre tenue
+                et vos envies. Le regard et le teint sont
+                travaillés pour votre occasion.
+              </p>
+
+              <div class="sc-catalog-card-bottom">
+                <span class="sc-catalog-price">45 €</span>
+                <a href="../client/reserver.html?prestation=14"
+                   class="sc-catalog-book"
+                   aria-label="Réserver un maquillage de soirée">
+                  Réserver
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="sc-catalog-card" data-categorie="soins">
+            <img src="../assets/images/laser-aisselles.png"
+                 alt="Appareil d’épilation laser dans la cabine de soins"
+                 loading="lazy">
+
+            <div class="sc-catalog-card-content">
+              <h3>Épilation laser des aisselles</h3>
+              <p>
+                Une séance ciblée sur les aisselles, précédée d’un
+                échange avec la professionnelle pour vérifier
+                si le soin vous convient.
+              </p>
+
+              <div class="sc-catalog-card-bottom">
+                <span class="sc-catalog-price">45 €</span>
+                <a href="../client/reserver.html?prestation=15"
+                   class="sc-catalog-book"
+                   aria-label="Réserver une épilation laser des aisselles">
+                  Réserver
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="sc-catalog-card" data-categorie="soins">
+            <img src="../assets/images/laser-demi-jambes.png"
+                 alt="Soin laser sur la partie inférieure d’une jambe"
+                 loading="lazy">
+
+            <div class="sc-catalog-card-content">
+              <h3>Épilation laser des demi-jambes</h3>
+              <p>
+                Une séance sur la partie inférieure des jambes,
+                avec un protocole adapté après vérification
+                de votre peau et de votre pilosité.
+              </p>
+
+              <div class="sc-catalog-card-bottom">
+                <span class="sc-catalog-price">80 €</span>
+                <a href="../client/reserver.html?prestation=16"
+                   class="sc-catalog-book"
+                   aria-label="Réserver une épilation laser des demi-jambes">
+                  Réserver
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+
+        <div id="aucun-resultat" class="sc-catalog-empty" hidden>
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <p>Aucune prestation ne correspond à votre recherche.</p>
+        </div>
+
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Même footer que l’accueil -->
+  <footer class="sc-footer">
+    <div class="container sc-container">
+
+      <div class="row g-4 g-lg-5">
+
+        <div class="col-lg-4">
+          <a href="accueil.html"
+             class="sc-brand sc-footer-brand"
+             aria-label="Signature Coiffure, accueil">
+
+            <span class="sc-monogram" aria-hidden="true">
+              <span>S</span>
+              <span>C</span>
+            </span>
+
+            <span class="sc-brand-text">
+              <span>Signature Coiffure</span>
+              <small>COIFFURE & BEAUTÉ</small>
+            </span>
+          </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <h2>Le salon</h2>
+
+          <ul class="sc-footer-links">
+            <li><a href="accueil.html">Accueil</a></li>
+            <li><a href="prestations.html">Prestations</a></li>
+            <li><a href="equipe.html">Notre équipe</a></li>
+            <li><a href="accueil.html#apropos">À propos</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <h2>Votre espace</h2>
+
+          <ul class="sc-footer-links">
+            <li><a href="connexion.html">Connexion</a></li>
+            <li><a href="inscription.html">Créer un compte</a></li>
+            <li>
+              <a href="../client/mes-rendez-vous.html">
+                Mes rendez-vous
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+          <h2>Nous trouver</h2>
+
+          <ul class="sc-footer-contact">
+            <li>
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              <span>12 Rue de la Convalescence, 97600 Mamoudzou</span>
+            </li>
+
+            <li>
+              <i class="bi bi-telephone" aria-hidden="true"></i>
+              <span>0269 61 23 45</span>
+            </li>
+
+            <li>
+              <i class="bi bi-clock" aria-hidden="true"></i>
+              <span>Lundi–samedi : 10 h–21 h</span>
+            </li>
+
+            <li>
+              <i class="bi bi-calendar-x" aria-hidden="true"></i>
+              <span>Dimanche fermé</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="sc-footer-bottom">
+        <p>
+          © Signature Coiffure — Coiffure & Beauté.
+          Tous droits réservés.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const recherche = document.getElementById("recherche");
+    const categorie = document.getElementById("categorie");
+    const cartes = document.querySelectorAll(".sc-catalog-card");
+    const compteur = document.getElementById("nombre-prestations");
+    const messageVide = document.getElementById("aucun-resultat");
+
+    function normaliser(texte) {
+      return texte
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .trim();
+    }
+
+    function filtrerPrestations() {
+      const terme = normaliser(recherche.value);
+      let nombreVisible = 0;
+
+      cartes.forEach(function (carte) {
+        const titre = carte.querySelector("h3").textContent;
+        const description = carte.querySelector("p").textContent;
+
+        const rechercheCorrespond =
+          normaliser(titre + " " + description).includes(terme);
+
+        const categorieCorrespond =
+          categorie.value === "" ||
+          carte.dataset.categorie === categorie.value;
+
+        const afficher =
+          rechercheCorrespond && categorieCorrespond;
+
+        carte.hidden = !afficher;
+
+        if (afficher) {
+          nombreVisible++;
+        }
+      });
+
+      compteur.textContent =
+        nombreVisible +
+        (nombreVisible > 1 ? " prestations" : " prestation");
+
+      messageVide.hidden = nombreVisible !== 0;
+    }
+
+    // Accepte les liens de l'accueil : prestations.html#coiffure, etc.
+    const categorieDemandee = window.location.hash.substring(1);
+
+    const categorieExiste = Array.from(categorie.options).some(
+      function (option) {
+        return option.value === categorieDemandee;
+      }
+    );
+
+    // L'ancien lien #visage de l'accueil correspond à « Soins ».
+    if (categorieDemandee === "visage") {
+      categorie.value = "soins";
+    } else if (categorieExiste) {
+      categorie.value = categorieDemandee;
+    }
+
+    recherche.addEventListener("input", filtrerPrestations);
+    categorie.addEventListener("change", filtrerPrestations);
+
+    filtrerPrestations();
+  </script>
+
+</body>
+</html>
