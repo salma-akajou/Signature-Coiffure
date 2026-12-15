@@ -1,0 +1,1179 @@
+/* ==========================================
+   SIGNATURE COIFFURE — BASE
+   ========================================== */
+
+:root {
+  --sc-plum: #43234e;
+  --sc-violet: #8653a3;
+  --sc-violet-dark: #70418e;
+  --sc-lavender: #eee6fa;
+  --sc-pink: #fbe5ef;
+  --sc-background: #fffafc;
+  --sc-text: #4d3853;
+  --sc-muted: #7b667f;
+  --sc-border: #e8d9e9;
+  --sc-white: #fff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.sc-site {
+  margin: 0;
+  background: var(--sc-background);
+  color: var(--sc-text);
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.sc-site *,
+.sc-site *::before,
+.sc-site *::after {
+  box-sizing: border-box;
+}
+
+.sc-site img {
+  max-width: 100%;
+}
+
+.sc-site a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sc-site a:focus-visible,
+.sc-site button:focus-visible {
+  outline: 3px solid var(--sc-violet);
+  outline-offset: 5px;
+}
+
+.sc-site h1,
+.sc-site h2,
+.sc-site h3 {
+  color: var(--sc-plum);
+}
+
+.sc-container {
+  max-width: 1280px;
+  padding-right: 25px;
+  padding-left: 25px;
+}
+
+/* ==========================================
+   LOGO TYPOGRAPHIQUE
+   ========================================== */
+
+.sc-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 17px;
+  margin-right: 0;
+  color: var(--sc-plum);
+}
+
+.sc-monogram {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 57px;
+  height: 65px;
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+}
+
+.sc-monogram > span:first-child {
+  position: absolute;
+  top: -10px;
+  left: 1px;
+  font-size: 52px;
+  line-height: 1.3;
+}
+
+.sc-monogram > span:last-child {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  font-size: 43px;
+  line-height: 1;
+}
+
+.sc-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-left: 17px;
+  border-left: 1px solid #bfa8c6;
+}
+
+.sc-brand-text > span {
+  font-family: "Playfair Display", serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.8px;
+}
+
+.sc-brand-text small {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+/* ==========================================
+   NAVIGATION
+   ========================================== */
+
+.sc-header {
+  background: #fffdfefa;
+  border-bottom: 1px solid #f2eaf3;
+}
+
+.sc-header .navbar {
+  min-height: 88px;
+  padding: 10px 0;
+}
+
+.sc-nav-links {
+  align-items: center;
+  gap: 16px;
+}
+
+.sc-header .navbar-nav .nav-link {
+  position: relative;
+  padding: 12px 4px;
+  color: var(--sc-plum);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.sc-header .navbar-nav .nav-link:hover {
+  color: var(--sc-violet);
+}
+
+.sc-header .navbar-nav .nav-link.active::after {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  left: 4px;
+  height: 2px;
+  background: var(--sc-violet);
+  content: "";
+}
+
+.sc-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 25px;
+}
+
+.sc-navbar-toggler {
+  padding: 4px 9px;
+  border: 1px solid var(--sc-border);
+  color: var(--sc-plum);
+  font-size: 27px;
+  line-height: 1.3;
+}
+
+.sc-navbar-toggler:focus {
+  box-shadow: 0 0 0 3px rgb(134 83 163 / 15%);
+}
+
+/* ==========================================
+   BOUTONS ET LIENS
+   ========================================== */
+
+.sc-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 23px;
+  border: 1px solid transparent;
+  border-radius: 30px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.sc-site .sc-button-primary {
+  border-color: var(--sc-violet);
+  background: var(--sc-violet);
+  color: #fff;
+}
+
+.sc-site .sc-button-primary:hover {
+  border-color: var(--sc-violet-dark);
+  background: var(--sc-violet-dark);
+  color: #fff;
+}
+
+.sc-site .sc-button-outline {
+  border-color: #94709f;
+  background: rgb(255 255 255 / 40%);
+  color: var(--sc-plum);
+}
+
+.sc-site .sc-button-outline:hover {
+  background: #f2e6f5;
+  color: var(--sc-plum);
+}
+
+.sc-button-small {
+  min-height: 38px;
+  padding: 8px 20px;
+  font-size: 12px;
+}
+
+.sc-site .sc-text-link {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  color: var(--sc-violet-dark);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+.sc-site .sc-text-link:hover {
+  color: var(--sc-plum);
+}
+
+/* ==========================================
+   HERO
+   ========================================== */
+
+.sc-hero {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      ellipse at 95% 45%,
+      #fce4ee 0%,
+      transparent 60%
+    ),
+    linear-gradient(110deg, #e9def7 0%, #f2e6f7 55%, #fae6ef 100%);
+}
+
+.sc-hero .row {
+  min-height: 550px;
+}
+
+.sc-hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 570px;
+  padding: 55px 0;
+}
+
+.sc-eyebrow {
+  margin: 0 0 20px;
+  color: var(--sc-violet-dark);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.sc-hero h1 {
+  max-width: 550px;
+  margin: 0 0 23px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(43px, 4.5vw, 64px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -1.8px;
+}
+
+.sc-hero-description {
+  max-width: 430px;
+  margin: 0 0 30px;
+  color: var(--sc-plum);
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.sc-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.sc-hero-photos {
+  position: relative;
+  width: 100%;
+  max-width: 580px;
+  height: 520px;
+  margin-left: auto;
+}
+
+.sc-hero-photos::before {
+  position: absolute;
+  top: -60px;
+  left: -50px;
+  width: 600px;
+  height: 650px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 20%);
+  content: "";
+}
+
+.sc-hero-photos img {
+  position: absolute;
+  display: block;
+  border: 6px solid #fffafc;
+  object-fit: cover;
+}
+
+.sc-hero-hair {
+  top: 22px;
+  left: 5px;
+  width: 67%;
+  height: 440px;
+  border-radius: 210px 210px 35px 35px;
+  object-position: center 35%;
+}
+
+.sc-hero-nails {
+  right: -5px;
+  bottom: 18px;
+  width: 43%;
+  height: 300px;
+  border-radius: 150px 150px 30px 30px;
+  object-position: center;
+}
+
+/* ==========================================
+   UNIVERS
+   ========================================== */
+
+.sc-universes {
+  padding: 19px 0;
+  border-bottom: 1px solid #f2e9f3;
+  background: #fcf4fc;
+}
+
+.sc-universes-list {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.sc-universes-list > a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 38px;
+  padding: 0 12px;
+  color: var(--sc-plum);
+  font-size: 14px;
+}
+
+.sc-universes-list > a + a {
+  border-left: 1px solid #e4cfe7;
+}
+
+.sc-universes-list i {
+  color: var(--sc-violet-dark);
+  font-size: 27px;
+}
+
+.sc-universes-list > a:hover {
+  color: var(--sc-violet);
+}
+
+/* ==========================================
+   SECTIONS
+   ========================================== */
+
+.sc-section {
+  padding: 58px 0;
+}
+
+.sc-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-bottom: 29px;
+}
+
+.sc-section-heading h2,
+.sc-about h2,
+.sc-how h2,
+.sc-booking-banner h2 {
+  margin: 0;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(27px, 2.8vw, 37px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.9px;
+}
+
+/* ==========================================
+   PRESTATIONS
+   ========================================== */
+
+.sc-service-card {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #f8eaf5;
+}
+
+.sc-service-card > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.sc-service-caption {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 12px 13px;
+}
+
+.sc-service-caption h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.sc-service-caption > span {
+  flex-shrink: 0;
+  color: var(--sc-plum);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.sc-service-card:hover .sc-service-caption {
+  background: #efdef3;
+}
+
+/* ==========================================
+   À PROPOS
+   ========================================== */
+
+.sc-about {
+  padding: 35px 0;
+  scroll-margin-top: 25px;
+  background: linear-gradient(110deg, #fcebf3, #faedf8);
+}
+
+.sc-about-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.55;
+  border-radius: 130px 130px 0 0;
+  object-fit: cover;
+}
+
+.sc-about-content {
+  padding: 15px 0;
+}
+
+.sc-about h2 {
+  max-width: 490px;
+  margin-bottom: 22px;
+  font-size: clamp(30px, 3.1vw, 42px);
+}
+
+.sc-about p {
+  max-width: 510px;
+  margin: 0 0 17px;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.sc-about p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================
+   ÉQUIPE
+   ========================================== */
+
+.sc-team-section {
+  padding-bottom: 40px;
+}
+
+.sc-team-card {
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f7eaf5;
+  text-align: center;
+}
+
+.sc-team-card > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.15;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.sc-team-caption {
+  padding: 12px 8px;
+}
+
+.sc-team-caption h3 {
+  margin: 0 0 2px;
+  font-family: "Playfair Display", serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.sc-team-caption p {
+  margin: 0;
+  color: var(--sc-violet-dark);
+  font-size: 13px;
+}
+
+.sc-team-card:hover .sc-team-caption {
+  background: #efdef3;
+}
+
+/* ==========================================
+   COMMENT RÉSERVER
+   ========================================== */
+
+.sc-how {
+  padding: 15px 0 34px;
+}
+
+.sc-how h2 {
+  margin-bottom: 24px;
+}
+
+.sc-step {
+  position: relative;
+  height: 100%;
+  padding: 0 20px 0 10px;
+}
+
+.sc-how-steps > div + div .sc-step {
+  padding-left: 30px;
+  border-left: 1px solid var(--sc-border);
+}
+
+.sc-step-number {
+  display: inline-grid;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 11px;
+  place-items: center;
+  border-radius: 50%;
+  background: #f1e1f5;
+  color: var(--sc-violet-dark);
+  font-family: "Playfair Display", serif;
+  font-size: 27px;
+  font-weight: 600;
+}
+
+.sc-step h3 {
+  margin: 0 0 5px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.sc-step p {
+  max-width: 340px;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+/* ==========================================
+   BANDEAU RÉSERVATION
+   ========================================== */
+
+.sc-booking-section {
+  padding: 0 0 30px;
+}
+
+.sc-booking-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  overflow: hidden;
+  padding: 32px 42px;
+  border-radius: 27px;
+  background: linear-gradient(110deg, #f5e8f6, #e9d9f4);
+}
+
+.sc-booking-banner::after {
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 260px;
+  height: 260px;
+  border: 35px solid rgb(255 255 255 / 22%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.sc-booking-banner h2 {
+  position: relative;
+  z-index: 1;
+  font-size: clamp(26px, 2.7vw, 36px);
+}
+
+.sc-booking-banner .sc-button {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  min-width: 205px;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+.sc-footer {
+  padding: 34px 0 0;
+  background: #48244d;
+  color: #f8edf8;
+}
+
+.sc-footer-brand {
+  margin-top: 13px;
+  color: #fff;
+}
+
+.sc-footer-brand .sc-brand-text {
+  border-left-color: #ae8fb3;
+}
+
+.sc-footer-brand .sc-brand-text > span {
+  font-size: 24px;
+}
+
+.sc-footer h2 {
+  margin: 0 0 13px;
+  color: #fff;
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sc-footer-links,
+.sc-footer-contact {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sc-footer-links li + li {
+  margin-top: 4px;
+}
+
+.sc-footer-links a {
+  color: #efdfef;
+  font-size: 13px;
+}
+
+.sc-footer-links a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sc-footer-contact li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 6px;
+  color: #efdfef;
+  font-size: 12px;
+}
+
+.sc-footer-contact i {
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+.sc-footer-bottom {
+  margin-top: 28px;
+  padding: 15px 0;
+  border-top: 1px solid #85618a;
+  text-align: center;
+}
+
+.sc-footer-bottom p {
+  margin: 0;
+  color: #e8d8e9;
+  font-size: 11px;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 1199.98px) {
+  .sc-brand {
+    gap: 10px;
+  }
+
+  .sc-brand-text {
+    padding-left: 12px;
+  }
+
+  .sc-brand-text > span {
+    font-size: 21px;
+  }
+
+  .sc-brand-text small {
+    font-size: 8px;
+    letter-spacing: 2.4px;
+  }
+
+  .sc-nav-links {
+    gap: 10px;
+  }
+
+  .sc-nav-actions {
+    gap: 8px;
+    margin-left: 16px;
+  }
+
+  .sc-nav-actions .sc-button {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .sc-hero .row {
+    min-height: 510px;
+  }
+
+  .sc-hero-photos {
+    height: 480px;
+  }
+
+  .sc-hero-hair {
+    height: 400px;
+  }
+
+  .sc-hero-nails {
+    height: 275px;
+  }
+
+  .sc-section-heading {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .sc-footer-brand .sc-brand-text > span {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .sc-header .navbar {
+    min-height: 80px;
+  }
+
+  .sc-header .navbar-collapse {
+    padding: 15px 0 12px;
+  }
+
+  .sc-nav-links {
+    align-items: stretch;
+    gap: 3px;
+  }
+
+  .sc-header .navbar-nav .nav-link {
+    padding: 10px 0;
+  }
+
+  .sc-header .navbar-nav .nav-link.active::after {
+    right: auto;
+    left: 0;
+    width: 35px;
+  }
+
+  .sc-nav-actions {
+    margin-top: 15px;
+    margin-left: 0;
+  }
+
+  .sc-hero-content {
+    max-width: 650px;
+    padding: 45px 0 5px;
+  }
+
+  .sc-hero h1 {
+    max-width: 650px;
+    font-size: 55px;
+  }
+
+  .sc-hero-description {
+    max-width: 550px;
+  }
+
+  .sc-hero-photos {
+    max-width: 590px;
+    height: 460px;
+    margin: 0 auto;
+  }
+
+  .sc-hero-hair {
+    left: 25px;
+    width: 62%;
+    height: 410px;
+  }
+
+  .sc-hero-nails {
+    right: 20px;
+    bottom: 10px;
+    width: 40%;
+    height: 280px;
+  }
+
+  .sc-universes-list > a {
+    gap: 8px;
+    padding: 0 8px;
+    font-size: 12px;
+  }
+
+  .sc-universes-list i {
+    font-size: 23px;
+  }
+
+  .sc-about-photo {
+    max-height: 420px;
+  }
+
+  .sc-about-content {
+    padding: 5px 0 8px;
+  }
+
+  .sc-about h2,
+  .sc-about p {
+    max-width: none;
+  }
+
+  .sc-booking-banner {
+    padding: 30px;
+  }
+
+  .sc-footer-brand {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .sc-container {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .sc-hero h1 {
+    font-size: 46px;
+  }
+
+  .sc-hero-description {
+    font-size: 16px;
+  }
+
+  .sc-hero-photos {
+    height: 420px;
+  }
+
+  .sc-hero-hair {
+    top: 15px;
+    left: 5px;
+    width: 65%;
+    height: 365px;
+  }
+
+  .sc-hero-nails {
+    right: 0;
+    bottom: 12px;
+    width: 42%;
+    height: 255px;
+  }
+
+  .sc-universes-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px 0;
+  }
+
+  .sc-universes-list > a {
+    justify-content: flex-start;
+    padding-left: 13px;
+    font-size: 12px;
+  }
+
+  .sc-universes-list > a:nth-child(4) {
+    border-left: 0;
+  }
+
+  .sc-section {
+    padding: 40px 0;
+  }
+
+  .sc-section-heading h2 {
+    font-size: 29px;
+  }
+
+  .sc-about {
+    padding: 28px 0;
+  }
+
+  .sc-about-photo {
+    border-radius: 80px 80px 0 0;
+  }
+
+  .sc-about h2 {
+    font-size: 32px;
+  }
+
+  .sc-how {
+    padding-top: 5px;
+  }
+
+  .sc-how-steps > div + div .sc-step {
+    padding: 20px 10px 0;
+    border-top: 1px solid var(--sc-border);
+    border-left: 0;
+  }
+
+  .sc-step p {
+    max-width: none;
+  }
+
+  .sc-booking-banner {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 23px;
+    padding: 28px 25px;
+  }
+
+  .sc-booking-banner h2 {
+    font-size: 30px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .sc-container {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .sc-brand {
+    gap: 7px;
+  }
+
+  .sc-monogram {
+    width: 43px;
+    height: 54px;
+  }
+
+  .sc-monogram > span:first-child {
+    top: -5px;
+    font-size: 42px;
+  }
+
+  .sc-monogram > span:last-child {
+    top: 16px;
+    left: 15px;
+    font-size: 33px;
+  }
+
+  .sc-brand-text {
+    padding-left: 10px;
+  }
+
+  .sc-brand-text > span {
+    font-size: 20px;
+  }
+
+  .sc-brand-text small {
+    font-size: 7px;
+    letter-spacing: 2px;
+  }
+
+  .sc-hero-content {
+    padding-top: 34px;
+  }
+
+  .sc-eyebrow {
+    margin-bottom: 15px;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .sc-hero h1 {
+    margin-bottom: 18px;
+    font-size: 40px;
+    letter-spacing: -1.2px;
+  }
+
+  .sc-hero-description {
+    margin-bottom: 23px;
+    font-size: 15px;
+  }
+
+  .sc-hero-actions {
+    gap: 10px;
+  }
+
+  .sc-hero-actions .sc-button {
+    padding-right: 17px;
+    padding-left: 17px;
+    font-size: 12px;
+  }
+
+  .sc-hero-photos {
+    height: 350px;
+  }
+
+  .sc-hero-photos img {
+    border-width: 4px;
+  }
+
+  .sc-hero-hair {
+    top: 12px;
+    width: 67%;
+    height: 300px;
+  }
+
+  .sc-hero-nails {
+    bottom: 9px;
+    width: 43%;
+    height: 220px;
+  }
+
+  .sc-universes {
+    padding: 16px 0;
+  }
+
+  .sc-universes-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 0;
+  }
+
+  .sc-universes-list > a {
+    padding-left: 12px;
+    font-size: 12px;
+  }
+
+  .sc-universes-list > a:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .sc-universes-list > a:nth-child(even) {
+    border-left: 1px solid #e4cfe7;
+  }
+
+  .sc-section-heading {
+    margin-bottom: 22px;
+  }
+
+  .sc-section-heading h2 {
+    font-size: 27px;
+  }
+
+  .sc-site .sc-text-link {
+    font-size: 12px;
+  }
+
+  .sc-service-caption {
+    gap: 6px;
+    padding: 10px 8px;
+  }
+
+  .sc-service-caption h3,
+  .sc-service-caption > span {
+    font-size: 12px;
+  }
+
+  .sc-about h2 {
+    margin-bottom: 17px;
+    font-size: 29px;
+  }
+
+  .sc-about p {
+    font-size: 14px;
+  }
+
+  .sc-team-caption h3 {
+    font-size: 21px;
+  }
+
+  .sc-team-caption p {
+    font-size: 11px;
+  }
+
+  .sc-how h2 {
+    font-size: 28px;
+  }
+
+  .sc-step {
+    padding-left: 0;
+  }
+
+  .sc-step h3 {
+    font-size: 15px;
+  }
+
+  .sc-step p {
+    font-size: 13px;
+  }
+
+  .sc-booking-banner {
+    padding: 25px 20px;
+    border-radius: 20px;
+  }
+
+  .sc-booking-banner h2 {
+    font-size: 27px;
+  }
+
+  .sc-footer {
+    padding-top: 28px;
+  }
+
+  .sc-footer-brand .sc-brand-text > span {
+    font-size: 23px;
+  }
+
+  .sc-footer-bottom {
+    margin-top: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .sc-button {
+    transition: none;
+  }
+
+  .sc-site .collapsing {
+    transition: none;
+  }
+}
