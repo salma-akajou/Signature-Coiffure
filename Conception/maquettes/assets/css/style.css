@@ -2552,3 +2552,455 @@ html {
     aspect-ratio: 4 / 5;
   }
 }
+
+/* ==================================================
+   SIGNATURE COIFFURE — INSCRIPTION
+   ================================================== */
+
+.sc-register-page {
+  margin: 0;
+  min-height: 100vh;
+  color: #4d3853;
+  font-family: "DM Sans", sans-serif;
+  background:
+    radial-gradient(
+      ellipse at top left,
+      rgba(238, 230, 250, 0.95),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at bottom right,
+      rgba(251, 229, 239, 0.85),
+      transparent 55%
+    ),
+    #fffafc;
+}
+
+.sc-register-shell {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 20px 30px 35px;
+}
+
+/* Retour à l’accueil */
+
+.sc-register-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #70547d;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.sc-register-back:hover {
+  color: #43234e;
+}
+
+.sc-register-back i {
+  font-size: 17px;
+}
+
+/* Logo : même structure que les autres pages */
+
+.sc-register-brand-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 5px 0 24px;
+}
+
+.sc-register-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 17px;
+  color: #43234e;
+  text-decoration: none;
+}
+
+.sc-register-brand:hover {
+  color: #43234e;
+}
+
+.sc-register-brand .sc-monogram {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  width: 57px;
+  height: 65px;
+  font-family: "Playfair Display", serif;
+}
+
+.sc-register-brand .sc-monogram span:first-child {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  font-size: 52px;
+  font-weight: 500;
+}
+
+.sc-register-brand .sc-monogram span:last-child {
+  position: absolute;
+  top: 16px;
+  left: 18px;
+  font-size: 43px;
+  font-weight: 500;
+}
+
+.sc-register-brand .sc-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding-left: 19px;
+  border-left: 1px solid #d8c9dd;
+}
+
+.sc-register-brand .sc-brand-text > span {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.sc-register-brand .sc-brand-text small {
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+/* Carte principale */
+
+.sc-register-card {
+  display: grid;
+  grid-template-columns: 38% 62%;
+  width: 100%;
+  max-width: 1050px;
+  margin: 0 auto;
+  overflow: hidden;
+  background: #ffffff;
+  border: 1px solid #eadfeb;
+  border-radius: 23px;
+  box-shadow: 0 18px 55px rgba(85, 49, 103, 0.06);
+}
+
+/* Photo à gauche */
+
+.sc-register-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  background: linear-gradient(145deg, #eee5f6, #fbe7ef);
+}
+
+.sc-register-visual > img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 200px 200px 0 0;
+}
+
+.sc-register-visual > p {
+  margin: 22px 0 0;
+  color: #56335f;
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+  font-style: italic;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.sc-register-decoration {
+  display: block;
+  width: 45px;
+  height: 2px;
+  margin-top: 18px;
+  background: #b68ac6;
+  border-radius: 2px;
+}
+
+/* Contenu à droite */
+
+.sc-register-content {
+  min-width: 0;
+  padding: 30px 38px;
+}
+
+.sc-register-heading {
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.sc-register-eyebrow {
+  margin: 0 0 12px;
+  color: #8653a3;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.sc-register-heading h1 {
+  margin: 0 0 12px;
+  color: #43234e;
+  font-family: "Playfair Display", serif;
+  font-size: 42px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+.sc-register-description {
+  max-width: 390px;
+  margin: 0 auto;
+  color: #7b667f;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Champs */
+
+.sc-register-label {
+  display: inline-block;
+  margin-bottom: 7px;
+  color: #51375b;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.sc-register-label > span {
+  color: #a477b6;
+}
+
+.sc-register-input {
+  min-height: 44px;
+  padding: 10px 13px;
+  color: #4d3853;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  background-color: #ffffff;
+  border: 1px solid #d9cddd;
+  border-radius: 9px;
+}
+
+.sc-register-input::placeholder {
+  color: #a494aa;
+}
+
+.sc-register-input:focus {
+  color: #4d3853;
+  background-color: #ffffff;
+  border-color: #ab83be;
+  box-shadow: 0 0 0 3px rgba(134, 83, 163, 0.1);
+}
+
+/* Mot de passe et bouton œil */
+
+.sc-register-password {
+  position: relative;
+}
+
+.sc-register-password .sc-register-input {
+  padding-right: 43px;
+}
+
+.sc-register-eye {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 33px;
+  padding: 0;
+  color: #8653a3;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.sc-register-eye:hover {
+  background: #f5eef8;
+}
+
+.sc-register-eye:focus-visible {
+  outline: 2px solid #8653a3;
+  outline-offset: 1px;
+}
+
+.sc-register-eye i {
+  font-size: 18px;
+}
+
+.sc-register-hint {
+  margin: 10px 0 20px;
+  color: #8b7890;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* Bouton principal */
+
+.sc-register-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 20px;
+  color: #ffffff;
+  font-family: "DM Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  background: #8653a3;
+  border: 1px solid #8653a3;
+  border-radius: 30px;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+  cursor: pointer;
+}
+
+.sc-register-submit:hover {
+  color: #ffffff;
+  background: #70418e;
+  border-color: #70418e;
+}
+
+.sc-register-submit:focus-visible {
+  outline: 3px solid #cdb4df;
+  outline-offset: 3px;
+}
+
+/* Lien connexion */
+
+.sc-register-switch {
+  margin: 20px 0 0;
+  color: #7b667f;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.sc-register-switch a {
+  margin-left: 4px;
+  color: #8653a3;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sc-register-switch a:hover {
+  color: #70418e;
+  text-decoration: underline;
+}
+
+/* Message de démonstration */
+
+.sc-register-message {
+  margin: 15px 0 0;
+  padding: 11px 13px;
+  color: #70418e;
+  font-size: 12px;
+  line-height: 1.6;
+  background: #f6edf9;
+  border: 1px solid #e2cce9;
+  border-radius: 9px;
+}
+
+/* Tablette */
+
+@media (max-width: 991.98px) {
+  .sc-register-card {
+    grid-template-columns: 36% 64%;
+  }
+
+  .sc-register-visual {
+    padding: 20px;
+  }
+
+  .sc-register-visual > p {
+    font-size: 22px;
+  }
+
+  .sc-register-content {
+    padding: 28px;
+  }
+
+  .sc-register-heading h1 {
+    font-size: 37px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767.98px) {
+  .sc-register-shell {
+    padding: 18px 18px 30px;
+  }
+
+  .sc-register-brand-wrap {
+    margin: 20px 0 25px;
+  }
+
+  .sc-register-brand .sc-brand-text > span {
+    font-size: 24px;
+  }
+
+  .sc-register-brand .sc-brand-text small {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .sc-register-card {
+    grid-template-columns: 1fr;
+    max-width: 530px;
+    border-radius: 19px;
+  }
+
+  .sc-register-visual {
+    display: none;
+  }
+
+  .sc-register-content {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 399.98px) {
+  .sc-register-shell {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .sc-register-content {
+    padding: 27px 20px;
+  }
+
+  .sc-register-heading h1 {
+    font-size: 34px;
+  }
+
+  .sc-register-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.4px;
+  }
+
+  .sc-register-brand {
+    gap: 11px;
+  }
+
+  .sc-register-brand .sc-brand-text {
+    padding-left: 12px;
+  }
+
+  .sc-register-brand .sc-brand-text > span {
+    font-size: 21px;
+  }
+}
