@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Notre équipe — Signature Coiffure</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="sc-site sc-team-page">
+
+  <!-- Navigation identique à l’accueil -->
+  <header class="sc-header">
+    <nav class="navbar navbar-expand-lg"
+         aria-label="Navigation principale">
+
+      <div class="container sc-container">
+
+        <a href="accueil.html"
+           class="navbar-brand sc-brand"
+           aria-label="Signature Coiffure, accueil">
+
+          <span class="sc-monogram" aria-hidden="true">
+            <span>S</span>
+            <span>C</span>
+          </span>
+
+          <span class="sc-brand-text">
+            <span>Signature Coiffure</span>
+            <small>COIFFURE & BEAUTÉ</small>
+          </span>
+        </a>
+
+        <button class="navbar-toggler sc-navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navigation"
+                aria-controls="navigation"
+                aria-expanded="false"
+                aria-label="Ouvrir le menu">
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navigation">
+
+          <ul class="navbar-nav ms-auto sc-nav-links">
+            <li class="nav-item">
+              <a href="accueil.html" class="nav-link">Accueil</a>
+            </li>
+
+            <li class="nav-item">
+              <a href="prestations.html" class="nav-link">
+                Prestations
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a href="equipe.html"
+                 class="nav-link active"
+                 aria-current="page">
+                Notre équipe
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a href="accueil.html#apropos" class="nav-link">
+                À propos
+              </a>
+            </li>
+          </ul>
+
+          <div class="sc-nav-actions">
+            <a href="connexion.html"
+               class="sc-button sc-button-outline sc-button-small">
+              Connexion
+            </a>
+
+            <a href="../client/reserver.html"
+               class="sc-button sc-button-primary sc-button-small">
+              Réserver
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Introduction -->
+    <section class="sc-team-hero"
+             aria-labelledby="titre-equipe">
+
+      <div class="container sc-container">
+
+        <nav aria-label="Fil d’Ariane">
+          <ol class="sc-team-breadcrumb">
+            <li><a href="accueil.html">Accueil</a></li>
+            <li aria-current="page">Notre équipe</li>
+          </ol>
+        </nav>
+
+        <h1 id="titre-equipe">
+          Des talents, une même attention pour vous.
+        </h1>
+
+        <p>
+          Rencontrez les professionnelles qui vous accompagnent
+          et choisissez celle qui prendra soin de vous.
+        </p>
+
+      </div>
+    </section>
+
+    <div class="container sc-container">
+
+      <!-- Filtre -->
+      <section class="sc-team-filter"
+               aria-label="Filtrer les professionnelles">
+
+        <p>Choisir selon votre envie</p>
+
+        <div class="sc-team-filter-field">
+          <label for="filtre-prestation">Prestation</label>
+
+          <select id="filtre-prestation" class="form-select">
+            <option value="">Toutes les prestations</option>
+            <option value="1">Coupe femme & coiffage</option>
+            <option value="2">Brushing lisse</option>
+            <option value="3">Brushing ondulé</option>
+            <option value="4">Chignon de soirée</option>
+            <option value="5">Demi-attache de soirée</option>
+            <option value="6">Retouche des racines</option>
+            <option value="7">Manucure classique</option>
+            <option value="8">Pédicure esthétique</option>
+            <option value="9">Vernis semi-permanent</option>
+            <option value="10">Soin capillaire hydratant</option>
+            <option value="11">Soin hydrafacial</option>
+            <option value="12">Massage du dos</option>
+            <option value="13">Maquillage naturel</option>
+            <option value="14">Maquillage de soirée</option>
+            <option value="15">Épilation laser des aisselles</option>
+            <option value="16">Épilation laser des demi-jambes</option>
+          </select>
+        </div>
+
+      </section>
+
+      <!-- Équipe -->
+      <section class="sc-team-directory"
+               aria-label="Les professionnelles du salon">
+
+        <p class="sc-team-result-count"
+           id="nombre-professionnelles"
+           aria-live="polite">
+          6 professionnelles
+        </p>
+
+        <div class="sc-team-directory-grid">
+
+          <!-- Sarah -->
+          <article class="sc-professional-card"
+                   id="sarah"
+                   data-professionnel="1"
+                   data-prestations="1 2 3">
+
+            <img
+              src="../assets/images/equipe-sarah.png"
+              alt="Sarah, professionnelle du salon"
+              class="sc-professional-photo"
+              width="600"
+              height="800">
+
+            <div class="sc-professional-content">
+              <h2>Sarah</h2>
+
+              <p class="sc-professional-description">
+                À l’écoute de vos envies, Sarah vous accompagne
+                pour une coupe et un coiffage qui vous ressemblent.
+              </p>
+
+              <h3>Ses prestations</h3>
+
+              <ul class="sc-professional-services">
+                <li>Coupe femme & coiffage</li>
+                <li>Brushing lisse</li>
+                <li>Brushing ondulé</li>
+              </ul>
+
+              <a href="../client/reserver.html?professionnel=1"
+                 class="sc-button sc-button-primary sc-professional-book"
+                 aria-label="Réserver avec Sarah">
+                Réserver avec elle
+              </a>
+            </div>
+
+          </article>
+
+          <!-- Inès -->
+          <article class="sc-professional-card"
+                   id="ines"
+                   data-professionnel="2"
+                   data-prestations="4 5 6">
+
+            <img
+              src="../assets/images/equipe-ines.png"
+              alt="Inès, professionnelle du salon"
+              class="sc-professional-photo"
+              width="600"
+              height="800">
+
+            <div class="sc-professional-content">
+              <h2>Inès</h2>
+
+              <p class="sc-professional-description">
+                Inès soigne les couleurs et les détails pour
+                mettre vos cheveux en valeur au quotidien
+                comme en soirée.
+              </p>
+
+              <h3>Ses prestations</h3>
+
+              <ul class="sc-professional-services">
+                <li>Retouche des racines</li>
+                <li>Chignon de soirée</li>
+                <li>Demi-attache de soirée</li>
+              </ul>
+
+              <a href="../client/reserver.html?professionnel=2"
+                 class="sc-button sc-button-primary sc-professional-book"
+                 aria-label="Réserver avec Inès">
+                Réserver avec elle
+              </a>
+            </div>
+
+          </article>
+
+          <!-- Maya -->
+          <article class="sc-professional-card"
+                   id="maya"
+                   data-professionnel="3"
+                   data-prestations="7 8 9">
+
+            <img
+              src="../assets/images/equipe-maya.png"
+              alt="Maya, professionnelle du salon"
+              class="sc-professional-photo"
+              width="600"
+              height="800"
+              loading="lazy">
+
+            <div class="sc-professional-content">
+              <h2>Maya</h2>
+
+              <p class="sc-professional-description">
+                Maya prend soin de vos mains et de vos pieds
+                avec précision, pour une finition soignée
+                et élégante.
+              </p>
+
+              <h3>Ses prestations</h3>
+
+              <ul class="sc-professional-services">
+                <li>Manucure classique</li>
+                <li>Pédicure esthétique</li>
+                <li>Vernis semi-permanent</li>
+              </ul>
+
+              <a href="../client/reserver.html?professionnel=3"
+                 class="sc-button sc-button-primary sc-professional-book"
+                 aria-label="Réserver avec Maya">
+                Réserver avec elle
+              </a>
+            </div>
+
+          </article>
+
+          <!-- Amélie -->
+          <article class="sc-professional-card"
+                   id="amelie"
+                   data-professionnel="4"
+                   data-prestations="10 11 12">
+
+            <img
+              src="../assets/images/equipe-amelie.png"
+              alt="Amélie, professionnelle du salon"
+              class="sc-professional-photo"
+              width="600"
+              height="800"
+              loading="lazy">
+
+            <div class="sc-professional-content">
+              <h2>Amélie</h2>
+
+              <p class="sc-professional-description">
+                Amélie vous accueille pour une parenthèse
+                de soin et de détente adaptée à vos envies.
+              </p>
+
+              <h3>Ses prestations</h3>
+
+              <ul class="sc-professional-services">
+                <li>Soin hydrafacial</li>
+                <li>Soin capillaire hydratant</li>
+                <li>Massage du dos</li>
+              </ul>
+
+              <a href="../client/reserver.html?professionnel=4"
+                 class="sc-button sc-button-primary sc-professional-book"
+                 aria-label="Réserver avec Amélie">
+                Réserver avec elle
+              </a>
+            </div>
+
+          </article>
+
+          <!-- Leïla -->
+          <article class="sc-professional-card"
+                   id="leila"
+                   data-professionnel="5"
+                   data-prestations="15 16">
+
+            <img
+              src="../assets/images/equipe-leila.png"
+              alt="Leïla, professionnelle du salon"
+              class="sc-professional-photo"
+              width="600"
+              height="800"
+              loading="lazy">
+
+            <div class="sc-professional-content">
+              <h2>Leïla</h2>
+
+              <p class="sc-professional-description">
+                Leïla vous accompagne avec attention lors
+                de votre séance et vous explique chaque
+                étape du soin.
+              </p>
+
+              <h3>Ses prestations</h3>
+
+              <ul class="sc-professional-services">
+                <li>Épilation laser des aisselles</li>
+                <li>Épilation laser des demi-jambes</li>
+              </ul>
+
+              <a href="../client/reserver.html?professionnel=5"
+                 class="sc-button sc-button-primary sc-professional-book"
+                 aria-label="Réserver avec Leïla">
+                Réserver avec elle
+              </a>
+            </div>
+
+          </article>
+
+          <!-- Julie -->
+          <article class="sc-professional-card"
+                   id="julie"
+                   data-professionnel="6"
+                   data-prestations="13 14">
+
+            <img
+              src="../assets/images/equipe-julie.png"
+              alt="Julie, professionnelle du salon"
+              class="sc-professional-photo"
+              width="600"
+              height="800"
+              loading="lazy">
+
+            <div class="sc-professional-content">
+              <h2>Julie</h2>
+
+              <p class="sc-professional-description">
+                Julie souligne vos traits avec une mise
+                en beauté douce ou plus soutenue,
+                selon votre occasion.
+              </p>
+
+              <h3>Ses prestations</h3>
+
+              <ul class="sc-professional-services">
+                <li>Maquillage naturel</li>
+                <li>Maquillage de soirée</li>
+              </ul>
+
+              <a href="../client/reserver.html?professionnel=6"
+                 class="sc-button sc-button-primary sc-professional-book"
+                 aria-label="Réserver avec Julie">
+                Réserver avec elle
+              </a>
+            </div>
+
+          </article>
+
+        </div>
+
+        <div id="aucune-professionnelle"
+             class="sc-team-empty"
+             hidden>
+          <i class="bi bi-person" aria-hidden="true"></i>
+          <p>Aucune professionnelle ne correspond à cette prestation.</p>
+        </div>
+
+      </section>
+
+      <!-- Invitation -->
+      <section class="sc-team-invitation"
+               aria-label="Découvrir les prestations">
+
+        <p>Votre moment beauté commence par une rencontre.</p>
+
+        <a href="prestations.html" class="sc-text-link">
+          Découvrir les prestations
+          <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </a>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <!-- Footer identique à l’accueil -->
+  <footer class="sc-footer">
+    <div class="container sc-container">
+
+      <div class="row g-4 g-lg-5">
+
+        <div class="col-lg-4">
+          <a href="accueil.html"
+             class="sc-brand sc-footer-brand"
+             aria-label="Signature Coiffure, accueil">
+
+            <span class="sc-monogram" aria-hidden="true">
+              <span>S</span>
+              <span>C</span>
+            </span>
+
+            <span class="sc-brand-text">
+              <span>Signature Coiffure</span>
+              <small>COIFFURE & BEAUTÉ</small>
+            </span>
+          </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <h2>Le salon</h2>
+
+          <ul class="sc-footer-links">
+            <li><a href="accueil.html">Accueil</a></li>
+            <li><a href="prestations.html">Prestations</a></li>
+            <li><a href="equipe.html">Notre équipe</a></li>
+            <li><a href="accueil.html#apropos">À propos</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <h2>Votre espace</h2>
+
+          <ul class="sc-footer-links">
+            <li><a href="connexion.html">Connexion</a></li>
+            <li><a href="inscription.html">Créer un compte</a></li>
+            <li>
+              <a href="../client/mes-rendez-vous.html">
+                Mes rendez-vous
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+          <h2>Nous trouver</h2>
+
+          <ul class="sc-footer-contact">
+            <li>
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              <span>12 Rue de la Convalescence, 97600 Mamoudzou</span>
+            </li>
+
+            <li>
+              <i class="bi bi-telephone" aria-hidden="true"></i>
+              <span>0269 61 23 45</span>
+            </li>
+
+            <li>
+              <i class="bi bi-clock" aria-hidden="true"></i>
+              <span>Lundi–samedi : 10 h–21 h</span>
+            </li>
+
+            <li>
+              <i class="bi bi-calendar-x" aria-hidden="true"></i>
+              <span>Dimanche fermé</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="sc-footer-bottom">
+        <p>
+          © Signature Coiffure — Coiffure & Beauté.
+          Tous droits réservés.
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const filtre = document.getElementById("filtre-prestation");
+    const cartes = document.querySelectorAll(".sc-professional-card");
+    const compteur = document.getElementById("nombre-professionnelles");
+    const messageVide = document.getElementById("aucune-professionnelle");
+
+    function filtrerEquipe() {
+      const prestation = filtre.value;
+      let nombreVisible = 0;
+
+      cartes.forEach(function (carte) {
+        const prestations = carte.dataset.prestations.split(" ");
+        const afficher =
+          prestation === "" || prestations.includes(prestation);
+
+        carte.hidden = !afficher;
+
+        if (afficher) {
+          nombreVisible++;
+        }
+
+        // Transmet la professionnelle et, si sélectionnée,
+        // la prestation au formulaire de réservation.
+        let lien =
+          "../client/reserver.html?professionnel=" +
+          carte.dataset.professionnel;
+
+        if (prestation && afficher) {
+          lien += "&prestation=" + prestation;
+        }
+
+        carte.querySelector(".sc-professional-book").href = lien;
+      });
+
+      compteur.textContent =
+        nombreVisible +
+        (nombreVisible > 1 ? " professionnelles" : " professionnelle");
+
+      messageVide.hidden = nombreVisible !== 0;
+    }
+
+    // Permet aussi l'ouverture avec equipe.html?prestation=4.
+    const parametres = new URLSearchParams(window.location.search);
+    const prestationDemandee = parametres.get("prestation");
+
+    const existe = Array.from(filtre.options).some(function (option) {
+      return option.value === prestationDemandee;
+    });
+
+    if (existe) {
+      filtre.value = prestationDemandee;
+    }
+
+    filtre.addEventListener("change", filtrerEquipe);
+    filtrerEquipe();
+  </script>
+
+</body>
+</html>

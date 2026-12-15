@@ -1670,3 +1670,475 @@ html {
     min-height: 0;
   }
 }
+
+/* ==========================================
+   SIGNATURE COIFFURE — NOTRE ÉQUIPE
+   ========================================== */
+
+/* Introduction */
+
+.sc-team-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 30px 0 45px;
+  background: linear-gradient(115deg, #eee4fa, #f7e8f7 70%, #fbdce9);
+}
+
+.sc-team-hero::after {
+  position: absolute;
+  right: -100px;
+  bottom: -180px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 20%);
+  content: "";
+  pointer-events: none;
+}
+
+.sc-team-hero .sc-container {
+  position: relative;
+  z-index: 1;
+}
+
+.sc-team-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.sc-team-breadcrumb li {
+  color: var(--sc-plum);
+  font-size: 12px;
+}
+
+.sc-team-breadcrumb li + li::before {
+  margin-right: 8px;
+  color: var(--sc-muted);
+  content: "/";
+}
+
+.sc-team-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.sc-team-hero h1 {
+  margin: 0 0 18px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(31px, 3.3vw, 45px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -1px;
+}
+
+.sc-team-hero p {
+  max-width: 950px;
+  margin: 0;
+  color: var(--sc-text);
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+/* Filtre horizontal */
+
+.sc-team-filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin-top: 30px;
+  padding: 20px 24px;
+  border: 1px solid #d9bfe8;
+  border-radius: 13px;
+  background: #fffafd;
+}
+
+.sc-team-filter > p {
+  margin: 0;
+  color: var(--sc-plum);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.sc-team-filter-field {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 50%;
+  min-width: 0;
+}
+
+.sc-team-filter-field label {
+  flex-shrink: 0;
+  margin: 0;
+  color: var(--sc-plum);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sc-team-filter-field .form-select {
+  min-width: 0;
+  min-height: 44px;
+  padding-left: 15px;
+  border-color: #cdb3da;
+  border-radius: 7px;
+  background-color: #fffafd;
+  color: var(--sc-plum);
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.sc-team-filter-field .form-select:focus {
+  border-color: var(--sc-violet);
+  box-shadow: 0 0 0 3px rgb(134 83 163 / 12%);
+}
+
+/* Liste */
+
+.sc-team-directory {
+  padding-top: 21px;
+}
+
+.sc-team-result-count {
+  margin: 0 0 28px;
+  color: var(--sc-violet-dark);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sc-team-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+}
+
+/* Fiches des professionnelles */
+
+.sc-professional-card {
+  display: grid;
+  grid-template-columns: 40% minmax(0, 1fr);
+  align-items: stretch;
+  gap: 23px;
+  min-width: 0;
+  padding: 19px;
+  border: 1px solid #dec8eb;
+  border-radius: 18px;
+  background: #fffafd;
+  scroll-margin-top: 20px;
+}
+
+.sc-professional-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
+  max-height: 450px;
+  border-radius: 150px 150px 12px 12px;
+  object-fit: cover;
+  object-position: center 35%;
+}
+
+.sc-professional-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 3px 0;
+}
+
+.sc-professional-content h2 {
+  margin: 0 0 12px;
+  color: var(--sc-plum);
+  font-family: "Playfair Display", serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.8px;
+}
+
+.sc-professional-description {
+  margin: 0 0 18px;
+  color: var(--sc-text);
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.sc-professional-content h3 {
+  margin: 0 0 8px;
+  color: var(--sc-violet-dark);
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sc-professional-services {
+  margin: 0 0 22px;
+  padding-left: 19px;
+  color: var(--sc-text);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.sc-professional-services li + li {
+  margin-top: 3px;
+}
+
+.sc-professional-book {
+  align-self: flex-start;
+  min-height: 40px;
+  margin-top: auto;
+  padding: 9px 21px;
+  font-size: 13px;
+}
+
+/* Derniers portraits : cadrage adapté */
+
+#leila .sc-professional-photo,
+#julie .sc-professional-photo {
+  object-position: center 45%;
+}
+
+/* Aucun résultat */
+
+.sc-team-page [hidden] {
+  display: none !important;
+}
+
+.sc-team-empty {
+  padding: 45px 20px;
+  border: 1px solid var(--sc-border);
+  border-radius: 14px;
+  background: #fff;
+  text-align: center;
+}
+
+.sc-team-empty > i {
+  display: block;
+  margin-bottom: 10px;
+  color: var(--sc-violet);
+  font-size: 32px;
+}
+
+.sc-team-empty p {
+  margin: 0;
+  color: var(--sc-muted);
+}
+
+/* Invitation */
+
+.sc-team-invitation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  margin: 38px 0 45px;
+  padding: 24px 28px;
+  border-radius: 16px;
+  background: #fae5f1;
+}
+
+.sc-team-invitation > p {
+  margin: 0;
+  color: var(--sc-plum);
+  font-family: "Playfair Display", serif;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.5px;
+}
+
+/* Responsive */
+
+@media (max-width: 1199.98px) {
+  .sc-professional-card {
+    grid-template-columns: 37% minmax(0, 1fr);
+    gap: 17px;
+    padding: 16px;
+  }
+
+  .sc-professional-photo {
+    min-height: 390px;
+  }
+
+  .sc-professional-content h2 {
+    font-size: 31px;
+  }
+
+  .sc-professional-description {
+    font-size: 13px;
+  }
+
+  .sc-professional-services {
+    font-size: 12px;
+  }
+
+  .sc-professional-book {
+    padding-right: 16px;
+    padding-left: 16px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .sc-team-directory-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sc-professional-card {
+    grid-template-columns: 34% minmax(0, 1fr);
+    gap: 27px;
+    padding: 22px;
+  }
+
+  .sc-professional-photo {
+    min-height: 330px;
+    max-height: 400px;
+  }
+
+  .sc-professional-content h2 {
+    font-size: 36px;
+  }
+
+  .sc-professional-description {
+    font-size: 15px;
+  }
+
+  .sc-professional-services {
+    font-size: 14px;
+  }
+
+  .sc-professional-book {
+    font-size: 13px;
+  }
+
+  .sc-team-filter-field {
+    width: 55%;
+    gap: 12px;
+  }
+
+  .sc-team-filter > p {
+    font-size: 16px;
+  }
+
+  .sc-team-invitation {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .sc-team-hero {
+    padding: 25px 0 35px;
+  }
+
+  .sc-team-hero h1 {
+    font-size: 35px;
+  }
+
+  .sc-team-hero p {
+    font-size: 14px;
+  }
+
+  .sc-team-filter {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 15px;
+    padding: 19px;
+  }
+
+  .sc-team-filter-field {
+    width: 100%;
+  }
+
+  .sc-team-filter-field label {
+    min-width: 75px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .sc-team-hero h1 {
+    font-size: 31px;
+  }
+
+  .sc-team-result-count {
+    margin-bottom: 21px;
+  }
+
+  .sc-team-directory-grid {
+    gap: 20px;
+  }
+
+  .sc-professional-card {
+    grid-template-columns: 35% minmax(0, 1fr);
+    gap: 15px;
+    padding: 14px;
+    border-radius: 14px;
+  }
+
+  .sc-professional-photo {
+    min-height: 340px;
+    max-height: none;
+  }
+
+  .sc-professional-content h2 {
+    margin-bottom: 10px;
+    font-size: 28px;
+  }
+
+  .sc-professional-description {
+    margin-bottom: 14px;
+    font-size: 12px;
+    line-height: 1.65;
+  }
+
+  .sc-professional-content h3 {
+    font-size: 13px;
+  }
+
+  .sc-professional-services {
+    margin-bottom: 18px;
+    padding-left: 16px;
+    font-size: 11px;
+  }
+
+  .sc-professional-book {
+    min-height: 37px;
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  .sc-team-invitation {
+    margin: 28px 0 32px;
+    padding: 22px;
+  }
+
+  .sc-team-invitation > p {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 359.98px) {
+  .sc-professional-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sc-professional-photo {
+    width: 70%;
+    height: 260px;
+    min-height: 0;
+    margin: 0 auto;
+  }
+
+  .sc-professional-content {
+    padding-top: 5px;
+  }
+
+  .sc-professional-description,
+  .sc-professional-services {
+    font-size: 13px;
+  }
+}
