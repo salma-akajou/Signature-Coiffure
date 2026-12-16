@@ -5577,3 +5577,111 @@ select.sc-book-input {
     font-size: 11px;
   }
 }
+
+/* ==================================================
+   ADMIN — GESTION DES RENDEZ-VOUS
+   ================================================== */
+
+/* Filtres horizontaux */
+
+.sc-admin-rdv-filters {
+  margin-bottom: 24px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #eadfed;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px rgba(96, 57, 113, 0.025);
+}
+
+.sc-admin-rdv-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #63416f;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sc-admin-rdv-input {
+  min-height: 42px;
+  padding: 9px 12px;
+  color: #51375b;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  background-color: #ffffff;
+  border: 1px solid #d8c9e0;
+  border-radius: 8px;
+}
+
+select.sc-admin-rdv-input {
+  padding-right: 35px;
+}
+
+.sc-admin-rdv-input::placeholder {
+  color: #a08baa;
+}
+
+.sc-admin-rdv-input:focus {
+  color: #51375b;
+  border-color: #ab83be;
+  box-shadow: 0 0 0 3px rgba(134, 83, 163, 0.1);
+}
+
+/* Recherche */
+
+.sc-admin-rdv-search {
+  position: relative;
+}
+
+.sc-admin-rdv-search > i {
+  position: absolute;
+  top: 50%;
+  left: 13px;
+  color: #9a78ac;
+  font-size: 16px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.sc-admin-rdv-search .sc-admin-rdv-input {
+  padding-left: 39px;
+}
+
+/* Compteur */
+
+.sc-admin-rdv-count {
+  margin: 7px 0 0;
+  color: #9870ac;
+  font-size: 12px;
+}
+
+/* Tableau */
+
+.sc-admin-rdv-table {
+  min-width: 950px;
+}
+
+.sc-admin-rdv-table > tbody > tr[hidden] {
+  display: none;
+}
+
+/* Aucun résultat */
+
+.sc-admin-rdv-empty {
+  margin: 0;
+  padding: 30px 15px;
+  color: #8b7890;
+  font-size: 13px;
+  text-align: center;
+}
+
+.sc-admin-rdv-empty[hidden] {
+  display: none;
+}
+
+/* Responsive */
+
+@media (max-width: 575.98px) {
+  .sc-admin-rdv-filters {
+    padding: 17px;
+  }
+}
