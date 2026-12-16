@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mon profil — Signature Coiffure</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="sc-site">
+
+  <!-- NAVBAR -->
+  <header class="sc-header">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container sc-container">
+
+        <a class="navbar-brand sc-brand" href="../public/accueil.html">
+          <span class="sc-monogram" aria-hidden="true">
+            <span>S</span>
+            <span>C</span>
+          </span>
+
+          <span class="sc-brand-text">
+            <span>Signature Coiffure</span>
+            <small>COIFFURE &amp; BEAUTÉ</small>
+          </span>
+        </a>
+
+        <button
+          class="navbar-toggler sc-navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navigation"
+          aria-controls="navigation"
+          aria-expanded="false"
+          aria-label="Afficher le menu"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navigation">
+
+          <ul class="navbar-nav ms-auto sc-nav-links">
+            <li class="nav-item">
+              <a class="nav-link" href="../public/accueil.html">
+                Accueil
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="../public/prestations.html">
+                Prestations
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="../public/equipe.html">
+                Notre équipe
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="../public/accueil.html#apropos">
+                À propos
+              </a>
+            </li>
+          </ul>
+
+          <!-- MENU CLIENTE -->
+          <div class="sc-nav-actions">
+            <div class="dropdown">
+
+              <button
+                class="sc-rdv-profile-toggle"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Ouvrir le menu de mon compte"
+              >
+                <span class="sc-rdv-profile-circle">
+                  <i class="bi bi-person" aria-hidden="true"></i>
+                </span>
+
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+              </button>
+
+              <ul class="dropdown-menu dropdown-menu-end sc-rdv-dropdown">
+                <li>
+                  <a class="dropdown-item" href="mes-rendez-vous.html">
+                    <i class="bi bi-calendar3" aria-hidden="true"></i>
+                    Mes rendez-vous
+                  </a>
+                </li>
+
+                <li>
+                  <a
+                    class="dropdown-item active"
+                    href="profil.html"
+                    aria-current="page"
+                  >
+                    <i class="bi bi-person" aria-hidden="true"></i>
+                    Mon profil
+                  </a>
+                </li>
+
+                <li><hr class="dropdown-divider"></li>
+
+                <li>
+                  <a class="dropdown-item" href="../public/connexion.html">
+                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                    Déconnexion
+                  </a>
+                </li>
+              </ul>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTENU -->
+  <main class="sc-profile-page">
+    <div class="container sc-container">
+
+      <nav class="sc-profile-breadcrumb" aria-label="Fil d’Ariane">
+        <a href="../public/accueil.html">Accueil</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Mon profil</span>
+      </nav>
+
+      <header class="sc-profile-heading">
+        <h1>Mon profil</h1>
+
+        <span class="sc-profile-heading-line" aria-hidden="true"></span>
+
+        <p>
+          Vos coordonnées et votre mot de passe, au même endroit.
+        </p>
+      </header>
+
+      <!-- FICHE UNIQUE -->
+      <div class="sc-profile-sheet">
+
+        <!-- COORDONNÉES -->
+        <section
+          class="sc-profile-section"
+          aria-labelledby="titre-coordonnees"
+        >
+          <header class="sc-profile-section-heading">
+            <p class="sc-profile-eyebrow">
+              01 — Mes informations
+            </p>
+
+            <h2 id="titre-coordonnees">Mes coordonnées</h2>
+
+            <p>Mettez à jour vos informations personnelles.</p>
+          </header>
+
+          <form id="form-coordonnees" method="post">
+            <div class="row g-3">
+
+              <div class="col-md-6">
+                <label for="nom" class="sc-profile-label">
+                  Nom
+                </label>
+
+                <input
+                  type="text"
+                  id="nom"
+                  name="nom"
+                  class="form-control sc-profile-input"
+                  value="Morel"
+                  autocomplete="family-name"
+                  maxlength="50"
+                  required
+                >
+              </div>
+
+              <div class="col-md-6">
+                <label for="prenom" class="sc-profile-label">
+                  Prénom
+                </label>
+
+                <input
+                  type="text"
+                  id="prenom"
+                  name="prenom"
+                  class="form-control sc-profile-input"
+                  value="Lina"
+                  autocomplete="given-name"
+                  maxlength="50"
+                  required
+                >
+              </div>
+
+              <div class="col-md-6">
+                <label for="email" class="sc-profile-label">
+                  Adresse e-mail
+                </label>
+
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="form-control sc-profile-input"
+                  value="lina.morel@exemple.fr"
+                  autocomplete="email"
+                  maxlength="100"
+                  required
+                >
+              </div>
+
+              <div class="col-md-6">
+                <label for="telephone" class="sc-profile-label">
+                  Téléphone
+                </label>
+
+                <input
+                  type="tel"
+                  id="telephone"
+                  name="telephone"
+                  class="form-control sc-profile-input"
+                  value="06 12 34 56 78"
+                  autocomplete="tel"
+                  maxlength="20"
+                  required
+                >
+              </div>
+
+            </div>
+
+            <div class="sc-profile-actions">
+              <button
+                type="submit"
+                class="sc-profile-button sc-profile-button-primary"
+              >
+                Enregistrer
+              </button>
+            </div>
+
+            <p
+              id="message-coordonnees"
+              class="sc-profile-message"
+              role="status"
+              hidden
+            ></p>
+          </form>
+        </section>
+
+        <!-- MOT DE PASSE -->
+        <section
+          class="sc-profile-section"
+          aria-labelledby="titre-mot-de-passe"
+        >
+          <header class="sc-profile-section-heading">
+            <p class="sc-profile-eyebrow">
+              02 — Sécurité du compte
+            </p>
+
+            <h2 id="titre-mot-de-passe">
+              Changer mon mot de passe
+            </h2>
+
+            <p>
+              Renseignez votre mot de passe actuel et choisissez le nouveau.
+            </p>
+          </header>
+
+          <form id="form-mot-de-passe" method="post">
+            <div class="row g-3">
+
+              <div class="col-lg-4">
+                <label for="mot-de-passe-actuel" class="sc-profile-label">
+                  Mot de passe actuel
+                </label>
+
+                <input
+                  type="password"
+                  id="mot-de-passe-actuel"
+                  name="mot_de_passe_actuel"
+                  class="form-control sc-profile-input"
+                  autocomplete="current-password"
+                  required
+                >
+              </div>
+
+              <div class="col-lg-4">
+                <label for="nouveau-mot-de-passe" class="sc-profile-label">
+                  Nouveau mot de passe
+                </label>
+
+                <input
+                  type="password"
+                  id="nouveau-mot-de-passe"
+                  name="nouveau_mot_de_passe"
+                  class="form-control sc-profile-input"
+                  autocomplete="new-password"
+                  minlength="8"
+                  aria-describedby="aide-mot-de-passe"
+                  required
+                >
+              </div>
+
+              <div class="col-lg-4">
+                <label
+                  for="confirmation-mot-de-passe"
+                  class="sc-profile-label"
+                >
+                  Confirmer le nouveau mot de passe
+                </label>
+
+                <input
+                  type="password"
+                  id="confirmation-mot-de-passe"
+                  name="confirmation_mot_de_passe"
+                  class="form-control sc-profile-input"
+                  autocomplete="new-password"
+                  minlength="8"
+                  required
+                >
+              </div>
+
+            </div>
+
+            <div class="sc-profile-password-bottom">
+              <p id="aide-mot-de-passe" class="sc-profile-hint">
+                Au moins 8 caractères pour le nouveau mot de passe.
+              </p>
+
+              <button
+                type="submit"
+                class="sc-profile-button sc-profile-button-outline"
+              >
+                Modifier le mot de passe
+              </button>
+            </div>
+
+            <p
+              id="message-mot-de-passe"
+              class="sc-profile-message"
+              role="status"
+              hidden
+            ></p>
+          </form>
+        </section>
+
+      </div>
+
+      <a href="mes-rendez-vous.html" class="sc-profile-back">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        Retour à mes rendez-vous
+      </a>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="sc-footer">
+    <div class="container sc-container">
+      <div class="row g-4">
+
+        <div class="col-lg-4">
+          <a
+            class="sc-brand sc-footer-brand"
+            href="../public/accueil.html"
+          >
+            <span class="sc-monogram" aria-hidden="true">
+              <span>S</span>
+              <span>C</span>
+            </span>
+
+            <span class="sc-brand-text">
+              <span>Signature Coiffure</span>
+              <small>COIFFURE &amp; BEAUTÉ</small>
+            </span>
+          </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <h3>Le salon</h3>
+
+          <ul>
+            <li><a href="../public/accueil.html">Accueil</a></li>
+            <li><a href="../public/prestations.html">Prestations</a></li>
+            <li><a href="../public/equipe.html">Notre équipe</a></li>
+            <li><a href="../public/accueil.html#apropos">À propos</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <h3>Votre espace</h3>
+
+          <ul>
+            <li><a href="mes-rendez-vous.html">Mes rendez-vous</a></li>
+            <li><a href="profil.html">Mon profil</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+          <h3>Nous trouver</h3>
+
+          <ul>
+            <li>
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              Adresse du salon
+            </li>
+
+            <li>
+              <i class="bi bi-telephone" aria-hidden="true"></i>
+              Téléphone du salon
+            </li>
+
+            <li>Lundi–samedi : 10 h–21 h</li>
+            <li>Dimanche : fermé</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="sc-footer-bottom">
+        © Signature Coiffure — Coiffure &amp; Beauté.
+        Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const formulaireCoordonnees =
+      document.getElementById("form-coordonnees");
+
+    const formulaireMotDePasse =
+      document.getElementById("form-mot-de-passe");
+
+    const nouveauMotDePasse =
+      document.getElementById("nouveau-mot-de-passe");
+
+    const confirmationMotDePasse =
+      document.getElementById("confirmation-mot-de-passe");
+
+    const messageCoordonnees =
+      document.getElementById("message-coordonnees");
+
+    const messageMotDePasse =
+      document.getElementById("message-mot-de-passe");
+
+    // Vérifier la confirmation du nouveau mot de passe.
+    function verifierConfirmation() {
+      const differents =
+        confirmationMotDePasse.value !== "" &&
+        confirmationMotDePasse.value !== nouveauMotDePasse.value;
+
+      confirmationMotDePasse.setCustomValidity(
+        differents
+          ? "Les deux nouveaux mots de passe doivent être identiques."
+          : ""
+      );
+    }
+
+    nouveauMotDePasse.addEventListener("input", verifierConfirmation);
+    confirmationMotDePasse.addEventListener("input", verifierConfirmation);
+
+    // Maquette : aucun enregistrement en base de données.
+    formulaireCoordonnees.addEventListener("submit", function (evenement) {
+      evenement.preventDefault();
+
+      messageCoordonnees.textContent =
+        "Maquette : les coordonnées sont valides. Leur enregistrement sera relié à PHP.";
+
+      messageCoordonnees.hidden = false;
+    });
+
+    formulaireMotDePasse.addEventListener("submit", function (evenement) {
+      evenement.preventDefault();
+
+      messageMotDePasse.textContent =
+        "Maquette : les champs sont valides. PHP vérifiera le mot de passe actuel avant d’enregistrer le nouveau.";
+
+      messageMotDePasse.hidden = false;
+    });
+
+    formulaireCoordonnees.addEventListener("input", function () {
+      messageCoordonnees.hidden = true;
+    });
+
+    formulaireMotDePasse.addEventListener("input", function () {
+      messageMotDePasse.hidden = true;
+    });
+  </script>
+
+</body>
+</html>

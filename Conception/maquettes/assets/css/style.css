@@ -4612,3 +4612,323 @@ select.sc-book-input {
     width: 100%;
   }
 }
+
+/* ==================================================
+   SIGNATURE COIFFURE — MON PROFIL
+   ================================================== */
+
+.sc-profile-page {
+  padding: 25px 0 30px;
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(238, 230, 250, 0.75),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at bottom left,
+      rgba(251, 229, 239, 0.75),
+      transparent 55%
+    ),
+    #fffafc;
+}
+
+/* Fil d’Ariane */
+
+.sc-profile-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 20px;
+  color: #634c6b;
+  font-size: 12px;
+}
+
+.sc-profile-breadcrumb a {
+  color: #8653a3;
+  text-decoration: none;
+}
+
+.sc-profile-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* En-tête */
+
+.sc-profile-heading {
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.sc-profile-heading h1 {
+  margin: 0;
+  color: #43234e;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(35px, 3.6vw, 47px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.sc-profile-heading-line {
+  display: block;
+  width: 35px;
+  height: 3px;
+  margin: 13px auto;
+  background: #e5b7d9;
+  border-radius: 3px;
+}
+
+.sc-profile-heading p {
+  margin: 0;
+  color: #7b667f;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Fiche unique */
+
+.sc-profile-sheet {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 28px 33px;
+  background: #ffffff;
+  border: 1px solid #d6b9e3;
+  border-radius: 17px;
+  box-shadow: 0 5px 20px rgba(96, 57, 113, 0.025);
+}
+
+/* Sections */
+
+.sc-profile-section + .sc-profile-section {
+  margin-top: 23px;
+  padding-top: 23px;
+  border-top: 1px solid #d9c3e5;
+}
+
+.sc-profile-section-heading {
+  margin-bottom: 19px;
+}
+
+.sc-profile-eyebrow {
+  margin: 0 0 7px;
+  color: #8653a3;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.sc-profile-section-heading h2 {
+  margin: 0 0 7px;
+  color: #43234e;
+  font-family: "Playfair Display", serif;
+  font-size: 29px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.sc-profile-section-heading > p:last-child {
+  margin-bottom: 0;
+  color: #7b667f;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Champs */
+
+.sc-profile-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #51375b;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.sc-profile-input {
+  min-height: 42px;
+  padding: 9px 12px;
+  color: #51375b;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  background-color: #ffffff;
+  border: 1px solid #cdb2dc;
+  border-radius: 7px;
+}
+
+.sc-profile-input:focus {
+  color: #51375b;
+  background-color: #ffffff;
+  border-color: #a778bf;
+  box-shadow: 0 0 0 3px rgba(134, 83, 163, 0.1);
+}
+
+/* Boutons */
+
+.sc-profile-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.sc-profile-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 9px 23px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  border: 1px solid #8653a3;
+  border-radius: 12px;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+  cursor: pointer;
+}
+
+.sc-profile-button-primary {
+  color: #ffffff;
+  background: #8653a3;
+}
+
+.sc-profile-button-primary:hover {
+  background: #70418e;
+  border-color: #70418e;
+}
+
+.sc-profile-button-outline {
+  color: #8653a3;
+  background: #ffffff;
+}
+
+.sc-profile-button-outline:hover {
+  color: #70418e;
+  background: #f4ebf9;
+}
+
+.sc-profile-button:focus-visible {
+  outline: 2px solid #8653a3;
+  outline-offset: 3px;
+}
+
+/* Bas du formulaire mot de passe */
+
+.sc-profile-password-bottom {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 17px;
+}
+
+.sc-profile-hint {
+  margin: 0;
+  color: #8b7890;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* Messages */
+
+.sc-profile-message {
+  margin: 15px 0 0;
+  padding: 11px 14px;
+  color: #70418e;
+  font-size: 12px;
+  line-height: 1.7;
+  background: #f4ecf8;
+  border: 1px solid #e0cce9;
+  border-radius: 8px;
+}
+
+.sc-profile-message[hidden] {
+  display: none;
+}
+
+/* Retour */
+
+.sc-profile-back {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 21px auto 0;
+  color: #8653a3;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.sc-profile-back i {
+  font-size: 18px;
+}
+
+.sc-profile-back:hover {
+  color: #70418e;
+  text-decoration: underline;
+}
+
+.sc-profile-back:focus-visible {
+  outline: 2px solid #8653a3;
+  outline-offset: 3px;
+}
+
+/* Responsive */
+
+@media (max-width: 991.98px) {
+  .sc-profile-sheet {
+    padding: 26px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .sc-profile-page {
+    padding-top: 20px;
+  }
+
+  .sc-profile-heading {
+    margin-bottom: 22px;
+  }
+
+  .sc-profile-heading p {
+    font-size: 13px;
+  }
+
+  .sc-profile-sheet {
+    padding: 23px 18px;
+    border-radius: 14px;
+  }
+
+  .sc-profile-section-heading h2 {
+    font-size: 25px;
+  }
+
+  .sc-profile-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+
+  .sc-profile-password-bottom {
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .sc-profile-actions,
+  .sc-profile-password-bottom {
+    align-items: stretch;
+  }
+
+  .sc-profile-button {
+    width: 100%;
+  }
+
+  .sc-profile-back {
+    font-size: 12px;
+  }
+}
