@@ -4132,3 +4132,483 @@ select.sc-book-input {
     gap: 8px;
   }
 }
+
+/* ==================================================
+   SIGNATURE COIFFURE — DÉTAIL DU RENDEZ-VOUS
+   ================================================== */
+
+.sc-detail-page {
+  padding: 24px 0 30px;
+  background:
+    radial-gradient(
+      ellipse at top right,
+      rgba(251, 229, 239, 0.8),
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at bottom left,
+      rgba(238, 230, 250, 0.55),
+      transparent 55%
+    ),
+    #fffafc;
+}
+
+/* Fil d’Ariane */
+
+.sc-detail-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  color: #634c6b;
+  font-size: 12px;
+}
+
+.sc-detail-breadcrumb a {
+  color: #8653a3;
+  text-decoration: none;
+}
+
+.sc-detail-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+/* En-tête */
+
+.sc-detail-heading {
+  margin-bottom: 23px;
+}
+
+.sc-detail-eyebrow {
+  margin: 0 0 10px;
+  color: #8653a3;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.sc-detail-heading h1 {
+  margin: 0 0 13px;
+  color: #43234e;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(34px, 3.5vw, 47px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.sc-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #8653a3;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.sc-detail-back i {
+  font-size: 18px;
+}
+
+.sc-detail-back:hover {
+  color: #70418e;
+  text-decoration: underline;
+}
+
+/* Carte principale */
+
+.sc-detail-card {
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  gap: 30px;
+  padding: 15px;
+  background: #ffffff;
+  border: 1px solid #eee0ed;
+  border-radius: 18px;
+  box-shadow: 0 5px 20px rgba(96, 57, 113, 0.06);
+}
+
+/* Photo de la prestation */
+
+.sc-detail-photo-wrap {
+  min-width: 0;
+}
+
+.sc-detail-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 350px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 12px;
+}
+
+/* Contenu */
+
+.sc-detail-content {
+  min-width: 0;
+  padding: 5px 7px 5px 0;
+}
+
+.sc-detail-category {
+  margin: 0 0 10px;
+  color: #8653a3;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+}
+
+.sc-detail-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 17px;
+  margin-bottom: 12px;
+}
+
+.sc-detail-title-row h2 {
+  margin: 0;
+  color: #43234e;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(27px, 2.6vw, 36px);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.sc-detail-description {
+  margin: 0 0 20px;
+  color: #7b667f;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Statut */
+
+.sc-detail-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 13px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  border-radius: 25px;
+}
+
+.sc-detail-badge i {
+  font-size: 15px;
+}
+
+.sc-detail-badge-confirmed {
+  color: #276344;
+  background: #e8f3e9;
+}
+
+.sc-detail-badge-completed {
+  color: #536d56;
+  background: #edf3e9;
+}
+
+.sc-detail-badge-cancelled {
+  color: #97445f;
+  background: #f9e5ed;
+}
+
+/* Grille des informations */
+
+.sc-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.sc-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  min-height: 85px;
+  padding: 16px 12px;
+}
+
+.sc-detail-item:nth-child(even) {
+  border-left: 1px solid #e5d4ed;
+}
+
+.sc-detail-item:nth-child(n + 3) {
+  border-top: 1px solid #e5d4ed;
+}
+
+.sc-detail-item > i {
+  flex-shrink: 0;
+  color: #8653a3;
+  font-size: 26px;
+}
+
+.sc-detail-item dt {
+  margin-bottom: 5px;
+  color: #7b667f;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.sc-detail-item dd {
+  margin: 0;
+  color: #43234e;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Contact */
+
+.sc-detail-contact {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 5px;
+  padding: 18px 12px 5px;
+  border-top: 1px solid #e5d4ed;
+}
+
+.sc-detail-contact > i {
+  color: #8653a3;
+  font-size: 25px;
+}
+
+.sc-detail-contact span,
+.sc-detail-contact strong {
+  display: block;
+}
+
+.sc-detail-contact span {
+  margin-bottom: 4px;
+  color: #7b667f;
+  font-size: 12px;
+}
+
+.sc-detail-contact strong {
+  color: #43234e;
+  font-size: 14px;
+}
+
+/* Information selon le statut */
+
+.sc-detail-notice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  padding: 15px 22px;
+  color: #70418e;
+  background: #eee4f7;
+  border-radius: 11px;
+}
+
+.sc-detail-notice > i {
+  flex-shrink: 0;
+  font-size: 24px;
+}
+
+.sc-detail-notice p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.sc-detail-notice-cancelled {
+  color: #97445f;
+  background: #f9e9ef;
+}
+
+/* Annulation */
+
+.sc-detail-cancel-zone {
+  margin-top: 16px;
+  text-align: right;
+}
+
+.sc-detail-cancel-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 39px;
+  padding: 9px 20px;
+  color: #8653a3;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid #a778bf;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.sc-detail-cancel-button:hover {
+  color: #70418e;
+  background: #f1e6f7;
+}
+
+.sc-detail-cancel-button:focus-visible,
+.sc-detail-back:focus-visible {
+  outline: 2px solid #8653a3;
+  outline-offset: 3px;
+}
+
+.sc-detail-cancel-zone p {
+  margin: 8px 0 0;
+  color: #8b7890;
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1.6;
+}
+
+/* Message de démonstration */
+
+.sc-detail-demo-message {
+  margin: 15px 0 0;
+  padding: 12px 15px;
+  color: #70418e;
+  font-size: 12px;
+  line-height: 1.7;
+  background: #f3eaf8;
+  border: 1px solid #dfc9eb;
+  border-radius: 10px;
+}
+
+/* Rendez-vous introuvable */
+
+.sc-detail-empty {
+  padding: 45px 20px;
+  text-align: center;
+  background: #ffffff;
+  border: 1px solid #e8d9e9;
+  border-radius: 16px;
+}
+
+.sc-detail-empty > i {
+  color: #a477b6;
+  font-size: 36px;
+}
+
+.sc-detail-empty h2 {
+  margin: 15px 0 10px;
+  color: #43234e;
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+}
+
+.sc-detail-empty p {
+  color: #7b667f;
+  font-size: 14px;
+}
+
+/* Respect des éléments masqués */
+
+#contenu-rendez-vous[hidden],
+#rendez-vous-introuvable[hidden],
+.sc-detail-cancel-zone[hidden],
+.sc-detail-demo-message[hidden] {
+  display: none;
+}
+
+/* Tablette */
+
+@media (max-width: 991.98px) {
+  .sc-detail-card {
+    grid-template-columns: 38% minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .sc-detail-photo {
+    min-height: 370px;
+  }
+
+  .sc-detail-item {
+    gap: 10px;
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .sc-detail-item > i {
+    font-size: 22px;
+  }
+
+  .sc-detail-item dd {
+    font-size: 13px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767.98px) {
+  .sc-detail-card {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 13px;
+  }
+
+  .sc-detail-photo {
+    height: 300px;
+    min-height: 0;
+  }
+
+  .sc-detail-content {
+    padding: 0 5px 8px;
+  }
+
+  .sc-detail-title-row h2 {
+    font-size: 30px;
+  }
+
+  .sc-detail-description {
+    margin-bottom: 14px;
+  }
+
+  .sc-detail-notice {
+    align-items: flex-start;
+    padding: 15px 17px;
+  }
+
+  .sc-detail-cancel-zone {
+    text-align: center;
+  }
+}
+
+@media (max-width: 399.98px) {
+  .sc-detail-photo {
+    height: 245px;
+  }
+
+  .sc-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-detail-item {
+    min-height: 75px;
+    padding: 14px 5px;
+  }
+
+  .sc-detail-item:nth-child(even) {
+    border-left: 0;
+  }
+
+  .sc-detail-item + .sc-detail-item {
+    border-top: 1px solid #e5d4ed;
+  }
+
+  .sc-detail-contact {
+    padding-left: 5px;
+  }
+
+  .sc-detail-cancel-button {
+    width: 100%;
+  }
+}

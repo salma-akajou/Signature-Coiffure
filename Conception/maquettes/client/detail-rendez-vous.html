@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Mon rendez-vous — Signature Coiffure</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="sc-site">
+
+  <!-- NAVBAR -->
+  <header class="sc-header">
+    <nav class="navbar navbar-expand-lg">
+      <div class="container sc-container">
+
+        <a class="navbar-brand sc-brand" href="../public/accueil.html">
+          <span class="sc-monogram" aria-hidden="true">
+            <span>S</span>
+            <span>C</span>
+          </span>
+
+          <span class="sc-brand-text">
+            <span>Signature Coiffure</span>
+            <small>COIFFURE &amp; BEAUTÉ</small>
+          </span>
+        </a>
+
+        <button
+          class="navbar-toggler sc-navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navigation"
+          aria-controls="navigation"
+          aria-expanded="false"
+          aria-label="Afficher le menu"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navigation">
+
+          <ul class="navbar-nav ms-auto sc-nav-links">
+            <li class="nav-item">
+              <a class="nav-link" href="../public/accueil.html">
+                Accueil
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="../public/prestations.html">
+                Prestations
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="../public/equipe.html">
+                Notre équipe
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="../public/accueil.html#apropos">
+                À propos
+              </a>
+            </li>
+          </ul>
+
+          <div class="sc-nav-actions">
+            <div class="dropdown">
+
+              <button
+                class="sc-rdv-profile-toggle"
+                type="button"
+                data-bs-toggle="dropdown"
+                aria-expanded="false"
+                aria-label="Ouvrir le menu de mon compte"
+              >
+                <span class="sc-rdv-profile-circle">
+                  <i class="bi bi-person" aria-hidden="true"></i>
+                </span>
+
+                <i class="bi bi-chevron-down" aria-hidden="true"></i>
+              </button>
+
+              <ul class="dropdown-menu dropdown-menu-end sc-rdv-dropdown">
+                <li>
+                  <a
+                    class="dropdown-item active"
+                    href="mes-rendez-vous.html"
+                  >
+                    <i class="bi bi-calendar3" aria-hidden="true"></i>
+                    Mes rendez-vous
+                  </a>
+                </li>
+
+                <li>
+                  <a class="dropdown-item" href="profil.html">
+                    <i class="bi bi-person" aria-hidden="true"></i>
+                    Mon profil
+                  </a>
+                </li>
+
+                <li><hr class="dropdown-divider"></li>
+
+                <li>
+                  <a class="dropdown-item" href="../public/connexion.html">
+                    <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+                    Déconnexion
+                  </a>
+                </li>
+              </ul>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- CONTENU -->
+  <main class="sc-detail-page">
+    <div class="container sc-container">
+
+      <nav class="sc-detail-breadcrumb" aria-label="Fil d’Ariane">
+        <a href="../public/accueil.html">Accueil</a>
+        <span aria-hidden="true">/</span>
+
+        <a href="mes-rendez-vous.html">Mes rendez-vous</a>
+        <span aria-hidden="true">/</span>
+
+        <span aria-current="page">Détail</span>
+      </nav>
+
+      <header class="sc-detail-heading">
+        <p class="sc-detail-eyebrow">
+          Votre parenthèse beauté
+        </p>
+
+        <h1>Mon rendez-vous</h1>
+
+        <a href="mes-rendez-vous.html" class="sc-detail-back">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          Retour à mes rendez-vous
+        </a>
+      </header>
+
+      <!-- RENDEZ-VOUS -->
+      <div id="contenu-rendez-vous" hidden>
+
+        <article class="sc-detail-card">
+
+          <!-- PHOTO DE LA PRESTATION -->
+          <div class="sc-detail-photo-wrap">
+            <img
+              id="photo-prestation"
+              class="sc-detail-photo"
+              alt=""
+            >
+          </div>
+
+          <!-- INFORMATIONS -->
+          <div class="sc-detail-content">
+
+            <p id="categorie-prestation" class="sc-detail-category"></p>
+
+            <div class="sc-detail-title-row">
+              <h2 id="nom-prestation"></h2>
+
+              <span id="statut-rendez-vous" class="sc-detail-badge"></span>
+            </div>
+
+            <p
+              id="description-prestation"
+              class="sc-detail-description"
+            ></p>
+
+            <dl class="sc-detail-grid">
+
+              <div class="sc-detail-item">
+                <i class="bi bi-calendar3" aria-hidden="true"></i>
+
+                <div>
+                  <dt>Date</dt>
+                  <dd>
+                    <time id="date-rendez-vous"></time>
+                  </dd>
+                </div>
+              </div>
+
+              <div class="sc-detail-item">
+                <i class="bi bi-clock" aria-hidden="true"></i>
+
+                <div>
+                  <dt>Horaire</dt>
+                  <dd id="horaire-rendez-vous"></dd>
+                </div>
+              </div>
+
+              <div class="sc-detail-item">
+                <i class="bi bi-person" aria-hidden="true"></i>
+
+                <div>
+                  <dt>Professionnelle</dt>
+                  <dd id="professionnelle-rendez-vous"></dd>
+                </div>
+              </div>
+
+              <div class="sc-detail-item">
+                <i class="bi bi-tag" aria-hidden="true"></i>
+
+                <div>
+                  <dt>Prix réservé</dt>
+                  <dd id="prix-rendez-vous"></dd>
+                </div>
+              </div>
+
+            </dl>
+
+            <div class="sc-detail-contact">
+              <i class="bi bi-telephone" aria-hidden="true"></i>
+
+              <div>
+                <span>Téléphone de contact</span>
+                <strong id="telephone-cliente"></strong>
+              </div>
+            </div>
+
+          </div>
+        </article>
+
+        <!-- MESSAGE SELON LE STATUT -->
+        <div id="information-statut" class="sc-detail-notice">
+          <i id="icone-information" aria-hidden="true"></i>
+          <p id="texte-information"></p>
+        </div>
+
+        <!-- ANNULATION -->
+        <div id="zone-annulation" class="sc-detail-cancel-zone" hidden>
+          <button
+            type="button"
+            id="annuler-rendez-vous"
+            class="sc-detail-cancel-button"
+          >
+            Annuler le rendez-vous
+          </button>
+
+          <p>
+            Annulation possible avant le début du rendez-vous.
+          </p>
+        </div>
+
+        <p
+          id="message-demonstration"
+          class="sc-detail-demo-message"
+          role="status"
+          hidden
+        ></p>
+
+      </div>
+
+      <!-- IDENTIFIANT INCONNU -->
+      <div id="rendez-vous-introuvable" class="sc-detail-empty" hidden>
+        <i class="bi bi-calendar-x" aria-hidden="true"></i>
+
+        <h2>Rendez-vous introuvable</h2>
+
+        <p>Ce rendez-vous n’est pas disponible.</p>
+
+        <a href="mes-rendez-vous.html" class="sc-detail-back">
+          <i class="bi bi-arrow-left" aria-hidden="true"></i>
+          Retour à mes rendez-vous
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="sc-footer">
+    <div class="container sc-container">
+      <div class="row g-4">
+
+        <div class="col-lg-4">
+          <a
+            class="sc-brand sc-footer-brand"
+            href="../public/accueil.html"
+          >
+            <span class="sc-monogram" aria-hidden="true">
+              <span>S</span>
+              <span>C</span>
+            </span>
+
+            <span class="sc-brand-text">
+              <span>Signature Coiffure</span>
+              <small>COIFFURE &amp; BEAUTÉ</small>
+            </span>
+          </a>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <h3>Le salon</h3>
+
+          <ul>
+            <li><a href="../public/accueil.html">Accueil</a></li>
+            <li><a href="../public/prestations.html">Prestations</a></li>
+            <li><a href="../public/equipe.html">Notre équipe</a></li>
+            <li><a href="../public/accueil.html#apropos">À propos</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-3">
+          <h3>Votre espace</h3>
+
+          <ul>
+            <li><a href="mes-rendez-vous.html">Mes rendez-vous</a></li>
+            <li><a href="profil.html">Mon profil</a></li>
+          </ul>
+        </div>
+
+        <div class="col-md-4 col-lg-3">
+          <h3>Nous trouver</h3>
+
+          <ul>
+            <li>
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              Adresse du salon
+            </li>
+
+            <li>
+              <i class="bi bi-telephone" aria-hidden="true"></i>
+              Téléphone du salon
+            </li>
+
+            <li>Lundi–samedi : 10 h–21 h</li>
+            <li>Dimanche : fermé</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="sc-footer-bottom">
+        © Signature Coiffure — Coiffure &amp; Beauté.
+        Tous droits réservés.
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /*
+      Données de démonstration correspondant aux trois cartes
+      de la page mes-rendez-vous.html.
+
+      Elles seront remplacées par les données PHP/MySQL.
+    */
+    const rendezVousDemo = [
+      {
+        id: 1,
+        prestation: "Brushing ondulé",
+        categorie: "Coiffure",
+        description:
+          "Un brushing souple pour des longueurs brillantes et de belles ondulations.",
+        photo: "../assets/images/brushing-ondule.png",
+        professionnelle: "Sarah Martin",
+        date: "2026-12-17",
+        heure: 14,
+        prixReserve: 35,
+        statut: "confirme",
+        telephone: "06 12 34 56 78"
+      },
+      {
+        id: 2,
+        prestation: "Manucure classique",
+        categorie: "Onglerie",
+        description:
+          "Une mise en beauté des ongles pour des mains soignées et une finition délicate.",
+        photo: "../assets/images/prestation-manucure.png",
+        professionnelle: "Maya Bernard",
+        date: "2026-12-10",
+        heure: 11,
+        prixReserve: 25,
+        statut: "termine",
+        telephone: "06 12 34 56 78"
+      },
+      {
+        id: 3,
+        prestation: "Soin hydrafacial",
+        categorie: "Soins",
+        description:
+          "Un soin du visage pour nettoyer la peau, l’hydrater et raviver son éclat.",
+        photo: "../assets/images/prestation-hydrafacial.png",
+        professionnelle: "Amélie Robert",
+        date: "2026-12-05",
+        heure: 15,
+        prixReserve: 60,
+        statut: "annule",
+        telephone: "06 12 34 56 78"
+      }
+    ];
+
+    const parametres = new URLSearchParams(window.location.search);
+    const identifiant = Number(parametres.get("id") || 1);
+
+    const rendezVous = rendezVousDemo.find(function (element) {
+      return element.id === identifiant;
+    });
+
+    const contenu = document.getElementById("contenu-rendez-vous");
+    const introuvable = document.getElementById("rendez-vous-introuvable");
+    const zoneAnnulation = document.getElementById("zone-annulation");
+    const boutonAnnuler = document.getElementById("annuler-rendez-vous");
+
+    function estAnnulable() {
+      const heure = String(rendezVous.heure).padStart(2, "0");
+
+      const debut = new Date(
+        rendezVous.date + "T" + heure + ":00:00"
+      );
+
+      return (
+        rendezVous.statut === "confirme" &&
+        debut > new Date()
+      );
+    }
+
+    function actualiserStatut() {
+      const badge = document.getElementById("statut-rendez-vous");
+      const notice = document.getElementById("information-statut");
+      const icone = document.getElementById("icone-information");
+      const texte = document.getElementById("texte-information");
+
+      badge.className = "sc-detail-badge";
+      notice.className = "sc-detail-notice";
+
+      if (rendezVous.statut === "confirme") {
+        badge.classList.add("sc-detail-badge-confirmed");
+        badge.innerHTML =
+          '<i class="bi bi-check2" aria-hidden="true"></i> Confirmé';
+
+        icone.className = "bi bi-calendar-check";
+        texte.textContent =
+          "Votre rendez-vous est confirmé. Le paiement s’effectue au salon.";
+      }
+
+      if (rendezVous.statut === "termine") {
+        badge.classList.add("sc-detail-badge-completed");
+        badge.innerHTML =
+          '<i class="bi bi-check2-circle" aria-hidden="true"></i> Terminé';
+
+        icone.className = "bi bi-check2-circle";
+        texte.textContent =
+          "Ce rendez-vous est terminé. Merci de votre visite chez Signature Coiffure.";
+      }
+
+      if (rendezVous.statut === "annule") {
+        badge.classList.add("sc-detail-badge-cancelled");
+        notice.classList.add("sc-detail-notice-cancelled");
+
+        badge.innerHTML =
+          '<i class="bi bi-x-circle" aria-hidden="true"></i> Annulé';
+
+        icone.className = "bi bi-calendar-x";
+        texte.textContent =
+          "Ce rendez-vous a été annulé. Vous pouvez effectuer une nouvelle réservation.";
+      }
+
+      zoneAnnulation.hidden = !estAnnulable();
+    }
+
+    if (!rendezVous) {
+      introuvable.hidden = false;
+    } else {
+      contenu.hidden = false;
+
+      document.title =
+        rendezVous.prestation + " — Mon rendez-vous";
+
+      const photo = document.getElementById("photo-prestation");
+      photo.src = rendezVous.photo;
+      photo.alt = rendezVous.prestation;
+
+      document.getElementById("categorie-prestation").textContent =
+        rendezVous.categorie;
+
+      document.getElementById("nom-prestation").textContent =
+        rendezVous.prestation;
+
+      document.getElementById("description-prestation").textContent =
+        rendezVous.description;
+
+      const dateAffichee = document.getElementById("date-rendez-vous");
+      dateAffichee.dateTime = rendezVous.date;
+
+      dateAffichee.textContent = new Date(
+        rendezVous.date + "T12:00:00"
+      ).toLocaleDateString("fr-FR", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+      });
+
+      document.getElementById("horaire-rendez-vous").textContent =
+        `${rendezVous.heure} h – ${rendezVous.heure + 1} h`;
+
+      document.getElementById("professionnelle-rendez-vous").textContent =
+        rendezVous.professionnelle;
+
+      document.getElementById("prix-rendez-vous").textContent =
+        new Intl.NumberFormat("fr-FR", {
+          style: "currency",
+          currency: "EUR",
+          maximumFractionDigits: 0
+        }).format(rendezVous.prixReserve);
+
+      document.getElementById("telephone-cliente").textContent =
+        rendezVous.telephone;
+
+      actualiserStatut();
+
+      boutonAnnuler.addEventListener("click", function () {
+        if (!estAnnulable()) {
+          actualiserStatut();
+          return;
+        }
+
+        const confirmation = window.confirm(
+          "Voulez-vous annuler ce rendez-vous ?"
+        );
+
+        if (!confirmation) return;
+
+        // Modification visuelle uniquement pour cette maquette.
+        rendezVous.statut = "annule";
+        actualiserStatut();
+
+        const message = document.getElementById("message-demonstration");
+
+        message.textContent =
+          "Maquette : l’annulation n’est pas enregistrée. Elle disparaîtra au rechargement de la page.";
+
+        message.hidden = false;
+      });
+    }
+  </script>
+
+</body>
+</html>
