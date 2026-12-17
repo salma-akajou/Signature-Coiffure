@@ -7645,3 +7645,176 @@ input[type="file"].sc-admin-pro-input:hover::file-selector-button {
     text-align: center;
   }
 }
+
+/* ==================================================
+   ADMIN — GESTION DES CLIENTES
+   ================================================== */
+
+/* Recherche */
+
+.sc-admin-clients-search-card {
+  margin-bottom: 24px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #dfc9eb;
+  border-radius: 14px;
+}
+
+.sc-admin-clients-search-card h2 {
+  margin: 0 0 14px;
+  color: #43234e;
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sc-admin-clients-search-card h2 label {
+  cursor: pointer;
+}
+
+.sc-admin-clients-search {
+  position: relative;
+}
+
+.sc-admin-clients-search > i {
+  position: absolute;
+  top: 50%;
+  left: 14px;
+  color: #9a78ac;
+  font-size: 18px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.sc-admin-clients-input {
+  min-height: 44px;
+  padding: 10px 13px 10px 43px;
+  color: #51375b;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  background-color: #ffffff;
+  border: 1px solid #cfb2df;
+  border-radius: 8px;
+}
+
+.sc-admin-clients-input::placeholder {
+  color: #a08baa;
+}
+
+.sc-admin-clients-input:focus {
+  color: #51375b;
+  border-color: #ab83be;
+  box-shadow: 0 0 0 3px rgba(134, 83, 163, 0.1);
+}
+
+/* Compteur */
+
+.sc-admin-clients-count {
+  margin: 7px 0 0;
+  color: #8b7890;
+  font-size: 12px;
+}
+
+/* Tableau */
+
+.sc-admin-clients-table {
+  min-width: 870px;
+}
+
+.sc-admin-clients-table > tbody > tr > th,
+.sc-admin-clients-table > tbody > tr > td {
+  padding: 13px 14px;
+  vertical-align: middle;
+}
+
+.sc-admin-clients-table > tbody > tr > th {
+  width: 26%;
+}
+
+.sc-admin-clients-table > tbody > tr[hidden] {
+  display: none;
+}
+
+/* Identité de la cliente */
+
+.sc-admin-client-person {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.sc-admin-client-initials {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 37px;
+  height: 37px;
+  color: #70418e;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  background: #f9e3ef;
+  border-radius: 50%;
+}
+
+.sc-admin-client-name {
+  color: #51375b;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Coordonnées */
+
+.sc-admin-client-email,
+.sc-admin-client-phone {
+  color: #634c6b;
+  font-size: 12px;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.sc-admin-client-email:hover,
+.sc-admin-client-phone:hover {
+  color: #8653a3;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sc-admin-client-email:focus-visible,
+.sc-admin-client-phone:focus-visible {
+  outline: 2px solid #8653a3;
+  outline-offset: 3px;
+}
+
+/* Aucun résultat */
+
+.sc-admin-clients-empty {
+  margin: 0;
+  padding: 30px 15px;
+  color: #8b7890;
+  font-size: 13px;
+  text-align: center;
+}
+
+.sc-admin-clients-empty[hidden] {
+  display: none;
+}
+
+/* Mobile */
+
+@media (max-width: 575.98px) {
+  .sc-admin-clients-search-card {
+    padding: 18px 16px;
+  }
+
+  .sc-admin-clients-search-card h2 {
+    font-size: 21px;
+  }
+
+  .sc-admin-clients-input {
+    font-size: 12px;
+  }
+}
