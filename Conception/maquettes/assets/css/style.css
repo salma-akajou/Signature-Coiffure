@@ -7363,3 +7363,285 @@ select.sc-admin-team-input {
     border-left: 0;
   }
 }
+
+/* ==================================================
+   ADMIN — AJOUTER UNE PROFESSIONNELLE
+   ================================================== */
+
+/* Retour */
+
+.sc-admin-pro-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: -8px 0 23px;
+  color: #8653a3;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.sc-admin-pro-back i {
+  font-size: 18px;
+}
+
+.sc-admin-pro-back:hover {
+  color: #70418e;
+  text-decoration: underline;
+}
+
+/* Carte principale */
+
+.sc-admin-pro-card {
+  padding: 24px;
+  background: #ffffff;
+  border: 1px solid #dfc9eb;
+  border-radius: 14px;
+}
+
+.sc-admin-pro-section-title {
+  margin: 0 0 18px;
+  padding-left: 13px;
+  color: #43234e;
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+  border-left: 4px solid #f1b8d8;
+}
+
+/* Champs */
+
+.sc-admin-pro-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #51375b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sc-admin-pro-label > span {
+  color: #b66b9d;
+}
+
+.sc-admin-pro-label > .sc-admin-pro-optional {
+  color: #8b7890;
+  font-weight: 400;
+}
+
+.sc-admin-pro-input {
+  min-height: 41px;
+  padding: 9px 12px;
+  color: #51375b;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  background-color: #ffffff;
+  border: 1px solid #d5bfdf;
+  border-radius: 7px;
+}
+
+select.sc-admin-pro-input {
+  padding-right: 35px;
+}
+
+textarea.sc-admin-pro-input {
+  min-height: 85px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.sc-admin-pro-input::placeholder {
+  color: #a08baa;
+}
+
+.sc-admin-pro-input:focus {
+  color: #51375b;
+  border-color: #ab83be;
+  box-shadow: 0 0 0 3px rgba(134, 83, 163, 0.1);
+}
+
+/* Photo */
+
+input[type="file"].sc-admin-pro-input {
+  padding: 0;
+  line-height: 39px;
+}
+
+input[type="file"].sc-admin-pro-input::file-selector-button {
+  margin: 0 12px 0 0;
+  padding: 0 13px;
+  color: #70418e;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  line-height: 39px;
+  background: #f3eaf8;
+  border: 0;
+  border-right: 1px solid #d5bfdf;
+  cursor: pointer;
+}
+
+input[type="file"].sc-admin-pro-input:hover::file-selector-button {
+  background: #eadcf2;
+}
+
+.sc-admin-pro-help {
+  margin: 7px 0 0;
+  color: #8b7890;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Section prestations */
+
+.sc-admin-pro-services-section {
+  margin-top: 23px;
+  padding-top: 23px;
+  border-top: 1px solid #dfc9eb;
+}
+
+.sc-admin-pro-services-section .sc-admin-pro-section-title {
+  margin-bottom: 8px;
+}
+
+.sc-admin-pro-services-intro {
+  margin: 0 0 17px;
+  color: #7b667f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* Groupes par catégorie */
+
+.sc-admin-pro-group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #dfc9eb;
+  border-radius: 8px;
+}
+
+.sc-admin-pro-group + .sc-admin-pro-group {
+  margin-top: 13px;
+}
+
+.sc-admin-pro-group legend {
+  float: none;
+  width: 100%;
+  margin: 0;
+  padding: 7px 13px;
+  color: #70418e;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  background: #f2e7f7;
+}
+
+.sc-admin-pro-options {
+  padding: 10px 13px;
+}
+
+.sc-admin-pro-options .form-check {
+  min-height: 22px;
+  margin-bottom: 5px;
+}
+
+.sc-admin-pro-options .form-check:last-child {
+  margin-bottom: 0;
+}
+
+.sc-admin-pro-options .form-check-label {
+  color: #634c6b;
+  font-size: 12px;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.sc-admin-pro-options .form-check-input {
+  width: 14px;
+  height: 14px;
+  margin-top: 4px;
+  border-color: #ba9bc9;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.sc-admin-pro-options .form-check-input:checked {
+  background-color: #8653a3;
+  border-color: #8653a3;
+}
+
+.sc-admin-pro-options .form-check-input:focus {
+  border-color: #ab83be;
+  box-shadow: 0 0 0 3px rgba(134, 83, 163, 0.1);
+}
+
+/* Actions */
+
+.sc-admin-pro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.sc-admin-pro-cancel {
+  color: #8653a3;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sc-admin-pro-cancel:hover {
+  color: #70418e;
+}
+
+.sc-admin-pro-back:focus-visible,
+.sc-admin-pro-cancel:focus-visible {
+  outline: 2px solid #8653a3;
+  outline-offset: 3px;
+}
+
+/* Message */
+
+.sc-admin-pro-message {
+  margin: 18px 0 0;
+  padding: 12px 15px;
+  color: #70418e;
+  font-size: 12px;
+  line-height: 1.7;
+  background: #f4ecf8;
+  border: 1px solid #e0cce9;
+  border-radius: 9px;
+}
+
+.sc-admin-pro-message[hidden] {
+  display: none;
+}
+
+/* Mobile */
+
+@media (max-width: 575.98px) {
+  .sc-admin-pro-card {
+    padding: 21px 16px;
+  }
+
+  .sc-admin-pro-section-title {
+    font-size: 23px;
+  }
+
+  .sc-admin-pro-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 15px;
+  }
+
+  .sc-admin-pro-actions .sc-admin-button {
+    width: 100%;
+  }
+
+  .sc-admin-pro-cancel {
+    text-align: center;
+  }
+}
