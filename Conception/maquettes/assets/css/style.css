@@ -6096,3 +6096,360 @@ select.sc-admin-book-input {
     padding: 22px 18px;
   }
 }
+
+/* ==================================================
+   ADMIN — DÉTAIL DU RENDEZ-VOUS
+   ================================================== */
+
+/* Retour */
+
+.sc-admin-detail-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: -8px 0 22px;
+  color: #8653a3;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.sc-admin-detail-back i {
+  font-size: 18px;
+}
+
+.sc-admin-detail-back:hover {
+  color: #70418e;
+  text-decoration: underline;
+}
+
+/* Carte principale */
+
+.sc-admin-detail-card {
+  display: grid;
+  grid-template-columns: 38% minmax(0, 1fr);
+  gap: 27px;
+  padding: 17px;
+  background: #ffffff;
+  border: 1px solid #dfc9eb;
+  border-radius: 15px;
+}
+
+/* Photo */
+
+.sc-admin-detail-photo-wrap {
+  min-width: 0;
+}
+
+.sc-admin-detail-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 330px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 10px;
+}
+
+/* Informations */
+
+.sc-admin-detail-content {
+  min-width: 0;
+  padding: 7px 5px 7px 0;
+}
+
+.sc-admin-detail-category {
+  margin: 0 0 12px;
+  color: #8653a3;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.sc-admin-detail-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 15px;
+}
+
+.sc-admin-detail-title-row h2 {
+  margin: 0;
+  color: #43234e;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(27px, 2.8vw, 37px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.sc-admin-detail-description {
+  margin: 0 0 24px;
+  color: #7b667f;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Grille date, horaire, professionnelle et prix */
+
+.sc-admin-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+.sc-admin-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  min-height: 86px;
+  padding: 17px 12px;
+}
+
+.sc-admin-detail-item:nth-child(even) {
+  border-left: 1px solid #e4d2ec;
+}
+
+.sc-admin-detail-item:nth-child(n + 3) {
+  border-top: 1px solid #e4d2ec;
+}
+
+.sc-admin-detail-item > i {
+  flex-shrink: 0;
+  color: #8653a3;
+  font-size: 26px;
+}
+
+.sc-admin-detail-item dt {
+  margin-bottom: 5px;
+  color: #7b667f;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.sc-admin-detail-item dd {
+  margin: 0;
+  color: #43234e;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* Bloc cliente */
+
+.sc-admin-detail-client {
+  margin-top: 22px;
+  padding: 20px 23px;
+  background: #ffffff;
+  border: 1px solid #dfc9eb;
+  border-radius: 15px;
+}
+
+.sc-admin-detail-client h2 {
+  margin: 0 0 20px;
+  color: #43234e;
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.sc-admin-detail-client-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.2fr;
+  margin: 0;
+}
+
+.sc-admin-detail-client-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 5px 20px;
+}
+
+.sc-admin-detail-client-item:first-child {
+  padding-left: 0;
+}
+
+.sc-admin-detail-client-item:last-child {
+  padding-right: 0;
+}
+
+.sc-admin-detail-client-item + .sc-admin-detail-client-item {
+  border-left: 1px solid #e4d2ec;
+}
+
+.sc-admin-detail-client-item > i {
+  flex-shrink: 0;
+  color: #8653a3;
+  font-size: 25px;
+}
+
+.sc-admin-detail-client-item dt {
+  margin-bottom: 5px;
+  color: #7b667f;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.sc-admin-detail-client-item dd {
+  margin: 0;
+  color: #43234e;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.sc-admin-detail-client-item dd a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.sc-admin-detail-client-item dd a:hover {
+  color: #8653a3;
+  text-decoration: underline;
+}
+
+/* Bandeau informatif */
+
+.sc-admin-detail-notice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  padding: 15px 22px;
+  color: #70418e;
+  background: #eee1f7;
+  border-radius: 11px;
+}
+
+.sc-admin-detail-notice > i {
+  flex-shrink: 0;
+  font-size: 23px;
+}
+
+.sc-admin-detail-notice p {
+  margin: 0;
+  font-size: 13px;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.sc-admin-detail-back:focus-visible,
+.sc-admin-detail-client-item a:focus-visible {
+  outline: 2px solid #8653a3;
+  outline-offset: 3px;
+}
+
+/* Tablette */
+
+@media (max-width: 1199.98px) {
+  .sc-admin-detail-card {
+    grid-template-columns: 36% minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .sc-admin-detail-item {
+    gap: 10px;
+    padding-right: 9px;
+    padding-left: 9px;
+  }
+
+  .sc-admin-detail-item dd {
+    font-size: 13px;
+  }
+
+  .sc-admin-detail-client-item {
+    gap: 10px;
+    padding-right: 13px;
+    padding-left: 13px;
+  }
+
+  .sc-admin-detail-client-item > i {
+    font-size: 22px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767.98px) {
+  .sc-admin-detail-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 13px;
+  }
+
+  .sc-admin-detail-photo {
+    height: 300px;
+    min-height: 0;
+  }
+
+  .sc-admin-detail-content {
+    padding: 0 4px 6px;
+  }
+
+  .sc-admin-detail-description {
+    margin-bottom: 15px;
+  }
+
+  .sc-admin-detail-client {
+    padding: 20px 18px;
+  }
+
+  .sc-admin-detail-client-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-admin-detail-client-item {
+    padding: 13px 0;
+  }
+
+  .sc-admin-detail-client-item + .sc-admin-detail-client-item {
+    border-top: 1px solid #e4d2ec;
+    border-left: 0;
+  }
+
+  .sc-admin-detail-client-item:first-child {
+    padding-top: 0;
+  }
+
+  .sc-admin-detail-client-item:last-child {
+    padding-bottom: 0;
+  }
+
+  .sc-admin-detail-notice {
+    align-items: flex-start;
+    padding: 14px 17px;
+  }
+}
+
+@media (max-width: 399.98px) {
+  .sc-admin-detail-photo {
+    height: 245px;
+  }
+
+  .sc-admin-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sc-admin-detail-item {
+    min-height: 74px;
+    padding: 14px 5px;
+  }
+
+  .sc-admin-detail-item:nth-child(even) {
+    border-left: 0;
+  }
+
+  .sc-admin-detail-item + .sc-admin-detail-item {
+    border-top: 1px solid #e4d2ec;
+  }
+
+  .sc-admin-detail-title-row h2 {
+    font-size: 28px;
+  }
+}
