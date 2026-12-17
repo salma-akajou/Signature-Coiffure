@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Ajouter un rendez-vous — Signature Coiffure</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="sc-admin-body">
+
+  <!-- MENU LATÉRAL -->
+  <aside
+    class="offcanvas-lg offcanvas-start sc-admin-sidebar"
+    tabindex="-1"
+    id="menuAdmin"
+    aria-label="Navigation administration"
+  >
+    <div class="offcanvas-header d-lg-none">
+      <h2 class="offcanvas-title sc-admin-mobile-title">
+        Administration
+      </h2>
+
+      <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="offcanvas"
+        data-bs-target="#menuAdmin"
+        aria-label="Fermer le menu"
+      ></button>
+    </div>
+
+    <div class="sc-admin-sidebar-inner">
+
+      <a class="sc-admin-brand" href="tableau-de-bord.html">
+        <span class="sc-admin-monogram" aria-hidden="true">
+          <span>S</span>
+          <span>C</span>
+        </span>
+
+        <span class="sc-admin-brand-name">
+          Signature Coiffure
+        </span>
+
+        <span class="sc-admin-brand-subtitle">
+          Coiffure &amp; Beauté
+        </span>
+      </a>
+
+      <p class="sc-admin-space">Espace administration</p>
+
+      <nav class="sc-admin-navigation" aria-label="Menu principal">
+
+        <a href="tableau-de-bord.html" class="sc-admin-nav-link">
+          <i class="bi bi-house-door" aria-hidden="true"></i>
+          <span>Tableau de bord</span>
+        </a>
+
+        <a href="rendez-vous.html" class="sc-admin-nav-link is-active">
+          <i class="bi bi-calendar3" aria-hidden="true"></i>
+          <span>Rendez-vous</span>
+        </a>
+
+        <a href="categories.html" class="sc-admin-nav-link">
+          <i class="bi bi-layers" aria-hidden="true"></i>
+          <span>Catégories</span>
+        </a>
+
+        <a href="prestations.html" class="sc-admin-nav-link">
+          <i class="bi bi-scissors" aria-hidden="true"></i>
+          <span>Prestations</span>
+        </a>
+
+        <a href="professionnelles.html" class="sc-admin-nav-link">
+          <i class="bi bi-people" aria-hidden="true"></i>
+          <span>Professionnelles</span>
+        </a>
+
+        <a href="clientes.html" class="sc-admin-nav-link">
+          <i class="bi bi-person" aria-hidden="true"></i>
+          <span>Clientes</span>
+        </a>
+
+      </nav>
+
+      <div class="sc-admin-sidebar-bottom">
+        <a href="../public/accueil.html" class="sc-admin-nav-link">
+          <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+          <span>Voir le site</span>
+        </a>
+
+        <a href="../public/connexion.html" class="sc-admin-nav-link">
+          <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+          <span>Déconnexion</span>
+        </a>
+      </div>
+
+    </div>
+  </aside>
+
+  <div class="sc-admin-main">
+
+    <!-- BARRE SUPÉRIEURE -->
+    <header class="sc-admin-topbar">
+      <div class="sc-admin-topbar-left">
+        <button
+          type="button"
+          class="sc-admin-menu-toggle d-lg-none"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#menuAdmin"
+          aria-controls="menuAdmin"
+          aria-label="Ouvrir le menu"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <span class="sc-admin-topbar-title">Administration</span>
+      </div>
+
+      <div class="sc-admin-user">
+        <span class="sc-admin-user-initials" aria-hidden="true">NA</span>
+
+        <div>
+          <strong>Nadia</strong>
+          <span>Administratrice</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="sc-admin-content">
+
+      <div class="sc-admin-page-heading">
+        <div>
+          <h1>Ajouter un rendez-vous</h1>
+
+          <p>
+            Enregistrez une réservation reçue par téléphone ou au salon.
+          </p>
+        </div>
+      </div>
+
+      <a href="rendez-vous.html" class="sc-admin-book-back">
+        <i class="bi bi-arrow-left" aria-hidden="true"></i>
+        Retour aux rendez-vous
+      </a>
+
+      <form id="form-rendez-vous" method="post">
+        <div class="row g-4 align-items-start">
+
+          <!-- FORMULAIRE -->
+          <div class="col-xl-8">
+            <div class="sc-admin-book-card">
+
+              <!-- CLIENTE -->
+              <section class="sc-admin-book-section">
+                <div class="sc-admin-book-section-heading">
+                  <h2>
+                    <span>1</span>
+                    La cliente
+                  </h2>
+
+                  <a href="ajouter-cliente.html?retour=rendez-vous">
+                    <i class="bi bi-plus" aria-hidden="true"></i>
+                    Ajouter une cliente
+                  </a>
+                </div>
+
+                <label for="cliente" class="visually-hidden">
+                  Choisissez une cliente
+                </label>
+
+                <select
+                  id="cliente"
+                  name="id_utilisateur"
+                  class="form-select sc-admin-book-input"
+                  required
+                >
+                  <option value="">Choisissez une cliente</option>
+
+                  <option value="1" data-telephone="06 12 34 56 78">
+                    Lina Morel
+                  </option>
+
+                  <option value="2" data-telephone="06 23 45 67 89">
+                    Emma Dubois
+                  </option>
+
+                  <option value="3" data-telephone="06 34 56 78 90">
+                    Chloé Bernard
+                  </option>
+
+                  <option value="4" data-telephone="06 45 67 89 01">
+                    Camille Petit
+                  </option>
+                </select>
+
+                <p class="sc-admin-book-help">
+                  Sélectionnez un compte existant ou ajoutez une nouvelle cliente.
+                </p>
+              </section>
+
+              <!-- PRESTATION -->
+              <section class="sc-admin-book-section">
+                <div class="sc-admin-book-section-heading">
+                  <h2>
+                    <span>2</span>
+                    La prestation
+                  </h2>
+                </div>
+
+                <label for="prestation" class="visually-hidden">
+                  Choisissez une prestation
+                </label>
+
+                <select
+                  id="prestation"
+                  name="id_prestation"
+                  class="form-select sc-admin-book-input"
+                  required
+                >
+                  <option value="">Choisissez une prestation</option>
+                </select>
+              </section>
+
+              <!-- PROFESSIONNELLE -->
+              <section class="sc-admin-book-section">
+                <div class="sc-admin-book-section-heading">
+                  <h2>
+                    <span>3</span>
+                    La professionnelle
+                  </h2>
+                </div>
+
+                <label for="professionnelle" class="visually-hidden">
+                  Choisissez une professionnelle
+                </label>
+
+                <select
+                  id="professionnelle"
+                  name="id_professionnel"
+                  class="form-select sc-admin-book-input"
+                  disabled
+                  required
+                >
+                  <option value="">
+                    Choisissez d’abord une prestation
+                  </option>
+                </select>
+              </section>
+
+              <!-- DATE ET HEURE -->
+              <section class="sc-admin-book-section">
+                <div class="sc-admin-book-section-heading">
+                  <h2>
+                    <span>4</span>
+                    La date et l’heure
+                  </h2>
+                </div>
+
+                <div class="sc-admin-book-date-wrap">
+                  <label for="date-rdv" class="sc-admin-book-label">
+                    Date
+                  </label>
+
+                  <input
+                    type="date"
+                    id="date-rdv"
+                    name="date_rendez_vous"
+                    class="form-control sc-admin-book-input"
+                    disabled
+                    required
+                  >
+                </div>
+
+                <fieldset class="sc-admin-book-fieldset">
+                  <legend class="sc-admin-book-label">
+                    Créneaux disponibles
+                  </legend>
+
+                  <div id="message-creneaux" class="sc-admin-book-empty">
+                    <i class="bi bi-clock" aria-hidden="true"></i>
+
+                    <span>
+                      Les horaires disponibles s’afficheront après vos choix.
+                    </span>
+                  </div>
+
+                  <div
+                    id="liste-creneaux"
+                    class="sc-admin-book-slots"
+                    hidden
+                  ></div>
+                </fieldset>
+
+                <p class="sc-admin-book-help">
+                  Du lundi au samedi, de 10 h à 21 h.
+                  Rendez-vous d’une heure.
+                </p>
+              </section>
+
+            </div>
+          </div>
+
+          <!-- RÉCAPITULATIF -->
+          <div class="col-xl-4">
+            <aside class="sc-admin-book-summary">
+              <h2>Récapitulatif</h2>
+
+              <dl class="sc-admin-book-summary-list">
+                <div>
+                  <dt>Cliente</dt>
+                  <dd id="resume-cliente">—</dd>
+                </div>
+
+                <div>
+                  <dt>Téléphone</dt>
+                  <dd id="resume-telephone">—</dd>
+                </div>
+
+                <div>
+                  <dt>Prestation</dt>
+                  <dd id="resume-prestation">—</dd>
+                </div>
+
+                <div>
+                  <dt>Professionnelle</dt>
+                  <dd id="resume-professionnelle">—</dd>
+                </div>
+
+                <div>
+                  <dt>Date</dt>
+                  <dd id="resume-date">—</dd>
+                </div>
+
+                <div>
+                  <dt>Horaire</dt>
+                  <dd id="resume-heure">—</dd>
+                </div>
+              </dl>
+
+              <div class="sc-admin-book-total">
+                <span>Total</span>
+                <strong id="resume-prix">—</strong>
+              </div>
+
+              <p class="sc-admin-book-status">
+                Statut : Confirmé
+              </p>
+
+              <button
+                type="submit"
+                id="enregistrer-rdv"
+                class="sc-admin-book-submit"
+                disabled
+              >
+                Enregistrer le rendez-vous
+              </button>
+
+              <p class="sc-admin-book-payment">
+                Paiement au salon.
+              </p>
+
+              <a href="rendez-vous.html" class="sc-admin-book-cancel">
+                Annuler
+              </a>
+
+              <p
+                id="message-enregistrement"
+                class="sc-admin-book-feedback"
+                role="status"
+                hidden
+              ></p>
+            </aside>
+          </div>
+
+        </div>
+      </form>
+
+    </main>
+
+    <footer class="sc-admin-footer">
+      Signature Coiffure · Espace administration
+    </footer>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Données de démonstration : elles seront récupérées depuis MySQL.
+    const prestations = [
+      { id: 1, nom: "Coupe femme & coiffage", prix: 30 },
+      { id: 2, nom: "Brushing lisse", prix: 30 },
+      { id: 3, nom: "Brushing ondulé", prix: 35 },
+      { id: 4, nom: "Chignon de soirée", prix: 45 },
+      { id: 5, nom: "Demi-attache de soirée", prix: 40 },
+      { id: 6, nom: "Retouche des racines", prix: 45 },
+      { id: 7, nom: "Manucure classique", prix: 25 },
+      { id: 8, nom: "Pédicure esthétique", prix: 30 },
+      { id: 9, nom: "Vernis semi-permanent", prix: 30 },
+      { id: 10, nom: "Soin capillaire hydratant", prix: 35 },
+      { id: 11, nom: "Soin hydrafacial", prix: 60 },
+      { id: 12, nom: "Massage du dos", prix: 35 },
+      { id: 13, nom: "Maquillage naturel", prix: 30 },
+      { id: 14, nom: "Maquillage de soirée", prix: 45 },
+      { id: 15, nom: "Épilation laser aisselles", prix: 45 },
+      { id: 16, nom: "Épilation laser demi-jambes", prix: 80 }
+    ];
+
+    const professionnelles = [
+      { id: 1, nom: "Sarah Martin", prestations: [1, 2, 3] },
+      { id: 2, nom: "Inès Laurent", prestations: [4, 5, 6] },
+      { id: 3, nom: "Maya Bernard", prestations: [7, 8, 9] },
+      { id: 4, nom: "Amélie Robert", prestations: [10, 11, 12] },
+      { id: 5, nom: "Leïla Moreau", prestations: [15, 16] },
+      { id: 6, nom: "Julie Petit", prestations: [13, 14] }
+    ];
+
+    const formulaire = document.getElementById("form-rendez-vous");
+    const cliente = document.getElementById("cliente");
+    const prestation = document.getElementById("prestation");
+    const professionnelle = document.getElementById("professionnelle");
+    const dateRdv = document.getElementById("date-rdv");
+
+    const listeCreneaux = document.getElementById("liste-creneaux");
+    const messageCreneaux = document.getElementById("message-creneaux");
+    const boutonEnregistrer = document.getElementById("enregistrer-rdv");
+    const messageEnregistrement =
+      document.getElementById("message-enregistrement");
+
+    let heureChoisie = "";
+
+    const formatPrix = new Intl.NumberFormat("fr-FR", {
+      style: "currency",
+      currency: "EUR",
+      maximumFractionDigits: 0
+    });
+
+    function obtenirDateLocale(date) {
+      const annee = date.getFullYear();
+      const mois = String(date.getMonth() + 1).padStart(2, "0");
+      const jour = String(date.getDate()).padStart(2, "0");
+
+      return `${annee}-${mois}-${jour}`;
+    }
+
+    dateRdv.min = obtenirDateLocale(new Date());
+
+    prestations.forEach(function (element) {
+      prestation.add(
+        new Option(
+          element.nom + " — " + formatPrix.format(element.prix),
+          element.id
+        )
+      );
+    });
+
+    function actualiserResume() {
+      const clienteSelectionnee = cliente.selectedOptions[0];
+
+      const prestationSelectionnee = prestations.find(function (element) {
+        return element.id === Number(prestation.value);
+      });
+
+      const professionnelleSelectionnee =
+        professionnelles.find(function (element) {
+          return element.id === Number(professionnelle.value);
+        });
+
+      document.getElementById("resume-cliente").textContent =
+        cliente.value ? clienteSelectionnee.textContent.trim() : "—";
+
+      document.getElementById("resume-telephone").textContent =
+        cliente.value ? clienteSelectionnee.dataset.telephone : "—";
+
+      document.getElementById("resume-prestation").textContent =
+        prestationSelectionnee ? prestationSelectionnee.nom : "—";
+
+      document.getElementById("resume-professionnelle").textContent =
+        professionnelleSelectionnee
+          ? professionnelleSelectionnee.nom
+          : "—";
+
+      document.getElementById("resume-prix").textContent =
+        prestationSelectionnee
+          ? formatPrix.format(prestationSelectionnee.prix)
+          : "—";
+
+      document.getElementById("resume-date").textContent =
+        dateRdv.value
+          ? new Date(dateRdv.value + "T12:00:00").toLocaleDateString(
+              "fr-FR",
+              {
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+              }
+            )
+          : "—";
+
+      const heure = Number(heureChoisie.split(":")[0]);
+
+      document.getElementById("resume-heure").textContent =
+        heureChoisie ? `${heure} h – ${heure + 1} h` : "—";
+
+      boutonEnregistrer.disabled = !(
+        cliente.value &&
+        prestation.value &&
+        professionnelle.value &&
+        dateRdv.value &&
+        heureChoisie
+      );
+
+      messageEnregistrement.hidden = true;
+    }
+
+    function viderCreneaux() {
+      heureChoisie = "";
+
+      listeCreneaux.replaceChildren();
+      listeCreneaux.hidden = true;
+
+      messageCreneaux.hidden = false;
+      messageCreneaux.querySelector("span").textContent =
+        "Les horaires disponibles s’afficheront après vos choix.";
+
+      actualiserResume();
+    }
+
+    function actualiserProfessionnelles() {
+      professionnelle.replaceChildren(
+        new Option(
+          prestation.value
+            ? "Choisissez une professionnelle"
+            : "Choisissez d’abord une prestation",
+          ""
+        )
+      );
+
+      professionnelle.disabled = !prestation.value;
+
+      professionnelles
+        .filter(function (element) {
+          return element.prestations.includes(Number(prestation.value));
+        })
+        .forEach(function (element) {
+          professionnelle.add(new Option(element.nom, element.id));
+        });
+
+      dateRdv.value = "";
+      dateRdv.disabled = true;
+      dateRdv.setCustomValidity("");
+
+      viderCreneaux();
+    }
+
+    function afficherCreneaux() {
+      viderCreneaux();
+      dateRdv.setCustomValidity("");
+
+      if (!dateRdv.value) return;
+
+      const jourChoisi = new Date(dateRdv.value + "T12:00:00");
+
+      if (jourChoisi.getDay() === 0) {
+        dateRdv.setCustomValidity("Le salon est fermé le dimanche.");
+
+        messageCreneaux.querySelector("span").textContent =
+          "Le salon est fermé le dimanche. Choisissez une autre date.";
+
+        dateRdv.reportValidity();
+        return;
+      }
+
+      if (dateRdv.value < obtenirDateLocale(new Date())) {
+        dateRdv.setCustomValidity("Choisissez une date à venir.");
+
+        messageCreneaux.querySelector("span").textContent =
+          "Veuillez choisir une date à venir.";
+
+        dateRdv.reportValidity();
+        return;
+      }
+
+      /*
+        Exemple uniquement : 11 h et 16 h sont indisponibles.
+        PHP vérifiera ensuite les réservations de la professionnelle
+        et de la cliente sélectionnées pour cette date.
+      */
+      const heuresReserveesDemo = [11, 16];
+      let nombreDisponible = 0;
+
+      for (let heure = 10; heure <= 20; heure++) {
+        const valeur = String(heure).padStart(2, "0") + ":00";
+        const debut = new Date(dateRdv.value + "T" + valeur + ":00");
+
+        const indisponible =
+          heuresReserveesDemo.includes(heure) ||
+          debut <= new Date();
+
+        const label = document.createElement("label");
+        label.className = "sc-admin-book-slot";
+
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "heure_debut";
+        radio.value = valeur;
+        radio.required = true;
+        radio.disabled = indisponible;
+
+        radio.setAttribute(
+          "aria-label",
+          valeur + (indisponible ? " : indisponible" : "")
+        );
+
+        const texte = document.createElement("span");
+        texte.textContent = valeur;
+
+        radio.addEventListener("change", function () {
+          heureChoisie = radio.value;
+          actualiserResume();
+        });
+
+        label.append(radio, texte);
+        listeCreneaux.append(label);
+
+        if (!indisponible) nombreDisponible++;
+      }
+
+      listeCreneaux.hidden = false;
+      messageCreneaux.hidden = nombreDisponible > 0;
+
+      if (nombreDisponible === 0) {
+        messageCreneaux.querySelector("span").textContent =
+          "Aucun créneau disponible pour cette date.";
+      }
+    }
+
+    cliente.addEventListener("change", function () {
+      // Les disponibilités peuvent aussi dépendre des rendez-vous de la cliente.
+      if (dateRdv.value) {
+        afficherCreneaux();
+      } else {
+        actualiserResume();
+      }
+    });
+
+    prestation.addEventListener("change", actualiserProfessionnelles);
+
+    professionnelle.addEventListener("change", function () {
+      dateRdv.value = "";
+      dateRdv.disabled = !professionnelle.value;
+      dateRdv.setCustomValidity("");
+
+      viderCreneaux();
+    });
+
+    dateRdv.addEventListener("change", afficherCreneaux);
+
+    formulaire.addEventListener("submit", function (evenement) {
+      evenement.preventDefault();
+
+      // Vérifier de nouveau que l’heure choisie n’est pas passée.
+      const debut = new Date(
+        dateRdv.value + "T" + heureChoisie + ":00"
+      );
+
+      if (debut <= new Date()) {
+        afficherCreneaux();
+        return;
+      }
+
+      messageEnregistrement.textContent =
+        "Maquette : les choix sont complets. L’enregistrement du rendez-vous sera relié à PHP.";
+
+      messageEnregistrement.hidden = false;
+    });
+
+    actualiserResume();
+  </script>
+
+</body>
+</html>

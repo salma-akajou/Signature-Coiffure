@@ -5685,3 +5685,414 @@ select.sc-admin-rdv-input {
     padding: 17px;
   }
 }
+
+/* ==================================================
+   ADMIN — AJOUTER UN RENDEZ-VOUS
+   ================================================== */
+
+.sc-admin-book-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: -8px 0 23px;
+  color: #8653a3;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.sc-admin-book-back:hover {
+  color: #70418e;
+  text-decoration: underline;
+}
+
+/* Carte formulaire */
+
+.sc-admin-book-card {
+  padding: 17px;
+  background: #ffffff;
+  border: 1px solid #dfc9eb;
+  border-radius: 13px;
+}
+
+.sc-admin-book-section + .sc-admin-book-section {
+  margin-top: 26px;
+}
+
+.sc-admin-book-section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 8px 10px;
+  background: #fbeaf3;
+  border-radius: 8px;
+}
+
+.sc-admin-book-section-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #43234e;
+  font-family: "Playfair Display", serif;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sc-admin-book-section-heading h2 > span {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  color: #70418e;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  background: #f4cce3;
+  border-radius: 50%;
+}
+
+.sc-admin-book-section-heading > a {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 3px;
+  color: #8653a3;
+  font-size: 11px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sc-admin-book-section-heading > a:hover {
+  color: #70418e;
+}
+
+/* Champs */
+
+.sc-admin-book-label {
+  display: block;
+  margin-bottom: 7px;
+  color: #51375b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sc-admin-book-input {
+  min-height: 42px;
+  padding: 9px 12px;
+  color: #51375b;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  background-color: #ffffff;
+  border: 1px solid #d2c2dc;
+  border-radius: 7px;
+}
+
+select.sc-admin-book-input {
+  padding-right: 35px;
+}
+
+.sc-admin-book-input:focus {
+  color: #51375b;
+  border-color: #ab83be;
+  box-shadow: 0 0 0 3px rgba(134, 83, 163, 0.1);
+}
+
+.sc-admin-book-input:disabled {
+  color: #9a8aa3;
+  background-color: #f2eef5;
+  cursor: not-allowed;
+}
+
+.sc-admin-book-help {
+  margin: 8px 0 0;
+  color: #8b7890;
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.sc-admin-book-date-wrap {
+  max-width: 320px;
+}
+
+/* Créneaux */
+
+.sc-admin-book-fieldset {
+  min-width: 0;
+  margin: 17px 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.sc-admin-book-fieldset legend {
+  float: none;
+  width: auto;
+  font-size: 12px;
+}
+
+.sc-admin-book-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  min-height: 65px;
+  padding: 14px;
+  color: #7b667f;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  background: #fcf9fd;
+  border: 1px solid #dbcce4;
+  border-radius: 8px;
+}
+
+.sc-admin-book-empty > i {
+  flex-shrink: 0;
+  color: #8653a3;
+  font-size: 21px;
+}
+
+.sc-admin-book-slots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.sc-admin-book-slot {
+  position: relative;
+  display: block;
+  cursor: pointer;
+}
+
+.sc-admin-book-slot input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.sc-admin-book-slot span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 37px;
+  padding: 7px;
+  color: #70418e;
+  font-size: 12px;
+  background: #ffffff;
+  border: 1px solid #c8a9d9;
+  border-radius: 7px;
+}
+
+.sc-admin-book-slot:hover input:not(:disabled):not(:checked) + span {
+  background: #f5edf9;
+}
+
+.sc-admin-book-slot input:checked + span {
+  color: #ffffff;
+  background: #8653a3;
+  border-color: #8653a3;
+}
+
+.sc-admin-book-slot input:disabled + span {
+  color: #a49ba9;
+  text-decoration: line-through;
+  background: #eeebf0;
+  border-color: #eeebf0;
+  cursor: not-allowed;
+}
+
+.sc-admin-book-slot input:focus-visible + span {
+  outline: 2px solid #8653a3;
+  outline-offset: 3px;
+}
+
+/* Récapitulatif */
+
+.sc-admin-book-summary {
+  padding: 23px 21px;
+  background: #f0e5f8;
+  border: 1px solid #dfc9eb;
+  border-radius: 13px;
+}
+
+.sc-admin-book-summary h2 {
+  margin: 0 0 24px;
+  color: #43234e;
+  font-family: "Playfair Display", serif;
+  font-size: 29px;
+  font-weight: 600;
+}
+
+.sc-admin-book-summary-list {
+  margin: 0;
+}
+
+.sc-admin-book-summary-list > div {
+  display: grid;
+  grid-template-columns: 42% minmax(0, 1fr);
+  gap: 10px;
+  margin-bottom: 15px;
+  color: #634c6b;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.sc-admin-book-summary-list dt {
+  color: #51375b;
+  font-weight: 600;
+}
+
+.sc-admin-book-summary-list dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.sc-admin-book-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 20px 0;
+  padding-top: 17px;
+  color: #43234e;
+  border-top: 1px solid #d3b9e0;
+}
+
+.sc-admin-book-total > span {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.sc-admin-book-total strong {
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 600;
+}
+
+/* Statut et actions */
+
+.sc-admin-book-status {
+  display: inline-block;
+  margin: 0 0 20px;
+  padding: 6px 12px;
+  color: #70418e;
+  font-size: 12px;
+  font-weight: 600;
+  background: #e5d0f2;
+  border-radius: 20px;
+}
+
+.sc-admin-book-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 13px;
+  color: #ffffff;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  background: #8653a3;
+  border: 1px solid #8653a3;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.sc-admin-book-submit:hover:not(:disabled) {
+  background: #70418e;
+  border-color: #70418e;
+}
+
+.sc-admin-book-submit:disabled {
+  background: #beaccb;
+  border-color: #beaccb;
+  cursor: not-allowed;
+}
+
+.sc-admin-book-payment {
+  margin: 13px 0 20px;
+  color: #7b667f;
+  font-size: 12px;
+}
+
+.sc-admin-book-cancel {
+  color: #8653a3;
+  font-size: 12px;
+  text-underline-offset: 3px;
+}
+
+.sc-admin-book-cancel:hover {
+  color: #70418e;
+}
+
+.sc-admin-book-feedback {
+  margin: 17px 0 0;
+  padding: 12px;
+  color: #70418e;
+  font-size: 12px;
+  line-height: 1.7;
+  background: #ffffff;
+  border: 1px solid #dfc9eb;
+  border-radius: 8px;
+}
+
+.sc-admin-book-submit:focus-visible,
+.sc-admin-book-back:focus-visible,
+.sc-admin-book-cancel:focus-visible,
+.sc-admin-book-section-heading > a:focus-visible {
+  outline: 2px solid #8653a3;
+  outline-offset: 3px;
+}
+
+/* Éléments masqués */
+
+.sc-admin-book-slots[hidden],
+.sc-admin-book-empty[hidden],
+.sc-admin-book-feedback[hidden] {
+  display: none;
+}
+
+/* Mobile */
+
+@media (max-width: 575.98px) {
+  .sc-admin-book-card {
+    padding: 13px;
+  }
+
+  .sc-admin-book-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .sc-admin-book-section-heading h2 {
+    font-size: 21px;
+  }
+
+  .sc-admin-book-section-heading > a {
+    margin-left: 37px;
+  }
+
+  .sc-admin-book-date-wrap {
+    max-width: none;
+  }
+
+  .sc-admin-book-slots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sc-admin-book-empty {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .sc-admin-book-summary {
+    padding: 22px 18px;
+  }
+}
