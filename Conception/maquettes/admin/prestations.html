@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Gestion des prestations — Signature Coiffure</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="sc-admin-body">
+
+  <!-- MENU LATÉRAL -->
+  <aside
+    class="offcanvas-lg offcanvas-start sc-admin-sidebar"
+    tabindex="-1"
+    id="menuAdmin"
+    aria-label="Navigation administration"
+  >
+    <div class="offcanvas-header d-lg-none">
+      <h2 class="offcanvas-title sc-admin-mobile-title">
+        Administration
+      </h2>
+
+      <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="offcanvas"
+        data-bs-target="#menuAdmin"
+        aria-label="Fermer le menu"
+      ></button>
+    </div>
+
+    <div class="sc-admin-sidebar-inner">
+
+      <a class="sc-admin-brand" href="tableau-de-bord.html">
+        <span class="sc-admin-monogram" aria-hidden="true">
+          <span>S</span>
+          <span>C</span>
+        </span>
+
+        <span class="sc-admin-brand-name">
+          Signature Coiffure
+        </span>
+
+        <span class="sc-admin-brand-subtitle">
+          Coiffure &amp; Beauté
+        </span>
+      </a>
+
+      <p class="sc-admin-space">Espace administration</p>
+
+      <nav class="sc-admin-navigation" aria-label="Menu principal">
+
+        <a href="tableau-de-bord.html" class="sc-admin-nav-link">
+          <i class="bi bi-house-door" aria-hidden="true"></i>
+          <span>Tableau de bord</span>
+        </a>
+
+        <a href="rendez-vous.html" class="sc-admin-nav-link">
+          <i class="bi bi-calendar3" aria-hidden="true"></i>
+          <span>Rendez-vous</span>
+        </a>
+
+        <a href="categories.html" class="sc-admin-nav-link">
+          <i class="bi bi-layers" aria-hidden="true"></i>
+          <span>Catégories</span>
+        </a>
+
+        <a
+          href="prestations.html"
+          class="sc-admin-nav-link is-active"
+          aria-current="page"
+        >
+          <i class="bi bi-scissors" aria-hidden="true"></i>
+          <span>Prestations</span>
+        </a>
+
+        <a href="professionnelles.html" class="sc-admin-nav-link">
+          <i class="bi bi-people" aria-hidden="true"></i>
+          <span>Professionnelles</span>
+        </a>
+
+        <a href="clientes.html" class="sc-admin-nav-link">
+          <i class="bi bi-person" aria-hidden="true"></i>
+          <span>Clientes</span>
+        </a>
+
+      </nav>
+
+      <div class="sc-admin-sidebar-bottom">
+        <a href="../public/accueil.html" class="sc-admin-nav-link">
+          <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+          <span>Voir le site</span>
+        </a>
+
+        <a href="../public/connexion.html" class="sc-admin-nav-link">
+          <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+          <span>Déconnexion</span>
+        </a>
+      </div>
+
+    </div>
+  </aside>
+
+  <div class="sc-admin-main">
+
+    <!-- BARRE SUPÉRIEURE -->
+    <header class="sc-admin-topbar">
+      <div class="sc-admin-topbar-left">
+        <button
+          type="button"
+          class="sc-admin-menu-toggle d-lg-none"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#menuAdmin"
+          aria-controls="menuAdmin"
+          aria-label="Ouvrir le menu"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <span class="sc-admin-topbar-title">Administration</span>
+      </div>
+
+      <div class="sc-admin-user">
+        <span class="sc-admin-user-initials" aria-hidden="true">NA</span>
+
+        <div>
+          <strong>Nadia</strong>
+          <span>Administratrice</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="sc-admin-content">
+
+      <!-- EN-TÊTE -->
+      <div class="sc-admin-page-heading">
+        <div>
+          <h1>Gestion des prestations</h1>
+
+          <p>
+            Gérez les services, les tarifs et leur disponibilité.
+          </p>
+        </div>
+
+        <a href="ajouter-prestation.html" class="sc-admin-button">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          Ajouter une prestation
+        </a>
+      </div>
+
+      <!-- RECHERCHE ET FILTRES -->
+      <section
+        class="sc-admin-services-filters"
+        aria-label="Rechercher et filtrer les prestations"
+      >
+        <div class="row g-3">
+
+          <div class="col-lg-6">
+            <label for="recherche" class="sc-admin-services-label">
+              Rechercher une prestation
+            </label>
+
+            <div class="sc-admin-services-search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+
+              <input
+                type="search"
+                id="recherche"
+                class="form-control sc-admin-services-input"
+                placeholder="Nom de la prestation…"
+              >
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <label for="categorie" class="sc-admin-services-label">
+              Catégorie
+            </label>
+
+            <select
+              id="categorie"
+              class="form-select sc-admin-services-input"
+            >
+              <option value="">Toutes</option>
+              <option value="Coiffure">Coiffure</option>
+              <option value="Onglerie">Onglerie</option>
+              <option value="Soins">Soins</option>
+              <option value="Bien-être">Bien-être</option>
+              <option value="Maquillage">Maquillage</option>
+            </select>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <label for="disponibilite" class="sc-admin-services-label">
+              Disponibilité
+            </label>
+
+            <select
+              id="disponibilite"
+              class="form-select sc-admin-services-input"
+            >
+              <option value="">Toutes</option>
+              <option value="disponible">Disponible</option>
+              <option value="indisponible">Indisponible</option>
+            </select>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- LISTE -->
+      <section
+        class="sc-admin-panel"
+        aria-labelledby="titre-prestations"
+      >
+        <div class="sc-admin-panel-heading">
+          <div class="sc-admin-services-heading">
+            <h2 id="titre-prestations">Les prestations</h2>
+
+            <span id="nombre-prestations" role="status">
+              16 prestations
+            </span>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table sc-admin-table sc-admin-services-table">
+
+            <caption class="visually-hidden">
+              Prestations du salon, tarifs et disponibilité
+            </caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Prestation</th>
+                <th scope="col">Catégorie</th>
+                <th scope="col">Prix</th>
+                <th scope="col" class="text-center">Disponibilité</th>
+                <th scope="col" class="text-center">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="liste-prestations"></tbody>
+
+          </table>
+        </div>
+
+        <p
+          id="aucun-resultat"
+          class="sc-admin-services-empty"
+          hidden
+        >
+          Aucune prestation ne correspond à votre recherche.
+        </p>
+
+        <!-- PAGINATION -->
+        <div class="sc-admin-services-bottom">
+          <p id="resume-pagination"></p>
+
+          <nav aria-label="Pagination des prestations">
+            <div
+              id="pagination"
+              class="sc-admin-services-pagination"
+            ></div>
+          </nav>
+        </div>
+
+      </section>
+
+      <p
+        id="message-action"
+        class="sc-admin-services-message"
+        role="status"
+        hidden
+      ></p>
+
+    </main>
+
+    <footer class="sc-admin-footer">
+      Signature Coiffure · Espace administration
+    </footer>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    /*
+      Données de démonstration.
+      "lieeRendezVous" servira ensuite à représenter la vérification
+      des rendez-vous associés à chaque prestation.
+    */
+    let prestations = [
+      {
+        id: 1,
+        nom: "Coupe femme & coiffage",
+        categorie: "Coiffure",
+        prix: 30,
+        photo: "prestation-coupe.png",
+        disponible: true,
+        lieeRendezVous: true
+      },
+      {
+        id: 3,
+        nom: "Brushing ondulé",
+        categorie: "Coiffure",
+        prix: 35,
+        photo: "brushing-ondule.png",
+        disponible: true,
+        lieeRendezVous: true
+      },
+      {
+        id: 4,
+        nom: "Chignon de soirée",
+        categorie: "Coiffure",
+        prix: 45,
+        photo: "chignon-soiree.png",
+        disponible: true,
+        lieeRendezVous: true
+      },
+      {
+        id: 7,
+        nom: "Manucure classique",
+        categorie: "Onglerie",
+        prix: 25,
+        photo: "prestation-manucure.png",
+        disponible: true,
+        lieeRendezVous: true
+      },
+      {
+        id: 8,
+        nom: "Pédicure esthétique",
+        categorie: "Onglerie",
+        prix: 30,
+        photo: "prestation-pedicure.png",
+        disponible: true,
+        lieeRendezVous: true
+      },
+      {
+        id: 11,
+        nom: "Soin hydrafacial",
+        categorie: "Soins",
+        prix: 60,
+        photo: "prestation-hydrafacial.png",
+        disponible: true,
+        lieeRendezVous: true
+      },
+      {
+        id: 12,
+        nom: "Massage du dos",
+        categorie: "Bien-être",
+        prix: 35,
+        photo: "massage-cabine.png",
+        disponible: false,
+        lieeRendezVous: true
+      },
+      {
+        id: 14,
+        nom: "Maquillage de soirée",
+        categorie: "Maquillage",
+        prix: 45,
+        photo: "maquillage-soiree.png",
+        disponible: true,
+        lieeRendezVous: true
+      },
+      {
+        id: 2,
+        nom: "Brushing lisse",
+        categorie: "Coiffure",
+        prix: 30,
+        photo: "brushing-lisse.png",
+        disponible: true,
+        lieeRendezVous: false
+      },
+      {
+        id: 5,
+        nom: "Demi-attache de soirée",
+        categorie: "Coiffure",
+        prix: 40,
+        photo: "demi-attache-soiree.png",
+        disponible: true,
+        lieeRendezVous: false
+      },
+      {
+        id: 6,
+        nom: "Retouche des racines",
+        categorie: "Coiffure",
+        prix: 45,
+        photo: "prestation-coloration.png",
+        disponible: true,
+        lieeRendezVous: false
+      },
+      {
+        id: 9,
+        nom: "Vernis semi-permanent",
+        categorie: "Onglerie",
+        prix: 30,
+        photo: "prestation-vernis.png",
+        disponible: true,
+        lieeRendezVous: true
+      },
+      {
+        id: 10,
+        nom: "Soin capillaire hydratant",
+        categorie: "Soins",
+        prix: 35,
+        photo: "soin-capillaire.png",
+        disponible: true,
+        lieeRendezVous: false
+      },
+      {
+        id: 13,
+        nom: "Maquillage naturel",
+        categorie: "Maquillage",
+        prix: 30,
+        photo: "maquillage-naturel.png",
+        disponible: true,
+        lieeRendezVous: false
+      },
+      {
+        id: 15,
+        nom: "Épilation laser aisselles",
+        categorie: "Soins",
+        prix: 45,
+        photo: "laser-aisselles.png",
+        disponible: true,
+        lieeRendezVous: false
+      },
+      {
+        id: 16,
+        nom: "Épilation laser demi-jambes",
+        categorie: "Soins",
+        prix: 80,
+        photo: "laser-demi-jambes.png",
+        disponible: true,
+        lieeRendezVous: false
+      }
+    ];
+
+    const recherche = document.getElementById("recherche");
+    const categorie = document.getElementById("categorie");
+    const disponibilite = document.getElementById("disponibilite");
+
+    const liste = document.getElementById("liste-prestations");
+    const pagination = document.getElementById("pagination");
+    const compteur = document.getElementById("nombre-prestations");
+    const resumePagination = document.getElementById("resume-pagination");
+    const aucunResultat = document.getElementById("aucun-resultat");
+    const messageAction = document.getElementById("message-action");
+
+    const nombreParPage = 8;
+    let pageActuelle = 1;
+
+    const formatPrix = new Intl.NumberFormat("fr-FR", {
+      style: "currency",
+      currency: "EUR",
+      maximumFractionDigits: 0
+    });
+
+    function normaliser(texte) {
+      return texte
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function obtenirPrestationsFiltrees() {
+      return prestations.filter(function (prestation) {
+        const correspondRecherche = normaliser(prestation.nom).includes(
+          normaliser(recherche.value)
+        );
+
+        const correspondCategorie =
+          categorie.value === "" ||
+          prestation.categorie === categorie.value;
+
+        const correspondDisponibilite =
+          disponibilite.value === "" ||
+          (
+            disponibilite.value === "disponible" &&
+            prestation.disponible
+          ) ||
+          (
+            disponibilite.value === "indisponible" &&
+            !prestation.disponible
+          );
+
+        return (
+          correspondRecherche &&
+          correspondCategorie &&
+          correspondDisponibilite
+        );
+      });
+    }
+
+    function supprimerPrestation(id) {
+      const prestation = prestations.find(function (element) {
+        return element.id === id;
+      });
+
+      if (!prestation || prestation.lieeRendezVous) return;
+
+      const confirmation = window.confirm(
+        'Supprimer la prestation « ' + prestation.nom + ' » ?'
+      );
+
+      if (!confirmation) return;
+
+      prestations = prestations.filter(function (element) {
+        return element.id !== id;
+      });
+
+      afficherPrestations();
+
+      messageAction.textContent =
+        "Maquette : la prestation a été retirée de la liste. La suppression n’est pas enregistrée en base.";
+
+      messageAction.hidden = false;
+    }
+
+    function creerLigne(prestation) {
+      const ligne = document.createElement("tr");
+
+      // Photo et nom.
+      const cellulePrestation = document.createElement("th");
+      cellulePrestation.scope = "row";
+
+      const presentation = document.createElement("div");
+      presentation.className = "sc-admin-service-name";
+
+      const photo = document.createElement("img");
+      photo.src = "../assets/images/" + prestation.photo;
+      photo.alt = "";
+      photo.loading = "lazy";
+
+      const nom = document.createElement("span");
+      nom.textContent = prestation.nom;
+
+      presentation.append(photo, nom);
+      cellulePrestation.append(presentation);
+
+      // Catégorie.
+      const celluleCategorie = document.createElement("td");
+      celluleCategorie.textContent = prestation.categorie;
+
+      // Prix.
+      const cellulePrix = document.createElement("td");
+      cellulePrix.className = "text-nowrap";
+      cellulePrix.textContent = formatPrix.format(prestation.prix);
+
+      // Disponibilité.
+      const celluleDisponibilite = document.createElement("td");
+      celluleDisponibilite.className = "text-center";
+
+      const badge = document.createElement("span");
+      badge.className = prestation.disponible
+        ? "sc-admin-service-badge is-available"
+        : "sc-admin-service-badge is-unavailable";
+
+      badge.textContent = prestation.disponible
+        ? "Disponible"
+        : "Indisponible";
+
+      celluleDisponibilite.append(badge);
+
+      // Actions.
+      const celluleActions = document.createElement("td");
+      celluleActions.className = "text-center";
+
+      const actions = document.createElement("div");
+      actions.className = "sc-admin-service-actions";
+
+      const modifier = document.createElement("a");
+      modifier.href = "modifier-prestation.html?id=" + prestation.id;
+      modifier.className = "sc-admin-icon-button";
+      modifier.title = "Modifier";
+      modifier.setAttribute(
+        "aria-label",
+        "Modifier la prestation " + prestation.nom
+      );
+
+      modifier.innerHTML =
+        '<i class="bi bi-pencil" aria-hidden="true"></i>';
+
+      const supprimer = document.createElement("button");
+      supprimer.type = "button";
+      supprimer.className =
+        "sc-admin-icon-button sc-admin-service-delete";
+
+      supprimer.disabled = prestation.lieeRendezVous;
+
+      supprimer.title = prestation.lieeRendezVous
+        ? "Cette prestation est liée à des rendez-vous"
+        : "Supprimer";
+
+      supprimer.setAttribute(
+        "aria-label",
+        "Supprimer la prestation " + prestation.nom
+      );
+
+      supprimer.innerHTML =
+        '<i class="bi bi-trash" aria-hidden="true"></i>';
+
+      supprimer.addEventListener("click", function () {
+        supprimerPrestation(prestation.id);
+      });
+
+      actions.append(modifier, supprimer);
+      celluleActions.append(actions);
+
+      ligne.append(
+        cellulePrestation,
+        celluleCategorie,
+        cellulePrix,
+        celluleDisponibilite,
+        celluleActions
+      );
+
+      return ligne;
+    }
+
+    function ajouterBoutonPagination(
+      texte,
+      page,
+      desactive,
+      actif,
+      libelle
+    ) {
+      const bouton = document.createElement("button");
+      bouton.type = "button";
+      bouton.className = "sc-admin-services-page-button";
+      bouton.textContent = texte;
+      bouton.disabled = desactive;
+
+      if (libelle) {
+        bouton.setAttribute("aria-label", libelle);
+      }
+
+      if (actif) {
+        bouton.classList.add("is-active");
+        bouton.setAttribute("aria-current", "page");
+      }
+
+      bouton.addEventListener("click", function () {
+        pageActuelle = page;
+        afficherPrestations();
+      });
+
+      pagination.append(bouton);
+    }
+
+    function afficherPrestations() {
+      const resultats = obtenirPrestationsFiltrees();
+      const total = resultats.length;
+
+      const nombrePages = Math.max(
+        1,
+        Math.ceil(total / nombreParPage)
+      );
+
+      pageActuelle = Math.min(pageActuelle, nombrePages);
+
+      const debut = (pageActuelle - 1) * nombreParPage;
+
+      const prestationsPage = resultats.slice(
+        debut,
+        debut + nombreParPage
+      );
+
+      liste.replaceChildren();
+
+      prestationsPage.forEach(function (prestation) {
+        liste.append(creerLigne(prestation));
+      });
+
+      compteur.textContent =
+        total + (total === 1 ? " prestation" : " prestations");
+
+      aucunResultat.hidden = total !== 0;
+
+      resumePagination.textContent = total === 0
+        ? "0 prestation"
+        : (
+            (debut + 1) +
+            "–" +
+            Math.min(debut + nombreParPage, total) +
+            " sur " +
+            total +
+            (total === 1 ? " prestation" : " prestations")
+          );
+
+      pagination.replaceChildren();
+
+      if (nombrePages <= 1) return;
+
+      if (pageActuelle > 1) {
+        ajouterBoutonPagination(
+          "← Précédent",
+          pageActuelle - 1,
+          false,
+          false,
+          "Page précédente"
+        );
+      }
+
+      for (let page = 1; page <= nombrePages; page++) {
+        ajouterBoutonPagination(
+          String(page),
+          page,
+          false,
+          page === pageActuelle,
+          "Page " + page
+        );
+      }
+
+      ajouterBoutonPagination(
+        "Suivant →",
+        pageActuelle + 1,
+        pageActuelle === nombrePages,
+        false,
+        "Page suivante"
+      );
+    }
+
+    function actualiserFiltres() {
+      pageActuelle = 1;
+      messageAction.hidden = true;
+      afficherPrestations();
+    }
+
+    recherche.addEventListener("input", actualiserFiltres);
+    categorie.addEventListener("change", actualiserFiltres);
+    disponibilite.addEventListener("change", actualiserFiltres);
+
+    afficherPrestations();
+  </script>
+
+</body>
+</html>
