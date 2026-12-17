@@ -6948,3 +6948,201 @@ select.sc-admin-services-input {
     flex-direction: column;
   }
 }
+
+/* ==================================================
+   ADMIN — FORMULAIRE PRESTATION
+   ================================================== */
+
+/* Retour */
+
+.sc-admin-service-form-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin: -8px 0 25px;
+  color: #8653a3;
+  font-size: 13px;
+  text-decoration: none;
+}
+
+.sc-admin-service-form-back i {
+  font-size: 18px;
+}
+
+.sc-admin-service-form-back:hover {
+  color: #70418e;
+  text-decoration: underline;
+}
+
+/* Carte */
+
+.sc-admin-service-form-card {
+  padding: 25px;
+  background: #ffffff;
+  border: 1px solid #dfc9eb;
+  border-radius: 15px;
+}
+
+.sc-admin-service-form-card h2 {
+  margin: 0 0 25px;
+  padding-left: 14px;
+  color: #43234e;
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
+  border-left: 4px solid #f1c5df;
+}
+
+/* Champs */
+
+.sc-admin-service-form-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #51375b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sc-admin-service-form-label > span {
+  margin-left: 3px;
+  color: #b66b9d;
+}
+
+.sc-admin-service-form-input {
+  min-height: 43px;
+  padding: 10px 12px;
+  color: #51375b;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  background-color: #ffffff;
+  border: 1px solid #d5bfdf;
+  border-radius: 8px;
+}
+
+select.sc-admin-service-form-input {
+  padding-right: 35px;
+}
+
+textarea.sc-admin-service-form-input {
+  min-height: 105px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.sc-admin-service-form-input::placeholder {
+  color: #a08baa;
+}
+
+.sc-admin-service-form-input:focus {
+  color: #51375b;
+  border-color: #ab83be;
+  box-shadow: 0 0 0 3px rgba(134, 83, 163, 0.1);
+}
+
+/* Champ fichier */
+
+input[type="file"].sc-admin-service-form-input {
+  padding: 0;
+  line-height: 41px;
+}
+
+input[type="file"].sc-admin-service-form-input::file-selector-button {
+  margin: 0 12px 0 0;
+  padding: 0 15px;
+  color: #70418e;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  line-height: 41px;
+  background: #f3eaf8;
+  border: 0;
+  border-right: 1px solid #d5bfdf;
+  cursor: pointer;
+}
+
+input[type="file"].sc-admin-service-form-input:hover::file-selector-button {
+  background: #eadcf2;
+}
+
+.sc-admin-service-form-help {
+  margin: 8px 0 0;
+  color: #8b7890;
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+/* Actions */
+
+.sc-admin-service-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  margin-top: 28px;
+}
+
+.sc-admin-service-form-cancel {
+  color: #8653a3;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sc-admin-service-form-cancel:hover {
+  color: #70418e;
+}
+
+.sc-admin-service-form-actions .sc-admin-button {
+  min-width: 185px;
+}
+
+/* Message */
+
+.sc-admin-service-form-message {
+  margin: 20px 0 0;
+  padding: 12px 15px;
+  color: #70418e;
+  font-size: 12px;
+  line-height: 1.7;
+  background: #f4ecf8;
+  border: 1px solid #e0cce9;
+  border-radius: 9px;
+}
+
+.sc-admin-service-form-message[hidden] {
+  display: none;
+}
+
+.sc-admin-service-form-back:focus-visible,
+.sc-admin-service-form-cancel:focus-visible {
+  outline: 2px solid #8653a3;
+  outline-offset: 3px;
+}
+
+/* Mobile */
+
+@media (max-width: 575.98px) {
+  .sc-admin-service-form-card {
+    padding: 22px 17px;
+  }
+
+  .sc-admin-service-form-card h2 {
+    font-size: 24px;
+  }
+
+  .sc-admin-service-form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 15px;
+  }
+
+  .sc-admin-service-form-actions .sc-admin-button {
+    width: 100%;
+  }
+
+  .sc-admin-service-form-cancel {
+    text-align: center;
+  }
+}
