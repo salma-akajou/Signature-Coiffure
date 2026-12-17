@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Gestion des professionnelles — Signature Coiffure</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="sc-admin-body">
+
+  <!-- MENU LATÉRAL -->
+  <aside
+    class="offcanvas-lg offcanvas-start sc-admin-sidebar"
+    tabindex="-1"
+    id="menuAdmin"
+    aria-label="Navigation administration"
+  >
+    <div class="offcanvas-header d-lg-none">
+      <h2 class="offcanvas-title sc-admin-mobile-title">
+        Administration
+      </h2>
+
+      <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="offcanvas"
+        data-bs-target="#menuAdmin"
+        aria-label="Fermer le menu"
+      ></button>
+    </div>
+
+    <div class="sc-admin-sidebar-inner">
+
+      <a class="sc-admin-brand" href="tableau-de-bord.html">
+        <span class="sc-admin-monogram" aria-hidden="true">
+          <span>S</span>
+          <span>C</span>
+        </span>
+
+        <span class="sc-admin-brand-name">
+          Signature Coiffure
+        </span>
+
+        <span class="sc-admin-brand-subtitle">
+          Coiffure &amp; Beauté
+        </span>
+      </a>
+
+      <p class="sc-admin-space">Espace administration</p>
+
+      <nav class="sc-admin-navigation" aria-label="Menu principal">
+
+        <a href="tableau-de-bord.html" class="sc-admin-nav-link">
+          <i class="bi bi-house-door" aria-hidden="true"></i>
+          <span>Tableau de bord</span>
+        </a>
+
+        <a href="rendez-vous.html" class="sc-admin-nav-link">
+          <i class="bi bi-calendar3" aria-hidden="true"></i>
+          <span>Rendez-vous</span>
+        </a>
+
+        <a href="categories.html" class="sc-admin-nav-link">
+          <i class="bi bi-layers" aria-hidden="true"></i>
+          <span>Catégories</span>
+        </a>
+
+        <a href="prestations.html" class="sc-admin-nav-link">
+          <i class="bi bi-scissors" aria-hidden="true"></i>
+          <span>Prestations</span>
+        </a>
+
+        <a
+          href="professionnelles.html"
+          class="sc-admin-nav-link is-active"
+          aria-current="page"
+        >
+          <i class="bi bi-people" aria-hidden="true"></i>
+          <span>Professionnelles</span>
+        </a>
+
+        <a href="clientes.html" class="sc-admin-nav-link">
+          <i class="bi bi-person" aria-hidden="true"></i>
+          <span>Clientes</span>
+        </a>
+
+      </nav>
+
+      <div class="sc-admin-sidebar-bottom">
+        <a href="../public/accueil.html" class="sc-admin-nav-link">
+          <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+          <span>Voir le site</span>
+        </a>
+
+        <a href="../public/connexion.html" class="sc-admin-nav-link">
+          <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+          <span>Déconnexion</span>
+        </a>
+      </div>
+
+    </div>
+  </aside>
+
+  <!-- PARTIE PRINCIPALE -->
+  <div class="sc-admin-main">
+
+    <header class="sc-admin-topbar">
+      <div class="sc-admin-topbar-left">
+        <button
+          type="button"
+          class="sc-admin-menu-toggle d-lg-none"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#menuAdmin"
+          aria-controls="menuAdmin"
+          aria-label="Ouvrir le menu"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <span class="sc-admin-topbar-title">Administration</span>
+      </div>
+
+      <div class="sc-admin-user">
+        <span class="sc-admin-user-initials" aria-hidden="true">NA</span>
+
+        <div>
+          <strong>Nadia</strong>
+          <span>Administratrice</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="sc-admin-content">
+
+      <!-- EN-TÊTE -->
+      <div class="sc-admin-page-heading">
+        <div>
+          <h1>Gestion des professionnelles</h1>
+
+          <p>
+            Gérez l’équipe, les prestations réalisées et la disponibilité.
+          </p>
+        </div>
+
+        <a href="ajouter-professionnelle.html" class="sc-admin-button">
+          <i class="bi bi-plus-lg" aria-hidden="true"></i>
+          Ajouter une professionnelle
+        </a>
+      </div>
+
+      <!-- FILTRES -->
+      <section
+        class="sc-admin-team-filters"
+        aria-label="Rechercher et filtrer les professionnelles"
+      >
+        <div class="row g-3">
+
+          <div class="col-lg-5">
+            <label for="recherche" class="sc-admin-team-label">
+              Rechercher une professionnelle
+            </label>
+
+            <div class="sc-admin-team-search">
+              <i class="bi bi-search" aria-hidden="true"></i>
+
+              <input
+                type="search"
+                id="recherche"
+                class="form-control sc-admin-team-input"
+                placeholder="Nom ou prénom…"
+              >
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-lg-4">
+            <label for="filtre-prestation" class="sc-admin-team-label">
+              Prestation
+            </label>
+
+            <select
+              id="filtre-prestation"
+              class="form-select sc-admin-team-input"
+            >
+              <option value="">Toutes</option>
+              <option value="1">Coupe femme &amp; coiffage</option>
+              <option value="2">Brushing lisse</option>
+              <option value="3">Brushing ondulé</option>
+              <option value="4">Chignon de soirée</option>
+              <option value="5">Demi-attache de soirée</option>
+              <option value="6">Retouche des racines</option>
+              <option value="7">Manucure classique</option>
+              <option value="8">Pédicure esthétique</option>
+              <option value="9">Vernis semi-permanent</option>
+              <option value="10">Soin capillaire hydratant</option>
+              <option value="11">Soin hydrafacial</option>
+              <option value="12">Massage du dos</option>
+              <option value="13">Maquillage naturel</option>
+              <option value="14">Maquillage de soirée</option>
+              <option value="15">Épilation laser aisselles</option>
+              <option value="16">Épilation laser demi-jambes</option>
+            </select>
+          </div>
+
+          <div class="col-sm-6 col-lg-3">
+            <label for="filtre-disponibilite" class="sc-admin-team-label">
+              Disponibilité
+            </label>
+
+            <select
+              id="filtre-disponibilite"
+              class="form-select sc-admin-team-input"
+            >
+              <option value="">Toutes</option>
+              <option value="disponible">Disponible</option>
+              <option value="indisponible">Indisponible</option>
+            </select>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- LISTE -->
+      <section
+        class="sc-admin-panel"
+        aria-labelledby="titre-equipe"
+      >
+        <div class="sc-admin-panel-heading">
+          <div class="sc-admin-team-heading">
+            <h2 id="titre-equipe">L’équipe du salon</h2>
+
+            <span id="nombre-professionnelles" role="status">
+              6 professionnelles
+            </span>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table sc-admin-table sc-admin-team-table">
+
+            <caption class="visually-hidden">
+              Professionnelles du salon et prestations réalisées
+            </caption>
+
+            <thead>
+              <tr>
+                <th scope="col">Professionnelle</th>
+                <th scope="col">Prestations réalisées</th>
+                <th scope="col" class="text-center">Disponibilité</th>
+                <th scope="col" class="text-center">Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="liste-professionnelles">
+
+              <!-- SARAH -->
+              <tr
+                data-id="1"
+                data-prestations="1,2,3"
+                data-disponibilite="disponible"
+              >
+                <th scope="row">
+                  <div class="sc-admin-team-person">
+                    <img
+                      src="../assets/images/equipe-sarah.png"
+                      alt=""
+                    >
+                    <span class="sc-admin-team-name">
+                      Sarah Martin
+                    </span>
+                  </div>
+                </th>
+
+                <td class="sc-admin-team-services">
+                  Coupe femme &amp; coiffage · Brushing lisse ·
+                  Brushing ondulé
+                </td>
+
+                <td class="text-center">
+                  <span class="sc-admin-team-badge is-available">
+                    Disponible
+                  </span>
+                </td>
+
+                <td>
+                  <div class="sc-admin-team-actions">
+                    <a
+                      href="modifier-professionnelle.html?id=1"
+                      class="sc-admin-icon-button"
+                      aria-label="Modifier Sarah Martin"
+                      title="Modifier"
+                    >
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+
+                    <button
+                      type="button"
+                      class="sc-admin-icon-button sc-admin-team-delete"
+                      aria-label="Supprimer Sarah Martin"
+                      title="Cette professionnelle est liée à des rendez-vous"
+                      disabled
+                    >
+                      <i class="bi bi-trash" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- INÈS -->
+              <tr
+                data-id="2"
+                data-prestations="4,5,6"
+                data-disponibilite="disponible"
+              >
+                <th scope="row">
+                  <div class="sc-admin-team-person">
+                    <img
+                      src="../assets/images/equipe-ines.png"
+                      alt=""
+                    >
+                    <span class="sc-admin-team-name">
+                      Inès Laurent
+                    </span>
+                  </div>
+                </th>
+
+                <td class="sc-admin-team-services">
+                  Chignon de soirée · Demi-attache de soirée ·
+                  Retouche des racines
+                </td>
+
+                <td class="text-center">
+                  <span class="sc-admin-team-badge is-available">
+                    Disponible
+                  </span>
+                </td>
+
+                <td>
+                  <div class="sc-admin-team-actions">
+                    <a
+                      href="modifier-professionnelle.html?id=2"
+                      class="sc-admin-icon-button"
+                      aria-label="Modifier Inès Laurent"
+                      title="Modifier"
+                    >
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+
+                    <button
+                      type="button"
+                      class="sc-admin-icon-button sc-admin-team-delete"
+                      aria-label="Supprimer Inès Laurent"
+                      title="Cette professionnelle est liée à des rendez-vous"
+                      disabled
+                    >
+                      <i class="bi bi-trash" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- MAYA -->
+              <tr
+                data-id="3"
+                data-prestations="7,8,9"
+                data-disponibilite="disponible"
+              >
+                <th scope="row">
+                  <div class="sc-admin-team-person">
+                    <img
+                      src="../assets/images/equipe-maya.png"
+                      alt=""
+                    >
+                    <span class="sc-admin-team-name">
+                      Maya Bernard
+                    </span>
+                  </div>
+                </th>
+
+                <td class="sc-admin-team-services">
+                  Manucure classique · Pédicure esthétique ·
+                  Vernis semi-permanent
+                </td>
+
+                <td class="text-center">
+                  <span class="sc-admin-team-badge is-available">
+                    Disponible
+                  </span>
+                </td>
+
+                <td>
+                  <div class="sc-admin-team-actions">
+                    <a
+                      href="modifier-professionnelle.html?id=3"
+                      class="sc-admin-icon-button"
+                      aria-label="Modifier Maya Bernard"
+                      title="Modifier"
+                    >
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+
+                    <button
+                      type="button"
+                      class="sc-admin-icon-button sc-admin-team-delete"
+                      aria-label="Supprimer Maya Bernard"
+                      title="Cette professionnelle est liée à des rendez-vous"
+                      disabled
+                    >
+                      <i class="bi bi-trash" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- AMÉLIE -->
+              <tr
+                data-id="4"
+                data-prestations="10,11,12"
+                data-disponibilite="disponible"
+              >
+                <th scope="row">
+                  <div class="sc-admin-team-person">
+                    <img
+                      src="../assets/images/equipe-amelie.png"
+                      alt=""
+                    >
+                    <span class="sc-admin-team-name">
+                      Amélie Robert
+                    </span>
+                  </div>
+                </th>
+
+                <td class="sc-admin-team-services">
+                  Soin capillaire hydratant · Soin hydrafacial ·
+                  Massage du dos
+                </td>
+
+                <td class="text-center">
+                  <span class="sc-admin-team-badge is-available">
+                    Disponible
+                  </span>
+                </td>
+
+                <td>
+                  <div class="sc-admin-team-actions">
+                    <a
+                      href="modifier-professionnelle.html?id=4"
+                      class="sc-admin-icon-button"
+                      aria-label="Modifier Amélie Robert"
+                      title="Modifier"
+                    >
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+
+                    <button
+                      type="button"
+                      class="sc-admin-icon-button sc-admin-team-delete"
+                      aria-label="Supprimer Amélie Robert"
+                      title="Cette professionnelle est liée à des rendez-vous"
+                      disabled
+                    >
+                      <i class="bi bi-trash" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- LEÏLA -->
+              <tr
+                data-id="5"
+                data-prestations="15,16"
+                data-disponibilite="disponible"
+              >
+                <th scope="row">
+                  <div class="sc-admin-team-person">
+                    <img
+                      src="../assets/images/equipe-leila.png"
+                      alt=""
+                    >
+                    <span class="sc-admin-team-name">
+                      Leïla Moreau
+                    </span>
+                  </div>
+                </th>
+
+                <td class="sc-admin-team-services">
+                  Épilation laser aisselles · Épilation laser demi-jambes
+                </td>
+
+                <td class="text-center">
+                  <span class="sc-admin-team-badge is-available">
+                    Disponible
+                  </span>
+                </td>
+
+                <td>
+                  <div class="sc-admin-team-actions">
+                    <a
+                      href="modifier-professionnelle.html?id=5"
+                      class="sc-admin-icon-button"
+                      aria-label="Modifier Leïla Moreau"
+                      title="Modifier"
+                    >
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+
+                    <button
+                      type="button"
+                      class="sc-admin-icon-button sc-admin-team-delete"
+                      aria-label="Supprimer Leïla Moreau"
+                      title="Cette professionnelle est liée à des rendez-vous"
+                      disabled
+                    >
+                      <i class="bi bi-trash" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+              <!-- JULIE -->
+              <tr
+                data-id="6"
+                data-prestations="13,14"
+                data-disponibilite="indisponible"
+              >
+                <th scope="row">
+                  <div class="sc-admin-team-person">
+                    <img
+                      src="../assets/images/equipe-julie.png"
+                      alt=""
+                    >
+                    <span class="sc-admin-team-name">
+                      Julie Petit
+                    </span>
+                  </div>
+                </th>
+
+                <td class="sc-admin-team-services">
+                  Maquillage naturel · Maquillage de soirée
+                </td>
+
+                <td class="text-center">
+                  <span class="sc-admin-team-badge is-unavailable">
+                    Indisponible
+                  </span>
+                </td>
+
+                <td>
+                  <div class="sc-admin-team-actions">
+                    <a
+                      href="modifier-professionnelle.html?id=6"
+                      class="sc-admin-icon-button"
+                      aria-label="Modifier Julie Petit"
+                      title="Modifier"
+                    >
+                      <i class="bi bi-pencil" aria-hidden="true"></i>
+                    </a>
+
+                    <button
+                      type="button"
+                      class="sc-admin-icon-button sc-admin-team-delete"
+                      aria-label="Supprimer Julie Petit"
+                      title="Cette professionnelle est liée à des rendez-vous"
+                      disabled
+                    >
+                      <i class="bi bi-trash" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+
+        <p
+          id="aucun-resultat"
+          class="sc-admin-team-empty"
+          hidden
+        >
+          Aucune professionnelle ne correspond à votre recherche.
+        </p>
+
+      </section>
+
+    </main>
+
+    <footer class="sc-admin-footer">
+      Signature Coiffure · Espace administration
+    </footer>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const recherche = document.getElementById("recherche");
+    const filtrePrestation = document.getElementById("filtre-prestation");
+    const filtreDisponibilite =
+      document.getElementById("filtre-disponibilite");
+
+    const lignes =
+      document.querySelectorAll("#liste-professionnelles tr");
+
+    const compteur =
+      document.getElementById("nombre-professionnelles");
+
+    const messageVide = document.getElementById("aucun-resultat");
+
+    function normaliser(texte) {
+      return texte
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function filtrerProfessionnelles() {
+      const texteRecherche = normaliser(recherche.value);
+      let nombreVisible = 0;
+
+      lignes.forEach(function (ligne) {
+        const nom = normaliser(
+          ligne.querySelector(".sc-admin-team-name").textContent
+        );
+
+        const prestations = ligne.dataset.prestations.split(",");
+
+        const correspondRecherche = nom.includes(texteRecherche);
+
+        const correspondPrestation =
+          filtrePrestation.value === "" ||
+          prestations.includes(filtrePrestation.value);
+
+        const correspondDisponibilite =
+          filtreDisponibilite.value === "" ||
+          ligne.dataset.disponibilite === filtreDisponibilite.value;
+
+        const afficher =
+          correspondRecherche &&
+          correspondPrestation &&
+          correspondDisponibilite;
+
+        ligne.hidden = !afficher;
+
+        if (afficher) {
+          nombreVisible++;
+        }
+      });
+
+      compteur.textContent =
+        nombreVisible +
+        (nombreVisible === 1
+          ? " professionnelle"
+          : " professionnelles");
+
+      messageVide.hidden = nombreVisible !== 0;
+    }
+
+    recherche.addEventListener("input", filtrerProfessionnelles);
+    filtrePrestation.addEventListener("change", filtrerProfessionnelles);
+    filtreDisponibilite.addEventListener("change", filtrerProfessionnelles);
+  </script>
+
+</body>
+</html>

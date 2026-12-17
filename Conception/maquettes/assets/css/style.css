@@ -7146,3 +7146,220 @@ input[type="file"].sc-admin-service-form-input:hover::file-selector-button {
     text-align: center;
   }
 }
+
+/* ==================================================
+   ADMIN — GESTION DES PROFESSIONNELLES
+   ================================================== */
+
+/* Filtres */
+
+.sc-admin-team-filters {
+  margin-bottom: 23px;
+  padding: 18px 20px;
+  background: #ffffff;
+  border: 1px solid #dfc9eb;
+  border-radius: 13px;
+}
+
+.sc-admin-team-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #63416f;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sc-admin-team-input {
+  min-height: 42px;
+  padding: 9px 12px;
+  color: #51375b;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  background-color: #ffffff;
+  border: 1px solid #d6bfdf;
+  border-radius: 7px;
+}
+
+select.sc-admin-team-input {
+  padding-right: 35px;
+}
+
+.sc-admin-team-input::placeholder {
+  color: #a08baa;
+}
+
+.sc-admin-team-input:focus {
+  color: #51375b;
+  border-color: #ab83be;
+  box-shadow: 0 0 0 3px rgba(134, 83, 163, 0.1);
+}
+
+/* Recherche */
+
+.sc-admin-team-search {
+  position: relative;
+}
+
+.sc-admin-team-search > i {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  color: #9a78ac;
+  font-size: 16px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.sc-admin-team-search .sc-admin-team-input {
+  padding-left: 37px;
+}
+
+/* En-tête de liste */
+
+.sc-admin-team-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+}
+
+.sc-admin-team-heading > span {
+  padding-left: 15px;
+  color: #9870ac;
+  font-size: 12px;
+  border-left: 1px solid #d8c0e5;
+}
+
+/* Tableau */
+
+.sc-admin-team-table {
+  min-width: 850px;
+}
+
+.sc-admin-team-table > tbody > tr > th,
+.sc-admin-team-table > tbody > tr > td {
+  padding: 11px 14px;
+  vertical-align: middle;
+}
+
+.sc-admin-team-table > tbody > tr > th {
+  width: 27%;
+}
+
+.sc-admin-team-table > tbody > tr[hidden] {
+  display: none;
+}
+
+/* Photo et nom */
+
+.sc-admin-team-person {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.sc-admin-team-person > img {
+  display: block;
+  flex-shrink: 0;
+  width: 50px;
+  height: 60px;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 7px;
+}
+
+.sc-admin-team-name {
+  color: #51375b;
+  font-family: "Playfair Display", serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.sc-admin-team-services {
+  width: 43%;
+  color: #634c6b;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* Disponibilité */
+
+.sc-admin-team-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 95px;
+  padding: 6px 11px;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  border-radius: 20px;
+}
+
+.sc-admin-team-badge.is-available {
+  color: #486b47;
+  background: #e5efdf;
+}
+
+.sc-admin-team-badge.is-unavailable {
+  color: #827689;
+  background: #eeebef;
+}
+
+/* Actions */
+
+.sc-admin-team-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.sc-admin-team-delete {
+  color: #a34465;
+}
+
+.sc-admin-team-delete:hover:not(:disabled) {
+  color: #913651;
+  background: #fbe8ef;
+}
+
+.sc-admin-team-delete:disabled {
+  color: #b6b0bc;
+  background: transparent;
+  cursor: not-allowed;
+}
+
+/* Aucun résultat */
+
+.sc-admin-team-empty {
+  margin: 0;
+  padding: 30px 15px;
+  color: #8b7890;
+  font-size: 13px;
+  text-align: center;
+}
+
+.sc-admin-team-empty[hidden] {
+  display: none;
+}
+
+/* Mobile */
+
+@media (max-width: 575.98px) {
+  .sc-admin-team-filters {
+    padding: 17px;
+  }
+
+  .sc-admin-team-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .sc-admin-team-heading > span {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
