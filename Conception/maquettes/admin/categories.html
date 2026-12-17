@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Gestion des catégories — Signature Coiffure</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  >
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+
+<body class="sc-admin-body">
+
+  <!-- MENU LATÉRAL -->
+  <aside
+    class="offcanvas-lg offcanvas-start sc-admin-sidebar"
+    tabindex="-1"
+    id="menuAdmin"
+    aria-label="Navigation administration"
+  >
+    <div class="offcanvas-header d-lg-none">
+      <h2 class="offcanvas-title sc-admin-mobile-title">
+        Administration
+      </h2>
+
+      <button
+        type="button"
+        class="btn-close"
+        data-bs-dismiss="offcanvas"
+        data-bs-target="#menuAdmin"
+        aria-label="Fermer le menu"
+      ></button>
+    </div>
+
+    <div class="sc-admin-sidebar-inner">
+
+      <a class="sc-admin-brand" href="tableau-de-bord.html">
+        <span class="sc-admin-monogram" aria-hidden="true">
+          <span>S</span>
+          <span>C</span>
+        </span>
+
+        <span class="sc-admin-brand-name">
+          Signature Coiffure
+        </span>
+
+        <span class="sc-admin-brand-subtitle">
+          Coiffure &amp; Beauté
+        </span>
+      </a>
+
+      <p class="sc-admin-space">Espace administration</p>
+
+      <nav class="sc-admin-navigation" aria-label="Menu principal">
+
+        <a href="tableau-de-bord.html" class="sc-admin-nav-link">
+          <i class="bi bi-house-door" aria-hidden="true"></i>
+          <span>Tableau de bord</span>
+        </a>
+
+        <a href="rendez-vous.html" class="sc-admin-nav-link">
+          <i class="bi bi-calendar3" aria-hidden="true"></i>
+          <span>Rendez-vous</span>
+        </a>
+
+        <a
+          href="categories.html"
+          class="sc-admin-nav-link is-active"
+          aria-current="page"
+        >
+          <i class="bi bi-layers" aria-hidden="true"></i>
+          <span>Catégories</span>
+        </a>
+
+        <a href="prestations.html" class="sc-admin-nav-link">
+          <i class="bi bi-scissors" aria-hidden="true"></i>
+          <span>Prestations</span>
+        </a>
+
+        <a href="professionnelles.html" class="sc-admin-nav-link">
+          <i class="bi bi-people" aria-hidden="true"></i>
+          <span>Professionnelles</span>
+        </a>
+
+        <a href="clientes.html" class="sc-admin-nav-link">
+          <i class="bi bi-person" aria-hidden="true"></i>
+          <span>Clientes</span>
+        </a>
+
+      </nav>
+
+      <div class="sc-admin-sidebar-bottom">
+        <a href="../public/accueil.html" class="sc-admin-nav-link">
+          <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+          <span>Voir le site</span>
+        </a>
+
+        <a href="../public/connexion.html" class="sc-admin-nav-link">
+          <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+          <span>Déconnexion</span>
+        </a>
+      </div>
+
+    </div>
+  </aside>
+
+  <div class="sc-admin-main">
+
+    <!-- BARRE SUPÉRIEURE -->
+    <header class="sc-admin-topbar">
+      <div class="sc-admin-topbar-left">
+        <button
+          type="button"
+          class="sc-admin-menu-toggle d-lg-none"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#menuAdmin"
+          aria-controls="menuAdmin"
+          aria-label="Ouvrir le menu"
+        >
+          <i class="bi bi-list" aria-hidden="true"></i>
+        </button>
+
+        <span class="sc-admin-topbar-title">Administration</span>
+      </div>
+
+      <div class="sc-admin-user">
+        <span class="sc-admin-user-initials" aria-hidden="true">NA</span>
+
+        <div>
+          <strong>Nadia</strong>
+          <span>Administratrice</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="sc-admin-content">
+
+      <div class="sc-admin-page-heading">
+        <div>
+          <h1>Gestion des catégories</h1>
+
+          <p>
+            Organisez les prestations du salon par catégorie.
+          </p>
+        </div>
+      </div>
+
+      <div class="row g-4 align-items-start">
+
+        <!-- FORMULAIRE -->
+        <div class="col-xl-4">
+          <section
+            class="sc-admin-category-card"
+            aria-labelledby="titre-formulaire"
+          >
+            <h2 id="titre-formulaire">Ajouter une catégorie</h2>
+
+            <form id="form-categorie" method="post">
+
+              <div class="mb-4">
+                <label for="nom-categorie" class="sc-admin-category-label">
+                  Nom de la catégorie
+                </label>
+
+                <input
+                  type="text"
+                  id="nom-categorie"
+                  name="nom"
+                  class="form-control sc-admin-category-input"
+                  placeholder="Ex. : Coiffure"
+                  maxlength="50"
+                  required
+                >
+              </div>
+
+              <div class="mb-4">
+                <label
+                  for="description-categorie"
+                  class="sc-admin-category-label"
+                >
+                  Description
+                  <span>(facultative)</span>
+                </label>
+
+                <textarea
+                  id="description-categorie"
+                  name="description"
+                  class="form-control sc-admin-category-input"
+                  rows="4"
+                  placeholder="Quelques mots sur cette catégorie…"
+                ></textarea>
+              </div>
+
+              <button
+                type="submit"
+                id="bouton-enregistrer"
+                class="sc-admin-button sc-admin-category-submit"
+              >
+                Ajouter la catégorie
+              </button>
+
+              <button
+                type="button"
+                id="annuler-modification"
+                class="sc-admin-category-cancel"
+                hidden
+              >
+                Annuler la modification
+              </button>
+
+              <p
+                id="message-formulaire"
+                class="sc-admin-category-message"
+                role="status"
+                hidden
+              ></p>
+
+            </form>
+          </section>
+        </div>
+
+        <!-- LISTE -->
+        <div class="col-xl-8">
+          <section
+            class="sc-admin-category-card"
+            aria-labelledby="titre-categories"
+          >
+            <div class="sc-admin-category-heading">
+              <h2 id="titre-categories">Les catégories</h2>
+
+              <span id="nombre-categories">
+                5 catégories
+              </span>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table sc-admin-table sc-admin-category-table">
+
+                <caption class="visually-hidden">
+                  Liste des catégories et nombre de prestations associées
+                </caption>
+
+                <thead>
+                  <tr>
+                    <th scope="col">Catégorie</th>
+                    <th scope="col">Description</th>
+                    <th scope="col" class="text-center">Prestations</th>
+                    <th scope="col" class="text-center">Actions</th>
+                  </tr>
+                </thead>
+
+                <tbody id="liste-categories"></tbody>
+
+              </table>
+            </div>
+
+            <p class="sc-admin-category-help">
+              Une catégorie utilisée par une prestation
+              ne peut pas être supprimée.
+            </p>
+
+          </section>
+        </div>
+
+      </div>
+
+    </main>
+
+    <footer class="sc-admin-footer">
+      Signature Coiffure · Espace administration
+    </footer>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Données de démonstration : modifications conservées jusqu’au rechargement.
+    let categories = [
+      {
+        id: 1,
+        nom: "Coiffure",
+        description:
+          "Coupes, brushings, colorations et coiffures de soirée.",
+        prestations: 6
+      },
+      {
+        id: 2,
+        nom: "Onglerie",
+        description: "Manucure, pédicure et vernis.",
+        prestations: 3
+      },
+      {
+        id: 3,
+        nom: "Soins",
+        description:
+          "Soins des cheveux, du visage et épilation laser.",
+        prestations: 4
+      },
+      {
+        id: 4,
+        nom: "Bien-être",
+        description: "Massages et moments de détente.",
+        prestations: 1
+      },
+      {
+        id: 5,
+        nom: "Maquillage",
+        description:
+          "Mises en beauté naturelles et de soirée.",
+        prestations: 2
+      }
+    ];
+
+    let prochainId = 6;
+    let idEnModification = null;
+
+    const formulaire = document.getElementById("form-categorie");
+    const champNom = document.getElementById("nom-categorie");
+    const champDescription =
+      document.getElementById("description-categorie");
+
+    const titreFormulaire = document.getElementById("titre-formulaire");
+    const boutonEnregistrer = document.getElementById("bouton-enregistrer");
+    const boutonAnnuler = document.getElementById("annuler-modification");
+    const message = document.getElementById("message-formulaire");
+    const liste = document.getElementById("liste-categories");
+
+    function normaliser(texte) {
+      return texte
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .toLowerCase()
+        .trim();
+    }
+
+    function afficherMessage(texte) {
+      message.textContent = texte;
+      message.hidden = false;
+    }
+
+    function reinitialiserFormulaire() {
+      idEnModification = null;
+      formulaire.reset();
+
+      titreFormulaire.textContent = "Ajouter une catégorie";
+      boutonEnregistrer.textContent = "Ajouter la catégorie";
+      boutonAnnuler.hidden = true;
+      message.hidden = true;
+    }
+
+    function modifierCategorie(id) {
+      const categorie = categories.find(function (element) {
+        return element.id === id;
+      });
+
+      if (!categorie) return;
+
+      idEnModification = id;
+
+      champNom.value = categorie.nom;
+      champDescription.value = categorie.description;
+
+      titreFormulaire.textContent = "Modifier la catégorie";
+      boutonEnregistrer.textContent = "Enregistrer les modifications";
+      boutonAnnuler.hidden = false;
+      message.hidden = true;
+
+      champNom.focus();
+    }
+
+    function supprimerCategorie(id) {
+      const categorie = categories.find(function (element) {
+        return element.id === id;
+      });
+
+      if (!categorie || categorie.prestations > 0) return;
+
+      const confirmation = window.confirm(
+        'Supprimer la catégorie « ' + categorie.nom + ' » ?'
+      );
+
+      if (!confirmation) return;
+
+      categories = categories.filter(function (element) {
+        return element.id !== id;
+      });
+
+      if (idEnModification === id) {
+        reinitialiserFormulaire();
+      }
+
+      afficherCategories();
+
+      afficherMessage(
+        "Maquette : la catégorie a été retirée de la liste, sans enregistrement en base."
+      );
+    }
+
+    function afficherCategories() {
+      liste.replaceChildren();
+
+      categories.forEach(function (categorie) {
+        const ligne = document.createElement("tr");
+
+        const celluleNom = document.createElement("th");
+        celluleNom.scope = "row";
+        celluleNom.className = "sc-admin-category-name";
+        celluleNom.textContent = categorie.nom;
+
+        const celluleDescription = document.createElement("td");
+        celluleDescription.className = "sc-admin-category-description";
+        celluleDescription.textContent = categorie.description || "—";
+
+        const celluleNombre = document.createElement("td");
+        celluleNombre.className = "text-center sc-admin-category-number";
+        celluleNombre.textContent = categorie.prestations;
+
+        const celluleActions = document.createElement("td");
+        celluleActions.className = "text-center";
+
+        const actions = document.createElement("div");
+        actions.className = "sc-admin-category-actions";
+
+        const modifier = document.createElement("button");
+        modifier.type = "button";
+        modifier.className = "sc-admin-icon-button";
+        modifier.title = "Modifier";
+        modifier.setAttribute(
+          "aria-label",
+          "Modifier la catégorie " + categorie.nom
+        );
+        modifier.innerHTML =
+          '<i class="bi bi-pencil" aria-hidden="true"></i>';
+
+        modifier.addEventListener("click", function () {
+          modifierCategorie(categorie.id);
+        });
+
+        const supprimer = document.createElement("button");
+        supprimer.type = "button";
+        supprimer.className =
+          "sc-admin-icon-button sc-admin-category-delete";
+
+        supprimer.disabled = categorie.prestations > 0;
+
+        supprimer.title = supprimer.disabled
+          ? "Cette catégorie est utilisée par une prestation"
+          : "Supprimer";
+
+        supprimer.setAttribute(
+          "aria-label",
+          "Supprimer la catégorie " + categorie.nom
+        );
+
+        supprimer.innerHTML =
+          '<i class="bi bi-trash" aria-hidden="true"></i>';
+
+        supprimer.addEventListener("click", function () {
+          supprimerCategorie(categorie.id);
+        });
+
+        actions.append(modifier, supprimer);
+        celluleActions.append(actions);
+
+        ligne.append(
+          celluleNom,
+          celluleDescription,
+          celluleNombre,
+          celluleActions
+        );
+
+        liste.append(ligne);
+      });
+
+      document.getElementById("nombre-categories").textContent =
+        categories.length +
+        (categories.length === 1 ? " catégorie" : " catégories");
+    }
+
+    formulaire.addEventListener("submit", function (evenement) {
+      evenement.preventDefault();
+
+      const nom = champNom.value.trim();
+      const description = champDescription.value.trim();
+
+      if (!nom) {
+        afficherMessage("Veuillez saisir le nom de la catégorie.");
+        champNom.focus();
+        return;
+      }
+
+      const existeDeja = categories.some(function (categorie) {
+        return (
+          normaliser(categorie.nom) === normaliser(nom) &&
+          categorie.id !== idEnModification
+        );
+      });
+
+      if (existeDeja) {
+        afficherMessage("Une catégorie porte déjà ce nom.");
+        champNom.focus();
+        return;
+      }
+
+      const modification = idEnModification !== null;
+
+      if (modification) {
+        const categorie = categories.find(function (element) {
+          return element.id === idEnModification;
+        });
+
+        categorie.nom = nom;
+        categorie.description = description;
+      } else {
+        categories.push({
+          id: prochainId++,
+          nom: nom,
+          description: description,
+          prestations: 0
+        });
+      }
+
+      reinitialiserFormulaire();
+      afficherCategories();
+
+      afficherMessage(
+        modification
+          ? "Maquette : catégorie modifiée, sans enregistrement en base."
+          : "Maquette : catégorie ajoutée, sans enregistrement en base."
+      );
+    });
+
+    boutonAnnuler.addEventListener("click", reinitialiserFormulaire);
+
+    formulaire.addEventListener("input", function () {
+      message.hidden = true;
+    });
+
+    afficherCategories();
+  </script>
+
+</body>
+</html>

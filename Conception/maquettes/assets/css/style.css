@@ -6453,3 +6453,213 @@ select.sc-admin-book-input {
     font-size: 28px;
   }
 }
+
+/* ==================================================
+   ADMIN — GESTION DES CATÉGORIES
+   ================================================== */
+
+/* Cartes */
+
+.sc-admin-category-card {
+  padding: 22px 20px;
+  background: #ffffff;
+  border: 1px solid #dfc9eb;
+  border-radius: 14px;
+}
+
+.sc-admin-category-card h2 {
+  margin: 0 0 25px;
+  color: #43234e;
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sc-admin-category-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.sc-admin-category-heading h2 {
+  margin: 0;
+}
+
+.sc-admin-category-heading > span {
+  flex-shrink: 0;
+  color: #9870ac;
+  font-size: 12px;
+}
+
+/* Formulaire */
+
+.sc-admin-category-label {
+  display: block;
+  margin-bottom: 9px;
+  color: #63416f;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sc-admin-category-label > span {
+  font-weight: 400;
+}
+
+.sc-admin-category-input {
+  min-height: 43px;
+  padding: 10px 12px;
+  color: #51375b;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  background-color: #ffffff;
+  border: 1px solid #d8bfe5;
+  border-radius: 8px;
+}
+
+textarea.sc-admin-category-input {
+  min-height: 115px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.sc-admin-category-input::placeholder {
+  color: #a08baa;
+}
+
+.sc-admin-category-input:focus {
+  color: #51375b;
+  border-color: #ab83be;
+  box-shadow: 0 0 0 3px rgba(134, 83, 163, 0.1);
+}
+
+.sc-admin-category-submit {
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* Annuler une modification */
+
+.sc-admin-category-cancel {
+  display: block;
+  margin: 13px auto 0;
+  padding: 4px;
+  color: #8653a3;
+  font-family: "DM Sans", sans-serif;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.sc-admin-category-cancel:hover {
+  color: #70418e;
+}
+
+/* Tableau */
+
+.sc-admin-category-table {
+  min-width: 590px;
+}
+
+.sc-admin-category-table > tbody > tr > th,
+.sc-admin-category-table > tbody > tr > td {
+  padding: 15px 12px;
+  vertical-align: middle;
+}
+
+.sc-admin-category-name {
+  width: 21%;
+  color: #51375b !important;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sc-admin-category-description {
+  width: 45%;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.sc-admin-category-number {
+  color: #8653a3 !important;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Actions centrées */
+
+.sc-admin-category-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.sc-admin-category-delete {
+  color: #a34465;
+}
+
+.sc-admin-category-delete:hover:not(:disabled) {
+  color: #913651;
+  background: #fbe8ef;
+}
+
+.sc-admin-category-delete:disabled {
+  color: #b6b0bc;
+  background: transparent;
+  cursor: not-allowed;
+}
+
+/* Note et message */
+
+.sc-admin-category-help {
+  margin: 18px 0 0;
+  color: #9870ac;
+  font-size: 11px;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.sc-admin-category-message {
+  margin: 16px 0 0;
+  padding: 11px 12px;
+  color: #70418e;
+  font-size: 12px;
+  line-height: 1.7;
+  background: #f4ecf8;
+  border: 1px solid #e2cfea;
+  border-radius: 8px;
+}
+
+.sc-admin-category-cancel[hidden],
+.sc-admin-category-message[hidden] {
+  display: none;
+}
+
+.sc-admin-category-cancel:focus-visible {
+  outline: 2px solid #8653a3;
+  outline-offset: 3px;
+}
+
+/* Mobile */
+
+@media (max-width: 575.98px) {
+  .sc-admin-category-card {
+    padding: 20px 16px;
+  }
+
+  .sc-admin-category-card h2 {
+    font-size: 24px;
+  }
+
+  .sc-admin-category-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+}
