@@ -7818,3 +7818,216 @@ input[type="file"].sc-admin-pro-input:hover::file-selector-button {
     font-size: 12px;
   }
 }
+
+/* ==================================================
+   ADMIN — AJOUTER UNE CLIENTE
+   ================================================== */
+
+/* Retour */
+
+.sc-admin-client-form-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 20px;
+  color: #8653a3;
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.sc-admin-client-form-back i {
+  font-size: 18px;
+}
+
+.sc-admin-client-form-back:hover {
+  color: #70418e;
+  text-decoration: underline;
+}
+
+/* Carte */
+
+.sc-admin-client-form-card {
+  padding: 26px;
+  background: #ffffff;
+  border: 1px solid #dfc9eb;
+  border-radius: 15px;
+}
+
+.sc-admin-client-form-title {
+  margin: 0 0 22px;
+  padding-left: 14px;
+  color: #43234e;
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.3;
+  border-left: 4px solid #f1b8d8;
+}
+
+/* Champs */
+
+.sc-admin-client-form-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #51375b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.sc-admin-client-form-label > span {
+  margin-left: 4px;
+  color: #b66b9d;
+}
+
+.sc-admin-client-form-input {
+  min-height: 44px;
+  padding: 10px 13px;
+  color: #51375b;
+  font-family: "DM Sans", sans-serif;
+  font-size: 13px;
+  background-color: #ffffff;
+  border: 1px solid #d1b4df;
+  border-radius: 8px;
+}
+
+.sc-admin-client-form-input::placeholder {
+  color: #a08baa;
+}
+
+.sc-admin-client-form-input:focus {
+  color: #51375b;
+  border-color: #ab83be;
+  box-shadow: 0 0 0 3px rgba(134, 83, 163, 0.1);
+}
+
+/* Section accès */
+
+.sc-admin-client-access {
+  margin-top: 27px;
+  padding-top: 23px;
+  border-top: 1px solid #e0cce9;
+}
+
+/* Mots de passe */
+
+.sc-admin-client-password {
+  position: relative;
+}
+
+.sc-admin-client-password .sc-admin-client-form-input {
+  padding-right: 46px;
+}
+
+.sc-admin-client-eye {
+  position: absolute;
+  top: 50%;
+  right: 7px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: #8653a3;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.sc-admin-client-eye i {
+  font-size: 19px;
+}
+
+.sc-admin-client-eye:hover {
+  background: #f5edf9;
+}
+
+.sc-admin-client-eye:focus-visible {
+  outline: 2px solid #8653a3;
+  outline-offset: 2px;
+}
+
+.sc-admin-client-form-help {
+  margin: 8px 0 0;
+  color: #8b7890;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Actions */
+
+.sc-admin-client-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 22px;
+  margin-top: 26px;
+}
+
+.sc-admin-client-form-actions .sc-admin-button {
+  min-width: 165px;
+}
+
+.sc-admin-client-form-cancel {
+  color: #8653a3;
+  font-size: 12px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.sc-admin-client-form-cancel:hover {
+  color: #70418e;
+}
+
+.sc-admin-client-form-back:focus-visible,
+.sc-admin-client-form-cancel:focus-visible {
+  outline: 2px solid #8653a3;
+  outline-offset: 3px;
+}
+
+/* Message après validation */
+
+.sc-admin-client-form-message {
+  margin: 18px 0 0;
+  padding: 12px 15px;
+  color: #70418e;
+  font-size: 12px;
+  line-height: 1.7;
+  background: #f4ecf8;
+  border: 1px solid #e0cce9;
+  border-radius: 9px;
+}
+
+.sc-admin-client-form-message[hidden] {
+  display: none;
+}
+
+/* Mobile */
+
+@media (max-width: 575.98px) {
+  .sc-admin-client-form-card {
+    padding: 22px 17px;
+  }
+
+  .sc-admin-client-form-title {
+    font-size: 24px;
+  }
+
+  .sc-admin-client-form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 16px;
+  }
+
+  .sc-admin-client-form-actions .sc-admin-button {
+    width: 100%;
+  }
+
+  .sc-admin-client-form-cancel {
+    text-align: center;
+  }
+}
