@@ -15,7 +15,7 @@ Elle permet de découvrir les prestations, de consulter la présentation des coi
 - Centraliser la gestion du planning du salon.
 - Conserver l’historique des rendez-vous.
 
-## Technologies prévues
+## Technologies utilisées
 
 | Technologie | Utilisation |
 |---|---|
@@ -27,7 +27,7 @@ Elle permet de découvrir les prestations, de consulter la présentation des coi
 | MySQL | Stockage des données |
 | PDO | Accès à la base de données |
 
-L’application sera organisée selon une architecture **MVC (Modèle - Vue - Contrôleur)**.
+L’application est organisée selon une architecture **MVC (Modèle - Vue - Contrôleur)**.
 
 ## Profils utilisateurs
 
@@ -63,18 +63,17 @@ En complément des fonctionnalités publiques, le client peut :
 L’administrateur peut :
 
 - Consulter un tableau de bord.
-- Ajouter et modifier les prestations.
-- Rendre une prestation disponible ou indisponible à la réservation.
+- Ajouter et modifier les prestations, y compris leur disponibilité à la réservation.
+- Supprimer une prestation non liée à un rendez-vous.
 - Ajouter, modifier et supprimer les catégories de prestations, une catégorie n'étant supprimable que si elle n'est associée à aucune prestation.
-- Ajouter et modifier les coiffeurs.
+- Ajouter et modifier les coiffeurs, y compris leur disponibilité pour les nouvelles réservations.
 - Associer les prestations réalisées par chaque coiffeur.
-- Rendre un coiffeur disponible ou indisponible pour les nouvelles réservations.
+- Supprimer un coiffeur non lié à un rendez-vous.
 - Consulter le planning des rendez-vous.
-- Filtrer les rendez-vous par date, coiffeur et statut.
-- Enregistrer un rendez-vous reçu par téléphone ou sur place.
+- Rechercher une cliente et filtrer les rendez-vous par professionnelle et par statut.
+- Enregistrer un rendez-vous reçu par téléphone ou sur place, pour une cliente existante ou nouvellement créée.
 - Consulter le détail d’un rendez-vous.
-- Annuler un rendez-vous confirmé.
-- Marquer un rendez-vous comme terminé après la prestation.
+- Modifier un rendez-vous confirmé (cliente, prestation, professionnelle, date, créneau) ou changer son statut (confirmé, terminé, annulé).
 - Consulter les clients et leurs coordonnées.
 - Créer un compte client si nécessaire pour une réservation reçue au salon.
 - Modifier les coordonnées d’un client.
@@ -290,14 +289,14 @@ L’administrateur peut consulter et corriger les coordonnées d’un client san
 
 Le tableau de bord présente notamment :
 
-- Le nombre de rendez-vous du jour.
 - Le nombre de rendez-vous à venir.
+- Le nombre de prestations disponibles.
 - Le nombre de clients.
-- Les prochains rendez-vous.
+- La liste des rendez-vous du jour.
 
-Le planning permet de consulter les réservations et de les filtrer par date, coiffeur et statut.
+Le planning permet de consulter les réservations, de rechercher une cliente et de filtrer par professionnelle et par statut.
 
-L’administrateur accède au détail d’un rendez-vous pour consulter ses informations et gérer son statut.
+L’administrateur accède au détail d’un rendez-vous pour consulter ses informations, puis à sa modification (y compris le changement de statut) si le rendez-vous est confirmé.
 
 Les rendez-vous ajoutés par l’administrateur respectent les mêmes règles de disponibilité que ceux réservés par les clients.
 
@@ -351,16 +350,17 @@ Les pages du client utilisent la même identité visuelle et la même navigation
 
 | Page | Contenu |
 |---|---|
-| Tableau de bord | Indicateurs et prochains rendez-vous |
-| Gestion des prestations | Liste des prestations et gestion de leur disponibilité |
+| Tableau de bord | Indicateurs et rendez-vous du jour |
+| Gestion des prestations | Liste des prestations, avec suppression possible uniquement si la prestation n'est liée à aucun rendez-vous |
 | Ajouter / modifier une prestation | Nom, description, photo, prix, catégorie et disponibilité |
 | Gestion des catégories | Liste des catégories, avec suppression possible uniquement si aucune prestation ne leur est associée |
 | Ajouter / modifier une catégorie | Nom et description |
-| Gestion des coiffeurs | Liste des coiffeurs et disponibilité à la réservation |
+| Gestion des coiffeurs | Liste des coiffeurs, avec suppression possible uniquement si le coiffeur n'est lié à aucun rendez-vous |
 | Ajouter / modifier un coiffeur | Informations du coiffeur, disponibilité et prestations réalisées |
-| Planning des rendez-vous | Liste des rendez-vous avec filtres par date, coiffeur et statut |
-| Enregistrer un rendez-vous | Réservation pour un client existant |
-| Détail d’un rendez-vous | Client, prestation, coiffeur, date, heure, prix réservé et gestion du statut |
+| Planning des rendez-vous | Liste des rendez-vous avec recherche par cliente et filtres par professionnelle et statut |
+| Enregistrer un rendez-vous | Réservation pour une cliente existante ou nouvellement créée |
+| Détail d’un rendez-vous | Client, prestation, coiffeur, date, heure, prix réservé et statut |
+| Modifier un rendez-vous | Cliente, prestation, professionnelle, date, créneau et statut, pour un rendez-vous confirmé |
 | Gestion des clients | Liste et coordonnées des clients |
 | Ajouter / modifier un client | Création d’un compte ou modification des coordonnées |
 
@@ -380,6 +380,7 @@ Une seule page de connexion est prévue. Après authentification, le client est 
 - Chaque prestation appartient à une seule catégorie ; une catégorie peut regrouper zéro, une ou plusieurs prestations.
 - Le nom d’une catégorie est unique.
 - Une catégorie ne peut être supprimée que si elle n’est associée à aucune prestation.
+- Une prestation ou un coiffeur ne peut être supprimé que s’il n’est associé à aucun rendez-vous ; sinon, seule sa disponibilité peut être modifiée.
 - Une réservation concerne un seul client, un seul coiffeur et une seule prestation.
 - Seules les prestations et les coiffeurs disponibles peuvent être sélectionnés.
 - Le coiffeur choisi doit réaliser la prestation sélectionnée.
@@ -399,7 +400,7 @@ Une seule page de connexion est prévue. Après authentification, le client est 
 - Rendre une prestation ou un coiffeur indisponible ne supprime pas les rendez-vous existants ; leur éventuelle annulation est gérée séparément.
 - Les pages d’administration sont réservées à l’administrateur.
 
-## Interface et sécurité prévues
+## Interface et sécurité
 
 - Interface responsive adaptée aux ordinateurs, tablettes et téléphones.
 - Navigation et formulaires cohérents entre les pages.
@@ -435,13 +436,13 @@ Le projet est développé en suivant les phases ci-dessous, dans l’ordre. Chaq
 
 | Phase | Livrable | Dossier | Statut |
 |---|---|---|---|
-| 1. Analyse des besoins | Tableau des besoins priorisés selon la méthode MoSCoW | `Analyse/` | À faire |
-| 2. Conception des données | Dictionnaire de données, MCD et MLD en notation Merise | `Conception/` | À faire |
-| 3. Maquettage | Maquettes des pages principales en HTML/CSS/Bootstrap, avec JavaScript si nécessaire | `Conception/maquettes/` | À faire |
-| 4. Création de la base de données | Scripts SQL de création et d’insertion des données de test | `app/base_de_donnees/` | À faire |
-| 5. Développement | Code PHP MVC, accès aux données avec PDO et interfaces | `app/` | À faire |
-| 6. Tests | Scénarios de test manuels et vérification des règles de gestion | `Tests/` | À faire |
-| 7. Déploiement | Procédure de mise en ligne et plan de retour arrière | `Deploiement/` | À faire |
+| 1. Analyse des besoins | Tableau des besoins priorisés selon la méthode MoSCoW | `Analyse/` | Fait |
+| 2. Conception des données | Dictionnaire de données, MCD et MLD en notation Merise | `Conception/` | Fait |
+| 3. Maquettage | Maquettes des pages principales en HTML/CSS/Bootstrap, avec JavaScript si nécessaire | `Conception/maquettes/` | Fait |
+| 4. Création de la base de données | Scripts SQL de création et d’insertion des données de test | `app/base_de_donnees/` | Fait |
+| 5. Développement | Code PHP MVC, accès aux données avec PDO et interfaces | `app/` | Fait |
+| 6. Tests | Scénarios de test manuels et vérification des règles de gestion | `Tests/` | Fait |
+| 7. Déploiement | Procédure de mise en ligne et plan de retour arrière | `Deploiement/` | Fait |
 | 8. Documentation et soutenance | Support de présentation finale | `Documentation/` | À faire |
 
 Chaque phase s’appuie sur la précédente :
@@ -485,17 +486,20 @@ Signature-Coiffure/
 │   ├── config/
 │   │   └── connexion.php
 │   ├── controleurs/
+│   │   ├── public/
+│   │   ├── cliente/
+│   │   └── admin/
 │   ├── modeles/
 │   ├── layouts/
+│   │   ├── public/
+│   │   └── admin/
 │   ├── assets/
 │   │   ├── css/
-│   │   ├── js/
 │   │   └── images/
-│   ├── vues/
-│   │   ├── public/
-│   │   ├── client/
-│   │   └── admin/
-│   └── index.php
+│   └── vues/
+│       ├── public/
+│       ├── cliente/
+│       └── admin/
 │
 ├── Tests/
 │   └── scenarios_de_test.md
@@ -523,5 +527,5 @@ Les dossiers sont organisés de la manière suivante :
 
 ## État du projet
 
-Les fonctionnalités présentées dans ce document constituent le périmètre prévu de l’application.
+Les fonctionnalités présentées dans ce document sont implémentées et fonctionnelles (phases 1 à 7, voir le tableau des phases ci-dessus). Reste à produire le support de présentation de la phase 8.
 

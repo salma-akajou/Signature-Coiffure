@@ -97,7 +97,7 @@ Ces règles, issues des fonctionnalités et règles de gestion décrites dans le
 - Un rendez-vous ne peut être annulé que s'il est CONFIRME ; un client ne peut annuler que ses propres rendez-vous, avant l'heure de début.
 - Un rendez-vous ne peut être marqué TERMINE que par l'administrateur, après la prestation.
 - Les statuts TERMINE et ANNULE sont définitifs : un rendez-vous dans l'un de ces statuts ne peut plus être modifié, et un rendez-vous ANNULE ne peut pas être réactivé.
-- Une prestation ou un coiffeur lié à des rendez-vous existants n'est jamais supprimé ; il est seulement rendu indisponible (`est_disponible = faux`).
+- Une prestation ou un coiffeur lié à des rendez-vous existants ne peut pas être supprimé, seulement rendu indisponible (`est_disponible = faux`) ; sans rendez-vous associé, la suppression est possible.
 - Le nom d'une catégorie est unique.
 - Chaque prestation appartient à exactement une catégorie.
 - Une catégorie ne peut être supprimée que si elle n'est associée à aucune prestation.

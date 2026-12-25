@@ -20,11 +20,11 @@ Ce tableau priorise les besoins fonctionnels de Signature Coiffure selon la mét
 | M07 | Blocage des doubles réservations, y compris en cas de tentative simultanée | Exigence explicite du projet ; une réservation invalide bloquerait le planning réel du salon. |
 | M08 | Consultation de « Mes rendez-vous » (à venir et historique) et détail d'un rendez-vous | Permet au client de suivre ses réservations sans passer par l'administrateur. |
 | M09 | Annulation d'un rendez-vous confirmé par le client, avant son heure de début | Besoin explicite ; libère le créneau pour d'autres clients. |
-| M10 | Gestion des prestations par l'administrateur (ajout, modification, disponibilité) | Le salon doit pouvoir faire évoluer son offre sans intervention technique. |
-| M11 | Gestion des coiffeurs par l'administrateur (ajout, modification, disponibilité, prestations associées) | Nécessaire pour maintenir le planning à jour avec l'équipe réelle du salon. |
-| M12 | Planning des rendez-vous avec filtres par date, coiffeur et statut | Outil de travail quotidien de l'administrateur. |
-| M13 | Enregistrement d'un rendez-vous par l'administrateur (téléphone ou sur place) | Besoin métier explicite ; tous les clients ne réservent pas en ligne. |
-| M14 | Changement de statut d'un rendez-vous (confirmé → terminé, confirmé → annulé) par l'administrateur | Nécessaire pour refléter la réalité du salon et clôturer l'historique. |
+| M10 | Gestion des prestations par l'administrateur (ajout, modification, disponibilité, suppression si non liée à un rendez-vous) | Le salon doit pouvoir faire évoluer son offre sans intervention technique. |
+| M11 | Gestion des coiffeurs par l'administrateur (ajout, modification, disponibilité, prestations associées, suppression si non lié à un rendez-vous) | Nécessaire pour maintenir le planning à jour avec l'équipe réelle du salon. |
+| M12 | Planning des rendez-vous avec recherche par cliente et filtres par professionnelle et statut | Outil de travail quotidien de l'administrateur. |
+| M13 | Enregistrement d'un rendez-vous par l'administrateur (téléphone ou sur place), y compris pour une nouvelle cliente créée à la volée | Besoin métier explicite ; tous les clients ne réservent pas en ligne. |
+| M14 | Modification complète d'un rendez-vous par l'administrateur (cliente, prestation, professionnelle, date, créneau, statut) | Nécessaire pour corriger une erreur de saisie et refléter la réalité du salon. |
 | M15 | Gestion des clients par l'administrateur (consultation, création, modification des coordonnées) | Nécessaire pour les réservations prises hors ligne et le support client. |
 | M16 | Modification du profil client (coordonnées et mot de passe) | Besoin explicite ; garantit des coordonnées à jour. |
 | M17 | Conservation du prix au moment de la réservation | Exigence explicite ; évite qu'un changement de tarif modifie des réservations passées. |
@@ -35,7 +35,7 @@ Ce tableau priorise les besoins fonctionnels de Signature Coiffure selon la mét
 
 | N° | Besoin | Justification |
 |---|---|---|
-| S01 | Tableau de bord administrateur (rendez-vous du jour, à venir, nombre de clients, prochains rendez-vous) | Facilite le pilotage quotidien, mais l'administrateur peut temporairement s'appuyer sur le planning seul. |
+| S01 | Tableau de bord administrateur (rendez-vous à venir, prestations disponibles, nombre de clients, liste des rendez-vous du jour) | Facilite le pilotage quotidien, mais l'administrateur peut temporairement s'appuyer sur le planning seul. |
 | S02 | Préremplissage du formulaire de réservation depuis le catalogue ou la page équipe | Améliore l'expérience utilisateur sans être indispensable au parcours de réservation. |
 | S03 | Récapitulatif de la réservation avant confirmation | Réduit les erreurs de saisie ; peut être simplifié dans une première version. |
 | S04 | Interface responsive (ordinateur, tablette, téléphone) | Important pour l'usage réel, mais le parcours fonctionne d'abord sur ordinateur. |

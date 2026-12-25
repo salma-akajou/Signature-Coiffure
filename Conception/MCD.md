@@ -126,6 +126,7 @@ Ces règles complètent le MCD ; elles sont détaillées dans le [dictionnaire d
 
 - Unicité du nom dans CATEGORIE.
 - Une CATEGORIE ne peut être supprimée que si aucune PRESTATION ne lui est associée.
+- Un COIFFEUR ou une PRESTATION ne peut être supprimé(e) que s'il/elle n'est associé(e) à aucun RENDEZVOUS ; sinon, seule sa disponibilité peut être modifiée.
 - Unicité de l'e-mail dans UTILISATEUR.
 - Seul un UTILISATEUR de rôle CLIENT peut être lié à un RENDEZVOUS via RESERVER.
 - Le COIFFEUR lié à un RENDEZVOUS doit réaliser la PRESTATION liée à ce même RENDEZVOUS (cohérence entre ASSURER, CONCERNE et REALISER).
