@@ -49,6 +49,9 @@ Ce tableau priorise les besoins fonctionnels de Signature Coiffure selon la mét
 | C01 | Message d'aide si aucun créneau n'est disponible pour une prestation ou un coiffeur | Confort d'usage, contournable par un simple affichage vide. |
 | C02 | Photo facultative pour la fiche d'un coiffeur | Élément esthétique, sans impact sur la réservation. |
 | C03 | Filtres supplémentaires sur le planning administrateur (au-delà de date, coiffeur, statut) | Amélioration possible une fois les filtres de base en place. |
+| C04 | Recherche texte libre sur le catalogue public des prestations | Complète le filtre par catégorie pour retrouver une prestation rapidement par son nom. |
+| C05 | Filtrage de la page « Notre équipe » par prestation réalisée | Aide la cliente à trouver une professionnelle compatible avec la prestation souhaitée. |
+| C06 | Filtres par prestation et par disponibilité sur la liste des coiffeurs en administration | Facilite la recherche d'une professionnelle dans une équipe nombreuse. |
 
 ## Won't have (hors périmètre de cette version)
 

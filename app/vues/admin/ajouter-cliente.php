@@ -171,17 +171,6 @@ $texteRetour = $depuisReservation ? 'Retour à la réservation' : 'Retour aux cl
         bouton.querySelector('i').className = afficher ? 'bi bi-eye-slash' : 'bi bi-eye';
       });
     });
-
-    const motDePasse = document.getElementById('mot-de-passe');
-    const confirmation = document.getElementById('confirmation');
-
-    function verifierConfirmation() {
-      const differents = confirmation.value !== '' && confirmation.value !== motDePasse.value;
-      confirmation.setCustomValidity(differents ? 'Les deux mots de passe doivent être identiques.' : '');
-    }
-
-    motDePasse.addEventListener('input', verifierConfirmation);
-    confirmation.addEventListener('input', verifierConfirmation);
   </script>
 
 </body>

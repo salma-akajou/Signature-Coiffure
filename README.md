@@ -322,8 +322,8 @@ Le règlement des prestations s’effectue directement au salon.
 | Page | Contenu |
 |---|---|
 | Accueil | Présentation principale, aperçu des prestations et de l’équipe, section À propos, étapes de réservation et informations pratiques |
-| Les prestations | Catalogue complet des prestations disponibles, classées par catégorie et filtrables, avec photos, descriptions, tarifs et accès à la réservation |
-| Notre équipe | Présentation des coiffeurs disponibles, prestations réalisées et accès à la réservation |
+| Les prestations | Catalogue complet des prestations disponibles, classées par catégorie et filtrables par catégorie ou par recherche texte, avec photos, descriptions, tarifs et accès à la réservation |
+| Notre équipe | Présentation des coiffeurs disponibles, prestations réalisées, filtrables par prestation, et accès à la réservation |
 | Inscription | Création d’un compte client |
 | Connexion | Authentification des clients et de l’administrateur |
 
@@ -355,7 +355,7 @@ Les pages du client utilisent la même identité visuelle et la même navigation
 | Ajouter / modifier une prestation | Nom, description, photo, prix, catégorie et disponibilité |
 | Gestion des catégories | Liste des catégories, avec suppression possible uniquement si aucune prestation ne leur est associée |
 | Ajouter / modifier une catégorie | Nom et description |
-| Gestion des coiffeurs | Liste des coiffeurs, avec suppression possible uniquement si le coiffeur n'est lié à aucun rendez-vous |
+| Gestion des coiffeurs | Liste des coiffeurs, filtrable par prestation et par disponibilité, avec suppression possible uniquement si le coiffeur n'est lié à aucun rendez-vous |
 | Ajouter / modifier un coiffeur | Informations du coiffeur, disponibilité et prestations réalisées |
 | Planning des rendez-vous | Liste des rendez-vous avec recherche par cliente et filtres par professionnelle et statut |
 | Enregistrer un rendez-vous | Réservation pour une cliente existante ou nouvellement créée |

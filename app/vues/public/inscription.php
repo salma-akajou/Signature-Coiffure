@@ -227,9 +227,6 @@ $pageActuelle = 'inscription';
   </div>
 
   <script>
-    const motDePasse = document.getElementById("mot-de-passe");
-    const confirmation = document.getElementById("confirmation");
-
     document.querySelectorAll(".sc-register-eye").forEach(function (bouton) {
       bouton.addEventListener("click", function () {
         const champ = document.getElementById(bouton.dataset.password);
@@ -247,19 +244,6 @@ $pageActuelle = 'inscription';
           afficher ? "bi bi-eye-slash" : "bi bi-eye";
       });
     });
-
-    function verifierConfirmation() {
-      const differents =
-        confirmation.value !== "" &&
-        confirmation.value !== motDePasse.value;
-
-      confirmation.setCustomValidity(
-        differents ? "Les deux mots de passe doivent être identiques." : ""
-      );
-    }
-
-    motDePasse.addEventListener("input", verifierConfirmation);
-    confirmation.addEventListener("input", verifierConfirmation);
   </script>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
