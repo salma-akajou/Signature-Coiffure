@@ -62,19 +62,19 @@ class ModifierPrestationControleur
         $erreurs = [];
 
         if ($nom === '') {
-            $erreurs[] = 'Le nom de la prestation est obligatoire.';
+            $erreurs['nom'] = 'Le nom de la prestation est obligatoire.';
         }
 
         if ($description === '') {
-            $erreurs[] = 'La description est obligatoire.';
+            $erreurs['description'] = 'La description est obligatoire.';
         }
 
         if ($prix <= 0) {
-            $erreurs[] = 'Le prix doit être strictement positif.';
+            $erreurs['prix'] = 'Le prix doit être strictement positif.';
         }
 
         if (Categorie::trouverParId($idCategorie) === null) {
-            $erreurs[] = 'Choisissez une catégorie.';
+            $erreurs['id_categorie'] = 'Choisissez une catégorie.';
         }
 
         return $erreurs;

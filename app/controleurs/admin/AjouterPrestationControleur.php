@@ -43,7 +43,7 @@ class AjouterPrestationControleur
             $nomPhoto = $this->enregistrerPhotoEnvoyee();
 
             if ($nomPhoto === null) {
-                $erreurs[] = 'La photo est obligatoire (JPG ou PNG, 5 Mo maximum).';
+                $erreurs['photo'] = 'La photo est obligatoire (JPG ou PNG, 5 Mo maximum).';
             }
         }
 
@@ -66,19 +66,19 @@ class AjouterPrestationControleur
         $erreurs = [];
 
         if ($nom === '') {
-            $erreurs[] = 'Le nom de la prestation est obligatoire.';
+            $erreurs['nom'] = 'Le nom de la prestation est obligatoire.';
         }
 
         if ($description === '') {
-            $erreurs[] = 'La description est obligatoire.';
+            $erreurs['description'] = 'La description est obligatoire.';
         }
 
         if ($prix <= 0) {
-            $erreurs[] = 'Le prix doit être strictement positif.';
+            $erreurs['prix'] = 'Le prix doit être strictement positif.';
         }
 
         if (Categorie::trouverParId($idCategorie) === null) {
-            $erreurs[] = 'Choisissez une catégorie.';
+            $erreurs['id_categorie'] = 'Choisissez une catégorie.';
         }
 
         return $erreurs;

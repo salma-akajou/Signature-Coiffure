@@ -60,12 +60,16 @@ class AjouterCoiffeurControleur
     {
         $erreurs = [];
 
-        if ($nom === '' || $prenom === '') {
-            $erreurs[] = 'Le nom et le prénom sont obligatoires.';
+        if ($nom === '') {
+            $erreurs['nom'] = 'Le nom est obligatoire.';
+        }
+
+        if ($prenom === '') {
+            $erreurs['prenom'] = 'Le prénom est obligatoire.';
         }
 
         if ($presentation === '') {
-            $erreurs[] = 'La présentation est obligatoire.';
+            $erreurs['presentation'] = 'La présentation est obligatoire.';
         }
 
         return $erreurs;

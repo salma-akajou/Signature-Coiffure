@@ -18,30 +18,40 @@ class ConnexionControleur
             $email = trim($_POST['email'] ?? '');
             $motDePasse = $_POST['mot_de_passe'] ?? '';
 
-            $utilisateur = Utilisateur::trouverParEmail($email);
+            if ($email === '') {
+                $erreurs['email'] = 'L’adresse e-mail est obligatoire.';
+            }
 
-            if ($utilisateur === null || !password_verify($motDePasse, $utilisateur['mot_de_passe_hash'])) {
-                $erreurs[] = 'Adresse e-mail ou mot de passe incorrect.';
-            } else {
-                // On garde seulement ce qui est utile à l'affichage :
-                // jamais le mot de passe en session.
-                $_SESSION['utilisateur_id'] = $utilisateur['id'];
-                $_SESSION['utilisateur_prenom'] = $utilisateur['prenom'];
-                $_SESSION['utilisateur_role'] = $utilisateur['role'];
+            if ($motDePasse === '') {
+                $erreurs['mot_de_passe'] = 'Le mot de passe est obligatoire.';
+            }
 
-                // Nouvel identifiant de session après la connexion
-                // (empêche la réutilisation d'un ancien identifiant).
-                session_regenerate_id(true);
+            if (empty($erreurs)) {
+                $utilisateur = Utilisateur::trouverParEmail($email);
 
-                // L'administrateur arrive directement sur son tableau
-                // de bord, un client arrive sur l'accueil du site.
-                if ($utilisateur['role'] === 'ADMINISTRATEUR') {
-                    header('Location: ../admin/tableau-de-bord.php');
+                if ($utilisateur === null || !password_verify($motDePasse, $utilisateur['mot_de_passe_hash'])) {
+                    $erreurs['general'] = 'Adresse e-mail ou mot de passe incorrect.';
                 } else {
-                    header('Location: accueil.php');
-                }
+                    // On garde seulement ce qui est utile à l'affichage :
+                    // jamais le mot de passe en session.
+                    $_SESSION['utilisateur_id'] = $utilisateur['id'];
+                    $_SESSION['utilisateur_prenom'] = $utilisateur['prenom'];
+                    $_SESSION['utilisateur_role'] = $utilisateur['role'];
 
-                exit;
+                    // Nouvel identifiant de session après la connexion
+                    // (empêche la réutilisation d'un ancien identifiant).
+                    session_regenerate_id(true);
+
+                    // L'administrateur arrive directement sur son tableau
+                    // de bord, un client arrive sur l'accueil du site.
+                    if ($utilisateur['role'] === 'ADMINISTRATEUR') {
+                        header('Location: ../admin/tableau-de-bord.php');
+                    } else {
+                        header('Location: accueil.php');
+                    }
+
+                    exit;
+                }
             }
         }
 

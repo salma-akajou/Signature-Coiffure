@@ -4970,6 +4970,8 @@ select.sc-book-input {
   --bs-offcanvas-width: 280px;
   --bs-offcanvas-bg: #ffffff;
 
+  overflow-y: auto;
+
   background-color: #ffffff;
   border-right: 1px solid #eadfed !important;
 }

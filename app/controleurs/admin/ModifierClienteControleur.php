@@ -43,14 +43,24 @@ class ModifierClienteControleur
 
         $erreurs = [];
 
-        if ($nom === '' || $prenom === '' || $telephone === '') {
-            $erreurs[] = 'Le nom, le prénom et le téléphone sont obligatoires.';
+        if ($nom === '') {
+            $erreurs['nom'] = 'Le nom est obligatoire.';
         }
 
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $erreurs[] = 'L’adresse e-mail n’est pas valide.';
+        if ($prenom === '') {
+            $erreurs['prenom'] = 'Le prénom est obligatoire.';
+        }
+
+        if ($telephone === '') {
+            $erreurs['telephone'] = 'Le téléphone est obligatoire.';
+        }
+
+        if ($email === '') {
+            $erreurs['email'] = 'L’adresse e-mail est obligatoire.';
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $erreurs['email'] = 'L’adresse e-mail n’est pas valide.';
         } elseif (Utilisateur::emailExistePourUnAutreCompte($email, $id)) {
-            $erreurs[] = 'Un autre compte utilise déjà cette adresse e-mail.';
+            $erreurs['email'] = 'Un autre compte utilise déjà cette adresse e-mail.';
         }
 
         if (!empty($erreurs)) {

@@ -59,11 +59,7 @@ $texteRetour = $depuisReservation ? 'Retour à la réservation' : 'Retour aux cl
 
     <div class="sc-admin-client-form-card">
 
-      <?php if (!empty($donnees['erreurs'])): ?>
-        <p class="sc-admin-client-form-message" role="status"><?= htmlspecialchars($donnees['erreurs'][0]) ?></p>
-      <?php endif; ?>
-
-      <form method="post" action="ajouter-cliente.php<?= $depuisReservation ? '?retour=rendez-vous' : '' ?>">
+      <form method="post" action="ajouter-cliente.php<?= $depuisReservation ? '?retour=rendez-vous' : '' ?>" novalidate>
         <input type="hidden" name="retour" value="<?= htmlspecialchars($donnees['retour']) ?>">
 
         <!-- COORDONNÉES -->
@@ -74,22 +70,34 @@ $texteRetour = $depuisReservation ? 'Retour à la réservation' : 'Retour aux cl
 
             <div class="col-md-6">
               <label for="nom" class="sc-admin-client-form-label">Nom <span>*</span></label>
-              <input type="text" id="nom" name="nom" class="form-control sc-admin-client-form-input" placeholder="Nom de la cliente" maxlength="50" value="<?= htmlspecialchars($donnees['valeurs']['nom']) ?>" required>
+              <input type="text" id="nom" name="nom" class="form-control sc-admin-client-form-input<?= isset($donnees['erreurs']['nom']) ? ' is-invalid' : '' ?>" placeholder="Nom de la cliente" maxlength="50" value="<?= htmlspecialchars($donnees['valeurs']['nom']) ?>">
+              <?php if (isset($donnees['erreurs']['nom'])): ?>
+                <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['nom']) ?></div>
+              <?php endif; ?>
             </div>
 
             <div class="col-md-6">
               <label for="prenom" class="sc-admin-client-form-label">Prénom <span>*</span></label>
-              <input type="text" id="prenom" name="prenom" class="form-control sc-admin-client-form-input" placeholder="Prénom de la cliente" maxlength="50" value="<?= htmlspecialchars($donnees['valeurs']['prenom']) ?>" required>
+              <input type="text" id="prenom" name="prenom" class="form-control sc-admin-client-form-input<?= isset($donnees['erreurs']['prenom']) ? ' is-invalid' : '' ?>" placeholder="Prénom de la cliente" maxlength="50" value="<?= htmlspecialchars($donnees['valeurs']['prenom']) ?>">
+              <?php if (isset($donnees['erreurs']['prenom'])): ?>
+                <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['prenom']) ?></div>
+              <?php endif; ?>
             </div>
 
             <div class="col-md-6">
               <label for="email" class="sc-admin-client-form-label">Adresse e-mail <span>*</span></label>
-              <input type="email" id="email" name="email" class="form-control sc-admin-client-form-input" placeholder="cliente@exemple.fr" maxlength="100" value="<?= htmlspecialchars($donnees['valeurs']['email']) ?>" required>
+              <input type="email" id="email" name="email" class="form-control sc-admin-client-form-input<?= isset($donnees['erreurs']['email']) ? ' is-invalid' : '' ?>" placeholder="cliente@exemple.fr" maxlength="100" value="<?= htmlspecialchars($donnees['valeurs']['email']) ?>">
+              <?php if (isset($donnees['erreurs']['email'])): ?>
+                <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['email']) ?></div>
+              <?php endif; ?>
             </div>
 
             <div class="col-md-6">
               <label for="telephone" class="sc-admin-client-form-label">Téléphone <span>*</span></label>
-              <input type="tel" id="telephone" name="telephone" class="form-control sc-admin-client-form-input" placeholder="Numéro de téléphone" maxlength="20" value="<?= htmlspecialchars($donnees['valeurs']['telephone']) ?>" required>
+              <input type="tel" id="telephone" name="telephone" class="form-control sc-admin-client-form-input<?= isset($donnees['erreurs']['telephone']) ? ' is-invalid' : '' ?>" placeholder="Numéro de téléphone" maxlength="20" value="<?= htmlspecialchars($donnees['valeurs']['telephone']) ?>">
+              <?php if (isset($donnees['erreurs']['telephone'])): ?>
+                <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['telephone']) ?></div>
+              <?php endif; ?>
             </div>
 
           </div>
@@ -105,7 +113,7 @@ $texteRetour = $depuisReservation ? 'Retour à la réservation' : 'Retour aux cl
               <label for="mot-de-passe" class="sc-admin-client-form-label">Mot de passe provisoire <span>*</span></label>
 
               <div class="sc-admin-client-password">
-                <input type="password" id="mot-de-passe" name="mot_de_passe" class="form-control sc-admin-client-form-input" autocomplete="new-password" minlength="8" aria-describedby="aide-mot-de-passe" required>
+                <input type="password" id="mot-de-passe" name="mot_de_passe" class="form-control sc-admin-client-form-input<?= isset($donnees['erreurs']['mot_de_passe']) ? ' is-invalid' : '' ?>" autocomplete="new-password" aria-describedby="aide-mot-de-passe">
 
                 <button type="button" class="sc-admin-client-eye" data-password="mot-de-passe" aria-label="Afficher le mot de passe" aria-controls="mot-de-passe" aria-pressed="false">
                   <i class="bi bi-eye" aria-hidden="true"></i>
@@ -113,18 +121,24 @@ $texteRetour = $depuisReservation ? 'Retour à la réservation' : 'Retour aux cl
               </div>
 
               <p id="aide-mot-de-passe" class="sc-admin-client-form-help">Au moins 8 caractères.</p>
+              <?php if (isset($donnees['erreurs']['mot_de_passe'])): ?>
+                <div class="invalid-feedback d-block"><?= htmlspecialchars($donnees['erreurs']['mot_de_passe']) ?></div>
+              <?php endif; ?>
             </div>
 
             <div class="col-md-6">
               <label for="confirmation" class="sc-admin-client-form-label">Confirmer le mot de passe <span>*</span></label>
 
               <div class="sc-admin-client-password">
-                <input type="password" id="confirmation" name="confirmation" class="form-control sc-admin-client-form-input" autocomplete="new-password" minlength="8" required>
+                <input type="password" id="confirmation" name="confirmation" class="form-control sc-admin-client-form-input<?= isset($donnees['erreurs']['confirmation']) ? ' is-invalid' : '' ?>" autocomplete="new-password">
 
                 <button type="button" class="sc-admin-client-eye" data-password="confirmation" aria-label="Afficher le mot de passe" aria-controls="confirmation" aria-pressed="false">
                   <i class="bi bi-eye" aria-hidden="true"></i>
                 </button>
               </div>
+              <?php if (isset($donnees['erreurs']['confirmation'])): ?>
+                <div class="invalid-feedback d-block"><?= htmlspecialchars($donnees['erreurs']['confirmation']) ?></div>
+              <?php endif; ?>
             </div>
 
           </div>

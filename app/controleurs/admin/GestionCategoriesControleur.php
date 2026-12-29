@@ -104,11 +104,11 @@ class GestionCategoriesControleur
         $erreurs = [];
 
         if ($nom === '') {
-            $erreurs[] = 'Le nom de la catégorie est obligatoire.';
+            $erreurs['nom'] = 'Le nom de la catégorie est obligatoire.';
         } elseif (mb_strlen($nom) > 50) {
-            $erreurs[] = 'Le nom ne doit pas dépasser 50 caractères.';
+            $erreurs['nom'] = 'Le nom ne doit pas dépasser 50 caractères.';
         } elseif ($idAExclure === null ? Categorie::nomExiste($nom) : Categorie::nomExistePourUneAutreCategorie($nom, $idAExclure)) {
-            $erreurs[] = 'Cette catégorie existe déjà.';
+            $erreurs['nom'] = 'Cette catégorie existe déjà.';
         }
 
         return $erreurs;

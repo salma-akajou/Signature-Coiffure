@@ -79,11 +79,7 @@ if ($coiffeur !== null) {
 
       <div class="sc-admin-pro-card">
 
-        <?php if (!empty($donnees['erreurs'])): ?>
-          <p class="sc-admin-pro-message" role="status"><?= htmlspecialchars($donnees['erreurs'][0]) ?></p>
-        <?php endif; ?>
-
-        <form method="post" action="modifier-coiffeur.php?id=<?= $coiffeur['id'] ?>" enctype="multipart/form-data">
+        <form method="post" action="modifier-coiffeur.php?id=<?= $coiffeur['id'] ?>" enctype="multipart/form-data" novalidate>
 
           <input type="hidden" name="id" value="<?= $coiffeur['id'] ?>">
 
@@ -95,23 +91,32 @@ if ($coiffeur !== null) {
 
               <div class="col-md-6">
                 <label for="nom" class="sc-admin-pro-label">Nom <span>*</span></label>
-                <input type="text" id="nom" name="nom" class="form-control sc-admin-pro-input" maxlength="50" value="<?= htmlspecialchars($coiffeur['nom']) ?>" required>
+                <input type="text" id="nom" name="nom" class="form-control sc-admin-pro-input<?= isset($donnees['erreurs']['nom']) ? ' is-invalid' : '' ?>" maxlength="50" value="<?= htmlspecialchars($coiffeur['nom']) ?>">
+                <?php if (isset($donnees['erreurs']['nom'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['nom']) ?></div>
+                <?php endif; ?>
               </div>
 
               <div class="col-md-6">
                 <label for="prenom" class="sc-admin-pro-label">Prénom <span>*</span></label>
-                <input type="text" id="prenom" name="prenom" class="form-control sc-admin-pro-input" maxlength="50" value="<?= htmlspecialchars($coiffeur['prenom']) ?>" required>
+                <input type="text" id="prenom" name="prenom" class="form-control sc-admin-pro-input<?= isset($donnees['erreurs']['prenom']) ? ' is-invalid' : '' ?>" maxlength="50" value="<?= htmlspecialchars($coiffeur['prenom']) ?>">
+                <?php if (isset($donnees['erreurs']['prenom'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['prenom']) ?></div>
+                <?php endif; ?>
               </div>
 
               <div class="col-12">
                 <label for="presentation" class="sc-admin-pro-label">Présentation <span>*</span></label>
-                <textarea id="presentation" name="presentation" class="form-control sc-admin-pro-input" rows="3" required><?= htmlspecialchars($coiffeur['presentation']) ?></textarea>
+                <textarea id="presentation" name="presentation" class="form-control sc-admin-pro-input<?= isset($donnees['erreurs']['presentation']) ? ' is-invalid' : '' ?>" rows="3"><?= htmlspecialchars($coiffeur['presentation']) ?></textarea>
+                <?php if (isset($donnees['erreurs']['presentation'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['presentation']) ?></div>
+                <?php endif; ?>
               </div>
 
               <div class="col-md-6">
                 <label for="disponibilite" class="sc-admin-pro-label">Disponibilité <span>*</span></label>
 
-                <select id="disponibilite" name="est_disponible" class="form-select sc-admin-pro-input" required>
+                <select id="disponibilite" name="est_disponible" class="form-select sc-admin-pro-input">
                   <option value="1" <?= $coiffeur['est_disponible'] ? 'selected' : '' ?>>Disponible</option>
                   <option value="0" <?= !$coiffeur['est_disponible'] ? 'selected' : '' ?>>Indisponible</option>
                 </select>

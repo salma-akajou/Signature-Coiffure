@@ -63,11 +63,7 @@ $client = $donnees['client'];
 
       <div class="sc-admin-client-form-card">
 
-        <?php if (!empty($donnees['erreurs'])): ?>
-          <p class="sc-admin-client-form-message" role="status"><?= htmlspecialchars($donnees['erreurs'][0]) ?></p>
-        <?php endif; ?>
-
-        <form method="post" action="modifier-cliente.php?id=<?= $client['id'] ?>">
+        <form method="post" action="modifier-cliente.php?id=<?= $client['id'] ?>" novalidate>
           <input type="hidden" name="id" value="<?= $client['id'] ?>">
 
           <section aria-labelledby="titre-coordonnees">
@@ -77,22 +73,34 @@ $client = $donnees['client'];
 
               <div class="col-md-6">
                 <label for="nom" class="sc-admin-client-form-label">Nom <span>*</span></label>
-                <input type="text" id="nom" name="nom" class="form-control sc-admin-client-form-input" maxlength="50" value="<?= htmlspecialchars($client['nom']) ?>" required>
+                <input type="text" id="nom" name="nom" class="form-control sc-admin-client-form-input<?= isset($donnees['erreurs']['nom']) ? ' is-invalid' : '' ?>" maxlength="50" value="<?= htmlspecialchars($client['nom']) ?>">
+                <?php if (isset($donnees['erreurs']['nom'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['nom']) ?></div>
+                <?php endif; ?>
               </div>
 
               <div class="col-md-6">
                 <label for="prenom" class="sc-admin-client-form-label">Prénom <span>*</span></label>
-                <input type="text" id="prenom" name="prenom" class="form-control sc-admin-client-form-input" maxlength="50" value="<?= htmlspecialchars($client['prenom']) ?>" required>
+                <input type="text" id="prenom" name="prenom" class="form-control sc-admin-client-form-input<?= isset($donnees['erreurs']['prenom']) ? ' is-invalid' : '' ?>" maxlength="50" value="<?= htmlspecialchars($client['prenom']) ?>">
+                <?php if (isset($donnees['erreurs']['prenom'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['prenom']) ?></div>
+                <?php endif; ?>
               </div>
 
               <div class="col-md-6">
                 <label for="email" class="sc-admin-client-form-label">Adresse e-mail <span>*</span></label>
-                <input type="email" id="email" name="email" class="form-control sc-admin-client-form-input" maxlength="100" value="<?= htmlspecialchars($client['email']) ?>" required>
+                <input type="email" id="email" name="email" class="form-control sc-admin-client-form-input<?= isset($donnees['erreurs']['email']) ? ' is-invalid' : '' ?>" maxlength="100" value="<?= htmlspecialchars($client['email']) ?>">
+                <?php if (isset($donnees['erreurs']['email'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['email']) ?></div>
+                <?php endif; ?>
               </div>
 
               <div class="col-md-6">
                 <label for="telephone" class="sc-admin-client-form-label">Téléphone <span>*</span></label>
-                <input type="tel" id="telephone" name="telephone" class="form-control sc-admin-client-form-input" maxlength="20" value="<?= htmlspecialchars($client['telephone']) ?>" required>
+                <input type="tel" id="telephone" name="telephone" class="form-control sc-admin-client-form-input<?= isset($donnees['erreurs']['telephone']) ? ' is-invalid' : '' ?>" maxlength="20" value="<?= htmlspecialchars($client['telephone']) ?>">
+                <?php if (isset($donnees['erreurs']['telephone'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['telephone']) ?></div>
+                <?php endif; ?>
               </div>
 
             </div>

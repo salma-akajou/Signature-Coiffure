@@ -50,14 +50,24 @@ class ProfilControleur
 
         $erreurs = [];
 
-        if ($nom === '' || $prenom === '' || $telephone === '') {
-            $erreurs[] = 'Le nom, le prénom et le téléphone sont obligatoires.';
+        if ($nom === '') {
+            $erreurs['nom'] = 'Le nom est obligatoire.';
         }
 
-        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-            $erreurs[] = 'L’adresse e-mail n’est pas valide.';
+        if ($prenom === '') {
+            $erreurs['prenom'] = 'Le prénom est obligatoire.';
+        }
+
+        if ($telephone === '') {
+            $erreurs['telephone'] = 'Le téléphone est obligatoire.';
+        }
+
+        if ($email === '') {
+            $erreurs['email'] = 'L’adresse e-mail est obligatoire.';
+        } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $erreurs['email'] = 'L’adresse e-mail n’est pas valide.';
         } elseif (Utilisateur::emailExistePourUnAutreCompte($email, $idUtilisateur)) {
-            $erreurs[] = 'Un autre compte utilise déjà cette adresse e-mail.';
+            $erreurs['email'] = 'Un autre compte utilise déjà cette adresse e-mail.';
         }
 
         if (empty($erreurs)) {
@@ -80,14 +90,22 @@ class ProfilControleur
 
         $erreurs = [];
 
-        if (!password_verify($motDePasseActuel, $utilisateur['mot_de_passe_hash'])) {
-            $erreurs[] = 'Le mot de passe actuel est incorrect.';
+        if ($motDePasseActuel === '') {
+            $erreurs['mot_de_passe_actuel'] = 'Le mot de passe actuel est obligatoire.';
+        } elseif (!password_verify($motDePasseActuel, $utilisateur['mot_de_passe_hash'])) {
+            $erreurs['mot_de_passe_actuel'] = 'Le mot de passe actuel est incorrect.';
         }
 
-        if (strlen($nouveauMotDePasse) < 8) {
-            $erreurs[] = 'Le nouveau mot de passe doit contenir au moins 8 caractères.';
-        } elseif ($nouveauMotDePasse !== $confirmation) {
-            $erreurs[] = 'Les mots de passe ne correspondent pas.';
+        if ($nouveauMotDePasse === '') {
+            $erreurs['nouveau_mot_de_passe'] = 'Le nouveau mot de passe est obligatoire.';
+        } elseif (strlen($nouveauMotDePasse) < 8) {
+            $erreurs['nouveau_mot_de_passe'] = 'Le nouveau mot de passe doit contenir au moins 8 caractères.';
+        }
+
+        if ($confirmation === '') {
+            $erreurs['confirmation'] = 'La confirmation du mot de passe est obligatoire.';
+        } elseif ($nouveauMotDePasse !== '' && $nouveauMotDePasse !== $confirmation) {
+            $erreurs['confirmation'] = 'Les mots de passe ne correspondent pas.';
         }
 
         if (empty($erreurs)) {

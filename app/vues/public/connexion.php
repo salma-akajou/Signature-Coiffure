@@ -76,20 +76,28 @@ $pageActuelle = 'connexion';
           </p>
         </div>
 
-        <form method="post">
+        <form method="post" novalidate>
+
+          <?php if (!empty($donnees['erreurs']['general'])): ?>
+            <p class="sc-auth-message" role="status">
+              <?= htmlspecialchars($donnees['erreurs']['general']) ?>
+            </p>
+          <?php endif; ?>
 
           <div class="mb-3">
             <label for="email" class="form-label">Adresse e-mail</label>
 
             <input
               type="email"
-              class="form-control"
+              class="form-control<?= isset($donnees['erreurs']['email']) ? ' is-invalid' : '' ?>"
               id="email"
               name="email"
               placeholder="vous@exemple.fr"
               autocomplete="username"
-              value="<?= htmlspecialchars($donnees['email']) ?>"
-              required>
+              value="<?= htmlspecialchars($donnees['email']) ?>">
+            <?php if (isset($donnees['erreurs']['email'])): ?>
+              <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['email']) ?></div>
+            <?php endif; ?>
           </div>
 
           <div class="mb-4">
@@ -98,11 +106,10 @@ $pageActuelle = 'connexion';
             <div class="sc-auth-password">
               <input
                 type="password"
-                class="form-control"
+                class="form-control<?= isset($donnees['erreurs']['mot_de_passe']) ? ' is-invalid' : '' ?>"
                 id="motdepasse"
                 name="mot_de_passe"
-                autocomplete="current-password"
-                required>
+                autocomplete="current-password">
 
               <button
                 type="button"
@@ -114,17 +121,14 @@ $pageActuelle = 'connexion';
                 <i class="bi bi-eye" aria-hidden="true"></i>
               </button>
             </div>
+            <?php if (isset($donnees['erreurs']['mot_de_passe'])): ?>
+              <div class="invalid-feedback d-block"><?= htmlspecialchars($donnees['erreurs']['mot_de_passe']) ?></div>
+            <?php endif; ?>
           </div>
 
           <button type="submit" class="sc-button sc-button-primary sc-auth-submit">
             Se connecter
           </button>
-
-          <?php if (!empty($donnees['erreurs'])): ?>
-            <p class="sc-auth-message" role="status">
-              <?= htmlspecialchars($donnees['erreurs'][0]) ?>
-            </p>
-          <?php endif; ?>
 
           <p class="sc-auth-switch">
             Pas encore de compte ?

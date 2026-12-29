@@ -64,11 +64,7 @@ $prestation = $donnees['prestation'];
       <section class="sc-admin-service-form-card" aria-labelledby="titre-formulaire">
         <h2 id="titre-formulaire">Informations de la prestation</h2>
 
-        <?php if (!empty($donnees['erreurs'])): ?>
-          <p class="sc-admin-service-form-message" role="status"><?= htmlspecialchars($donnees['erreurs'][0]) ?></p>
-        <?php endif; ?>
-
-        <form method="post" action="modifier-prestation.php?id=<?= $prestation['id'] ?>" enctype="multipart/form-data">
+        <form method="post" action="modifier-prestation.php?id=<?= $prestation['id'] ?>" enctype="multipart/form-data" novalidate>
 
           <input type="hidden" name="id" value="<?= $prestation['id'] ?>">
 
@@ -77,33 +73,42 @@ $prestation = $donnees['prestation'];
             <!-- NOM -->
             <div class="col-md-6">
               <label for="nom" class="sc-admin-service-form-label">Nom de la prestation <span>*</span></label>
-              <input type="text" id="nom" name="nom" class="form-control sc-admin-service-form-input" maxlength="100" value="<?= htmlspecialchars($prestation['nom']) ?>" required>
+              <input type="text" id="nom" name="nom" class="form-control sc-admin-service-form-input<?= isset($donnees['erreurs']['nom']) ? ' is-invalid' : '' ?>" maxlength="100" value="<?= htmlspecialchars($prestation['nom']) ?>">
+              <?php if (isset($donnees['erreurs']['nom'])): ?>
+                <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['nom']) ?></div>
+              <?php endif; ?>
             </div>
 
             <!-- CATÉGORIE -->
             <div class="col-md-6">
               <label for="categorie" class="sc-admin-service-form-label">Catégorie <span>*</span></label>
 
-              <select id="categorie" name="id_categorie" class="form-select sc-admin-service-form-input" required>
+              <select id="categorie" name="id_categorie" class="form-select sc-admin-service-form-input<?= isset($donnees['erreurs']['id_categorie']) ? ' is-invalid' : '' ?>">
                 <?php foreach ($donnees['categories'] as $categorie): ?>
                   <option value="<?= $categorie['id_categorie'] ?>" <?= (int) $categorie['id_categorie'] === (int) $prestation['id_categorie'] ? 'selected' : '' ?>>
                     <?= htmlspecialchars($categorie['nom']) ?>
                   </option>
                 <?php endforeach; ?>
               </select>
+              <?php if (isset($donnees['erreurs']['id_categorie'])): ?>
+                <div class="invalid-feedback d-block"><?= htmlspecialchars($donnees['erreurs']['id_categorie']) ?></div>
+              <?php endif; ?>
             </div>
 
             <!-- PRIX -->
             <div class="col-md-6">
               <label for="prix" class="sc-admin-service-form-label">Prix (€) <span>*</span></label>
-              <input type="number" id="prix" name="prix" class="form-control sc-admin-service-form-input" min="0.01" step="0.01" value="<?= htmlspecialchars((string) $prestation['prix']) ?>" required>
+              <input type="number" id="prix" name="prix" class="form-control sc-admin-service-form-input<?= isset($donnees['erreurs']['prix']) ? ' is-invalid' : '' ?>" min="0.01" step="0.01" value="<?= htmlspecialchars((string) $prestation['prix']) ?>">
+              <?php if (isset($donnees['erreurs']['prix'])): ?>
+                <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['prix']) ?></div>
+              <?php endif; ?>
             </div>
 
             <!-- DISPONIBILITÉ -->
             <div class="col-md-6">
               <label for="disponibilite" class="sc-admin-service-form-label">Disponibilité <span>*</span></label>
 
-              <select id="disponibilite" name="est_disponible" class="form-select sc-admin-service-form-input" required>
+              <select id="disponibilite" name="est_disponible" class="form-select sc-admin-service-form-input">
                 <option value="1" <?= $prestation['est_disponible'] ? 'selected' : '' ?>>Disponible</option>
                 <option value="0" <?= !$prestation['est_disponible'] ? 'selected' : '' ?>>Indisponible</option>
               </select>
@@ -112,7 +117,10 @@ $prestation = $donnees['prestation'];
             <!-- DESCRIPTION -->
             <div class="col-12">
               <label for="description" class="sc-admin-service-form-label">Description <span>*</span></label>
-              <textarea id="description" name="description" class="form-control sc-admin-service-form-input" rows="4" required><?= htmlspecialchars($prestation['description']) ?></textarea>
+              <textarea id="description" name="description" class="form-control sc-admin-service-form-input<?= isset($donnees['erreurs']['description']) ? ' is-invalid' : '' ?>" rows="4"><?= htmlspecialchars($prestation['description']) ?></textarea>
+              <?php if (isset($donnees['erreurs']['description'])): ?>
+                <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['description']) ?></div>
+              <?php endif; ?>
             </div>
 
             <!-- PHOTO -->

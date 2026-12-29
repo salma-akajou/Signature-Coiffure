@@ -69,10 +69,6 @@ $messageErreurSuppression = ($_GET['action'] ?? '') === 'utilisee'
       <p class="sc-admin-category-message sc-admin-category-message-erreur" role="status"><?= htmlspecialchars($messageErreurSuppression) ?></p>
     <?php endif; ?>
 
-    <?php if (!empty($donnees['erreurs'])): ?>
-      <p class="sc-admin-category-message sc-admin-category-message-erreur" role="status"><?= htmlspecialchars($donnees['erreurs'][0]) ?></p>
-    <?php endif; ?>
-
     <div class="row g-4 align-items-start">
 
       <!-- FORMULAIRE -->
@@ -80,7 +76,7 @@ $messageErreurSuppression = ($_GET['action'] ?? '') === 'utilisee'
         <section class="sc-admin-category-card" aria-labelledby="titre-formulaire">
           <h2 id="titre-formulaire"><?= $enModification ? 'Modifier la catégorie' : 'Ajouter une catégorie' ?></h2>
 
-          <form method="post" action="categories.php">
+          <form method="post" action="categories.php" novalidate>
 
             <input type="hidden" name="action" value="<?= $enModification ? 'modifier' : 'ajouter' ?>">
             <?php if ($enModification): ?>
@@ -89,7 +85,10 @@ $messageErreurSuppression = ($_GET['action'] ?? '') === 'utilisee'
 
             <div class="mb-4">
               <label for="nom-categorie" class="sc-admin-category-label">Nom de la catégorie</label>
-              <input type="text" id="nom-categorie" name="nom" class="form-control sc-admin-category-input" placeholder="Ex. : Coiffure" maxlength="50" value="<?= $enModification ? htmlspecialchars($donnees['categorieAModifier']['nom']) : '' ?>" required>
+              <input type="text" id="nom-categorie" name="nom" class="form-control sc-admin-category-input<?= isset($donnees['erreurs']['nom']) ? ' is-invalid' : '' ?>" placeholder="Ex. : Coiffure" maxlength="50" value="<?= $enModification ? htmlspecialchars($donnees['categorieAModifier']['nom']) : '' ?>">
+              <?php if (isset($donnees['erreurs']['nom'])): ?>
+                <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['nom']) ?></div>
+              <?php endif; ?>
             </div>
 
             <div class="mb-4">

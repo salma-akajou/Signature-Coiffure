@@ -66,32 +66,40 @@ $utilisateur = $donnees['utilisateur'];
             <p class="sc-profile-message" role="status">Vos informations ont bien été mises à jour.</p>
           <?php endif; ?>
 
-          <?php if (!empty($donnees['erreursInfos'])): ?>
-            <p class="sc-profile-message" role="status"><?= htmlspecialchars($donnees['erreursInfos'][0]) ?></p>
-          <?php endif; ?>
-
-          <form method="post" action="mon-profil.php">
+          <form method="post" action="mon-profil.php" novalidate>
             <input type="hidden" name="formulaire" value="infos">
 
             <div class="row g-3">
               <div class="col-md-6">
                 <label for="nom" class="sc-profile-label">Nom</label>
-                <input type="text" id="nom" name="nom" class="form-control sc-profile-input" value="<?= htmlspecialchars($utilisateur['nom']) ?>" autocomplete="family-name" maxlength="50" required>
+                <input type="text" id="nom" name="nom" class="form-control sc-profile-input<?= isset($donnees['erreursInfos']['nom']) ? ' is-invalid' : '' ?>" value="<?= htmlspecialchars($utilisateur['nom']) ?>" autocomplete="family-name" maxlength="50">
+                <?php if (isset($donnees['erreursInfos']['nom'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreursInfos']['nom']) ?></div>
+                <?php endif; ?>
               </div>
 
               <div class="col-md-6">
                 <label for="prenom" class="sc-profile-label">Prénom</label>
-                <input type="text" id="prenom" name="prenom" class="form-control sc-profile-input" value="<?= htmlspecialchars($utilisateur['prenom']) ?>" autocomplete="given-name" maxlength="50" required>
+                <input type="text" id="prenom" name="prenom" class="form-control sc-profile-input<?= isset($donnees['erreursInfos']['prenom']) ? ' is-invalid' : '' ?>" value="<?= htmlspecialchars($utilisateur['prenom']) ?>" autocomplete="given-name" maxlength="50">
+                <?php if (isset($donnees['erreursInfos']['prenom'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreursInfos']['prenom']) ?></div>
+                <?php endif; ?>
               </div>
 
               <div class="col-md-6">
                 <label for="email" class="sc-profile-label">Adresse e-mail</label>
-                <input type="email" id="email" name="email" class="form-control sc-profile-input" value="<?= htmlspecialchars($utilisateur['email']) ?>" autocomplete="email" maxlength="100" required>
+                <input type="email" id="email" name="email" class="form-control sc-profile-input<?= isset($donnees['erreursInfos']['email']) ? ' is-invalid' : '' ?>" value="<?= htmlspecialchars($utilisateur['email']) ?>" autocomplete="email" maxlength="100">
+                <?php if (isset($donnees['erreursInfos']['email'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreursInfos']['email']) ?></div>
+                <?php endif; ?>
               </div>
 
               <div class="col-md-6">
                 <label for="telephone" class="sc-profile-label">Téléphone</label>
-                <input type="tel" id="telephone" name="telephone" class="form-control sc-profile-input" value="<?= htmlspecialchars($utilisateur['telephone']) ?>" autocomplete="tel" maxlength="20" required>
+                <input type="tel" id="telephone" name="telephone" class="form-control sc-profile-input<?= isset($donnees['erreursInfos']['telephone']) ? ' is-invalid' : '' ?>" value="<?= htmlspecialchars($utilisateur['telephone']) ?>" autocomplete="tel" maxlength="20">
+                <?php if (isset($donnees['erreursInfos']['telephone'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreursInfos']['telephone']) ?></div>
+                <?php endif; ?>
               </div>
             </div>
 
@@ -113,27 +121,32 @@ $utilisateur = $donnees['utilisateur'];
             <p class="sc-profile-message" role="status">Votre mot de passe a bien été modifié.</p>
           <?php endif; ?>
 
-          <?php if (!empty($donnees['erreursMotDePasse'])): ?>
-            <p class="sc-profile-message" role="status"><?= htmlspecialchars($donnees['erreursMotDePasse'][0]) ?></p>
-          <?php endif; ?>
-
-          <form method="post" action="mon-profil.php">
+          <form method="post" action="mon-profil.php" novalidate>
             <input type="hidden" name="formulaire" value="mot_de_passe">
 
             <div class="row g-3">
               <div class="col-lg-4">
                 <label for="mot-de-passe-actuel" class="sc-profile-label">Mot de passe actuel</label>
-                <input type="password" id="mot-de-passe-actuel" name="mot_de_passe_actuel" class="form-control sc-profile-input" autocomplete="current-password" required>
+                <input type="password" id="mot-de-passe-actuel" name="mot_de_passe_actuel" class="form-control sc-profile-input<?= isset($donnees['erreursMotDePasse']['mot_de_passe_actuel']) ? ' is-invalid' : '' ?>" autocomplete="current-password">
+                <?php if (isset($donnees['erreursMotDePasse']['mot_de_passe_actuel'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreursMotDePasse']['mot_de_passe_actuel']) ?></div>
+                <?php endif; ?>
               </div>
 
               <div class="col-lg-4">
                 <label for="nouveau-mot-de-passe" class="sc-profile-label">Nouveau mot de passe</label>
-                <input type="password" id="nouveau-mot-de-passe" name="nouveau_mot_de_passe" class="form-control sc-profile-input" autocomplete="new-password" minlength="8" aria-describedby="aide-mot-de-passe" required>
+                <input type="password" id="nouveau-mot-de-passe" name="nouveau_mot_de_passe" class="form-control sc-profile-input<?= isset($donnees['erreursMotDePasse']['nouveau_mot_de_passe']) ? ' is-invalid' : '' ?>" autocomplete="new-password" aria-describedby="aide-mot-de-passe">
+                <?php if (isset($donnees['erreursMotDePasse']['nouveau_mot_de_passe'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreursMotDePasse']['nouveau_mot_de_passe']) ?></div>
+                <?php endif; ?>
               </div>
 
               <div class="col-lg-4">
                 <label for="confirmation" class="sc-profile-label">Confirmer le nouveau mot de passe</label>
-                <input type="password" id="confirmation" name="confirmation" class="form-control sc-profile-input" autocomplete="new-password" minlength="8" required>
+                <input type="password" id="confirmation" name="confirmation" class="form-control sc-profile-input<?= isset($donnees['erreursMotDePasse']['confirmation']) ? ' is-invalid' : '' ?>" autocomplete="new-password">
+                <?php if (isset($donnees['erreursMotDePasse']['confirmation'])): ?>
+                  <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreursMotDePasse']['confirmation']) ?></div>
+                <?php endif; ?>
               </div>
             </div>
 

@@ -24,20 +24,36 @@ class AjouterClienteControleur
 
             $valeurs = ['nom' => $nom, 'prenom' => $prenom, 'email' => $email, 'telephone' => $telephone];
 
-            if ($nom === '' || $prenom === '' || $telephone === '') {
-                $erreurs[] = 'Le nom, le prénom et le téléphone sont obligatoires.';
+            if ($nom === '') {
+                $erreurs['nom'] = 'Le nom est obligatoire.';
             }
 
-            if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-                $erreurs[] = 'L’adresse e-mail n’est pas valide.';
+            if ($prenom === '') {
+                $erreurs['prenom'] = 'Le prénom est obligatoire.';
+            }
+
+            if ($telephone === '') {
+                $erreurs['telephone'] = 'Le téléphone est obligatoire.';
+            }
+
+            if ($email === '') {
+                $erreurs['email'] = 'L’adresse e-mail est obligatoire.';
+            } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                $erreurs['email'] = 'L’adresse e-mail n’est pas valide.';
             } elseif (Utilisateur::emailExiste($email)) {
-                $erreurs[] = 'Un compte existe déjà avec cette adresse e-mail.';
+                $erreurs['email'] = 'Un compte existe déjà avec cette adresse e-mail.';
             }
 
-            if (strlen($motDePasse) < 8) {
-                $erreurs[] = 'Le mot de passe doit contenir au moins 8 caractères.';
-            } elseif ($motDePasse !== $confirmation) {
-                $erreurs[] = 'Les mots de passe ne correspondent pas.';
+            if ($motDePasse === '') {
+                $erreurs['mot_de_passe'] = 'Le mot de passe est obligatoire.';
+            } elseif (strlen($motDePasse) < 8) {
+                $erreurs['mot_de_passe'] = 'Le mot de passe doit contenir au moins 8 caractères.';
+            }
+
+            if ($confirmation === '') {
+                $erreurs['confirmation'] = 'La confirmation du mot de passe est obligatoire.';
+            } elseif ($motDePasse !== '' && $motDePasse !== $confirmation) {
+                $erreurs['confirmation'] = 'Les mots de passe ne correspondent pas.';
             }
 
             if (empty($erreurs)) {

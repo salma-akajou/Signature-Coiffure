@@ -77,13 +77,7 @@ $pageActuelle = 'inscription';
           </p>
         </header>
 
-        <?php if (!empty($donnees['erreurs'])): ?>
-          <p class="sc-register-message" role="status">
-            <?= htmlspecialchars($donnees['erreurs'][0]) ?>
-          </p>
-        <?php endif; ?>
-
-        <form method="post">
+        <form method="post" novalidate>
 
           <div class="row g-3">
 
@@ -94,12 +88,14 @@ $pageActuelle = 'inscription';
                 type="text"
                 id="nom"
                 name="nom"
-                class="form-control sc-register-input"
+                class="form-control sc-register-input<?= isset($donnees['erreurs']['nom']) ? ' is-invalid' : '' ?>"
                 placeholder="Votre nom"
                 autocomplete="family-name"
                 maxlength="50"
-                value="<?= htmlspecialchars($donnees['valeurs']['nom']) ?>"
-                required>
+                value="<?= htmlspecialchars($donnees['valeurs']['nom']) ?>">
+              <?php if (isset($donnees['erreurs']['nom'])): ?>
+                <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['nom']) ?></div>
+              <?php endif; ?>
             </div>
 
             <div class="col-sm-6">
@@ -109,12 +105,14 @@ $pageActuelle = 'inscription';
                 type="text"
                 id="prenom"
                 name="prenom"
-                class="form-control sc-register-input"
+                class="form-control sc-register-input<?= isset($donnees['erreurs']['prenom']) ? ' is-invalid' : '' ?>"
                 placeholder="Votre prénom"
                 autocomplete="given-name"
                 maxlength="50"
-                value="<?= htmlspecialchars($donnees['valeurs']['prenom']) ?>"
-                required>
+                value="<?= htmlspecialchars($donnees['valeurs']['prenom']) ?>">
+              <?php if (isset($donnees['erreurs']['prenom'])): ?>
+                <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['prenom']) ?></div>
+              <?php endif; ?>
             </div>
 
             <div class="col-12">
@@ -124,12 +122,14 @@ $pageActuelle = 'inscription';
                 type="email"
                 id="email"
                 name="email"
-                class="form-control sc-register-input"
+                class="form-control sc-register-input<?= isset($donnees['erreurs']['email']) ? ' is-invalid' : '' ?>"
                 placeholder="vous@exemple.fr"
                 autocomplete="email"
                 maxlength="100"
-                value="<?= htmlspecialchars($donnees['valeurs']['email']) ?>"
-                required>
+                value="<?= htmlspecialchars($donnees['valeurs']['email']) ?>">
+              <?php if (isset($donnees['erreurs']['email'])): ?>
+                <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['email']) ?></div>
+              <?php endif; ?>
             </div>
 
             <div class="col-12">
@@ -139,12 +139,14 @@ $pageActuelle = 'inscription';
                 type="tel"
                 id="telephone"
                 name="telephone"
-                class="form-control sc-register-input"
+                class="form-control sc-register-input<?= isset($donnees['erreurs']['telephone']) ? ' is-invalid' : '' ?>"
                 placeholder="Votre numéro de téléphone"
                 autocomplete="tel"
                 maxlength="20"
-                value="<?= htmlspecialchars($donnees['valeurs']['telephone']) ?>"
-                required>
+                value="<?= htmlspecialchars($donnees['valeurs']['telephone']) ?>">
+              <?php if (isset($donnees['erreurs']['telephone'])): ?>
+                <div class="invalid-feedback"><?= htmlspecialchars($donnees['erreurs']['telephone']) ?></div>
+              <?php endif; ?>
             </div>
 
             <div class="col-sm-6">
@@ -155,11 +157,9 @@ $pageActuelle = 'inscription';
                   type="password"
                   id="mot-de-passe"
                   name="mot_de_passe"
-                  class="form-control sc-register-input"
+                  class="form-control sc-register-input<?= isset($donnees['erreurs']['mot_de_passe']) ? ' is-invalid' : '' ?>"
                   autocomplete="new-password"
-                  minlength="8"
-                  aria-describedby="aide-mot-de-passe"
-                  required>
+                  aria-describedby="aide-mot-de-passe">
 
                 <button
                   type="button"
@@ -171,6 +171,9 @@ $pageActuelle = 'inscription';
                   <i class="bi bi-eye" aria-hidden="true"></i>
                 </button>
               </div>
+              <?php if (isset($donnees['erreurs']['mot_de_passe'])): ?>
+                <div class="invalid-feedback d-block"><?= htmlspecialchars($donnees['erreurs']['mot_de_passe']) ?></div>
+              <?php endif; ?>
             </div>
 
             <div class="col-sm-6">
@@ -181,10 +184,8 @@ $pageActuelle = 'inscription';
                   type="password"
                   id="confirmation"
                   name="confirmation"
-                  class="form-control sc-register-input"
-                  autocomplete="new-password"
-                  minlength="8"
-                  required>
+                  class="form-control sc-register-input<?= isset($donnees['erreurs']['confirmation']) ? ' is-invalid' : '' ?>"
+                  autocomplete="new-password">
 
                 <button
                   type="button"
@@ -196,6 +197,9 @@ $pageActuelle = 'inscription';
                   <i class="bi bi-eye" aria-hidden="true"></i>
                 </button>
               </div>
+              <?php if (isset($donnees['erreurs']['confirmation'])): ?>
+                <div class="invalid-feedback d-block"><?= htmlspecialchars($donnees['erreurs']['confirmation']) ?></div>
+              <?php endif; ?>
             </div>
 
           </div>
