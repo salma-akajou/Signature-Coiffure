@@ -412,7 +412,6 @@ Une seule page de connexion est prévue. Après authentification, le client est 
 - Stockage sécurisé des mots de passe par hachage.
 - Requêtes préparées avec PDO.
 - Contrôle des rôles et des droits d’accès.
-- Protection des formulaires contre les requêtes non autorisées (CSRF).
 - Échappement des contenus affichés pour prévenir les injections de scripts (XSS).
 - Vérification du type et de la taille des photos envoyées.
 
